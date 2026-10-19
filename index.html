@@ -61,6 +61,24 @@
   @media (prefers-reduced-transparency: reduce){.glass{background:rgba(255,255,255,.95);-webkit-backdrop-filter:none;backdrop-filter:none}.glass-dark{background:#22345a}}
   @media (prefers-reduced-motion: reduce){*{animation:none !important}}
   @media (max-width: 760px){.about-grid{grid-template-columns:1fr !important;gap:36px !important}.about-card{max-width:260px !important;margin:0 auto;aspect-ratio:4/5 !important}}
+  /* Phone readability: larger labels, chips and tap targets; single-column screenshots in case studies */
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  @media (max-width: 760px){
+    .eyebrow{font-size:13px !important;letter-spacing:0.2em !important}
+    .eyebrow-sm{font-size:12.5px !important}
+    .hero-pill-text{font-size:13.5px !important}
+    .chip{font-size:14px !important;padding:7px 13px !important}
+    .chip-text{font-size:14.5px !important}
+    .meta{font-size:14px !important}
+    .card-cta{font-size:16px !important;min-height:44px}
+    .proc-desc{font-size:15.5px !important}
+    .about-bullets{font-size:14.5px !important}
+    .foot-note{font-size:13.5px !important}
+    .foot-link{display:inline-flex !important;align-items:center;min-height:44px;padding:0 2px !important;border-bottom:none !important;text-decoration:underline !important;text-decoration-color:rgba(255,176,90,.5) !important;text-underline-offset:4px}
+    .modal-label{font-size:13.5px !important}
+    .shots-grid{grid-template-columns:1fr !important}
+    .shots-grid > div{height:220px !important}
+  }
 </style>
 </helmet>
 
@@ -149,7 +167,7 @@
     <div style="position:relative;z-index:5;padding:0 clamp(24px,7vw,90px);max-width:940px;">
       <div style="display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);padding:7px 15px;border-radius:100px;margin-bottom:28px;">
         <span style="width:7px;height:7px;border-radius:50%;background:#9ed94d;box-shadow:0 0 0 3px rgba(158,217,77,.22);"></span>
-        <span style="font-size:12.5px;font-weight:600;letter-spacing:0.03em;color:#dbe4f2;">Education Consultant · Learning Design &amp; eLearning</span>
+        <span class="hero-pill-text" style="font-size:12.5px;font-weight:600;letter-spacing:0.03em;color:#dbe4f2;">Education Consultant · Learning Design &amp; eLearning</span>
       </div>
       <h1 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;color:#ffffff;font-size:clamp(37px,5.7vw,72px);line-height:1.01;letter-spacing:-0.038em;text-wrap:balance;">Human-Centred Learning, Thoughtfully Powered by Technology</h1>
       <p style="margin:26px 0 0;font-size:clamp(17px,2.1vw,21px);line-height:1.55;color:#aeb9d4;max-width:560px;font-weight:500;">I create eLearning and training experiences that make complex information easier to understand, apply, and remember, using instructional design, storytelling, and emerging AI tools.</p>
@@ -169,7 +187,7 @@
   <section id="work" style="padding:104px clamp(20px,5vw,40px) 90px;background:#cfe3ef;">
     <div style="max-width:1120px;margin:0 auto;">
       <div data-reveal="" style="text-align:center;max-width:680px;margin:0 auto 60px;">
-        <div style="font-size:12px;letter-spacing:0.26em;text-transform:uppercase;color:#f1907f;font-weight:700;margin-bottom:16px;">Selected work</div>
+        <div class="eyebrow" style="font-size:12px;letter-spacing:0.26em;text-transform:uppercase;color:#f1907f;font-weight:700;margin-bottom:16px;">Selected work</div>
         <h2 style="margin:0 0 16px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;color:#1b2542;font-size:clamp(34px,5vw,52px);line-height:1.04;letter-spacing:-0.035em;">Case studies</h2>
         <p style="margin:0;font-size:17px;line-height:1.55;color:#5b6a86;">Recent projects across health care, certification prep, patient-oriented research, outdoor leadership, and place-based learning. Open any case study for the full story: overview, challenge, my role, approach, and what it demonstrates.</p>
       </div>
@@ -185,7 +203,7 @@
             <div onClick="{{ p.open }}" role="button" tabindex="0" style="cursor:pointer;background:#ffffff;border:1px solid rgba(27,37,66,.08);border-radius:22px;overflow:hidden;box-shadow:0 16px 40px -22px rgba(27,37,66,.28);transition:transform .2s ease,box-shadow .2s ease;" style-hover="transform:translateY(-4px);box-shadow:0 26px 52px -22px rgba(27,37,66,.36);">
               <div style="height:5px;background:{{ p.accent }};"></div>
               <div style="padding:22px clamp(20px,3vw,28px);">
-                <span style="font-size:11.5px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#7e8aa6;">{{ p.context }}</span>
+                <span class="eyebrow-sm" style="font-size:11.5px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#7e8aa6;">{{ p.context }}</span>
                 <h3 style="margin:10px 0 0;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(21px,2.6vw,26px);line-height:1.12;letter-spacing:-0.02em;color:#1b2542;">{{ p.title }}</h3>
 
                 <div style="display:flex;align-items:center;gap:10px;margin:14px 0 0;padding:12px 14px;background:#f4f9fb;border-radius:13px;">
@@ -195,7 +213,7 @@
 
                 <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:16px;">
                   <sc-for list="{{ p.tools }}" as="t" hint-placeholder-count="4">
-                    <span style="font-size:12px;font-weight:600;color:#46557a;border:1px solid rgba(27,37,66,.12);border-radius:100px;padding:5px 12px;">{{ t }}</span>
+                    <span class="chip" style="font-size:12px;font-weight:600;color:#46557a;border:1px solid rgba(27,37,66,.12);border-radius:100px;padding:5px 12px;">{{ t }}</span>
                   </sc-for>
                 </div>
 
@@ -204,9 +222,9 @@
                     <sc-for list="{{ p.chips }}" as="c" hint-placeholder-count="2">
                       <span title="{{ c.title }}" style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:{{ c.bg }};color:{{ c.fg }};border:1px solid rgba(27,37,66,.1);font-size:12px;font-weight:800;">{{ c.glyph }}</span>
                     </sc-for>
-                    <span style="font-size:12.5px;color:#7e8aa6;font-weight:600;">{{ p.linkSummary }}</span>
+                    <span class="meta" style="font-size:12.5px;color:#7e8aa6;font-weight:600;">{{ p.linkSummary }}</span>
                   </div>
-                  <span style="display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:#f1907f;">Read case study →</span>
+                  <span class="card-cta" style="display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:#f1907f;">Read case study →</span>
                 </div>
               </div>
             </div>
@@ -226,7 +244,7 @@
     <div style="position:absolute;top:-30%;right:-8%;width:50vw;height:50vw;border-radius:50%;background:radial-gradient(circle,rgba(241,144,127,.16) 0%,rgba(255,176,90,.06) 40%,transparent 66%);pointer-events:none;"></div>
     <div style="position:relative;max-width:1120px;margin:0 auto;padding:96px clamp(20px,5vw,40px);">
       <div data-reveal="" style="text-align:center;max-width:640px;margin:0 auto 60px;">
-        <div style="font-size:12px;letter-spacing:0.26em;text-transform:uppercase;color:#ffb05a;font-weight:700;margin-bottom:16px;">How I work</div>
+        <div class="eyebrow" style="font-size:12px;letter-spacing:0.26em;text-transform:uppercase;color:#ffb05a;font-weight:700;margin-bottom:16px;">How I work</div>
         <h2 style="margin:0 0 14px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;color:#ffffff;font-size:clamp(34px,5vw,52px);line-height:1.04;letter-spacing:-0.035em;">My process</h2>
         <p style="margin:0;font-size:17px;line-height:1.55;color:#aeb9d4;">A repeatable path from problem to proof, with every project grounded in evidence and measured against outcomes.</p>
       </div>
@@ -235,7 +253,7 @@
           <div data-reveal="" style="position:relative;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:24px 20px;">
             <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:13px;color:{{ s.color }};border:1.5px solid {{ s.color }};border-radius:100px;padding:3px 11px;">{{ s.tag }}</span>
             <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:21px;color:#fff;letter-spacing:-0.02em;margin:16px 0 8px;">{{ s.title }}</div>
-            <div style="font-size:14px;color:#9caac9;line-height:1.5;">{{ s.desc }}</div>
+            <div class="proc-desc" style="font-size:14px;color:#9caac9;line-height:1.5;">{{ s.desc }}</div>
           </div>
         </sc-for>
       </div>
@@ -246,7 +264,7 @@
   <section id="skills" style="padding:96px clamp(20px,5vw,40px);">
     <div style="max-width:1120px;margin:0 auto;">
       <div data-reveal="" style="text-align:center;max-width:620px;margin:0 auto 56px;">
-        <div style="font-size:12px;letter-spacing:0.26em;text-transform:uppercase;color:#f1907f;font-weight:700;margin-bottom:16px;">Capabilities</div>
+        <div class="eyebrow" style="font-size:12px;letter-spacing:0.26em;text-transform:uppercase;color:#f1907f;font-weight:700;margin-bottom:16px;">Capabilities</div>
         <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;color:#1b2542;font-size:clamp(34px,5vw,52px);line-height:1.04;letter-spacing:-0.035em;">Skills &amp; tools</h2>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:22px;">
@@ -254,7 +272,7 @@
           <h3 style="margin:0 0 20px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:20px;color:#1b2542;display:flex;align-items:center;gap:10px;"><span style="width:10px;height:10px;border-radius:3px;background:#f1907f;"></span>Design skills</h3>
           <div style="display:flex;flex-wrap:wrap;gap:10px;">
             <sc-for list="{{ skills }}" as="sk" hint-placeholder-count="9">
-              <span style="background:#eaf3f8;color:#1b2542;font-weight:600;font-size:13.5px;padding:9px 14px;border-radius:100px;border:1px solid rgba(27,37,66,.06);">{{ sk }}</span>
+              <span class="chip" style="background:#eaf3f8;color:#1b2542;font-weight:600;font-size:13.5px;padding:9px 14px;border-radius:100px;border:1px solid rgba(27,37,66,.06);">{{ sk }}</span>
             </sc-for>
           </div>
         </div>
@@ -264,7 +282,7 @@
             <sc-for list="{{ tools }}" as="tl" hint-placeholder-count="9">
               <div style="display:flex;align-items:center;gap:9px;border:1px solid rgba(27,37,66,.1);border-radius:13px;padding:11px 13px;background:#fbfdfe;">
                 <span style="width:9px;height:9px;border-radius:50%;background:{{ tl.dot }};flex:none;"></span>
-                <span style="font-size:13px;font-weight:600;color:#1b2542;">{{ tl.name }}</span>
+                <span class="chip-text" style="font-size:13px;font-weight:600;color:#1b2542;">{{ tl.name }}</span>
               </div>
             </sc-for>
           </div>
@@ -284,8 +302,8 @@
           <div></div>
           <div style="position:relative;">
             <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:21px;letter-spacing:-0.02em;margin-bottom:4px;">Nicole Neutzling</div>
-            <div style="font-size:11.5px;letter-spacing:0.14em;text-transform:uppercase;color:#ffb05a;font-weight:700;margin-bottom:12px;">Education Consultant</div>
-            <div style="display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.4;color:rgba(255,255,255,.86);">
+            <div class="eyebrow-sm" style="font-size:11.5px;letter-spacing:0.14em;text-transform:uppercase;color:#ffb05a;font-weight:700;margin-bottom:12px;">Education Consultant</div>
+            <div class="about-bullets" style="display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.4;color:rgba(255,255,255,.86);">
               <span>◆ From the classroom to learning design</span>
               <span>◆ AI-supported design &amp; development</span>
             </div>
@@ -293,7 +311,7 @@
         </div>
       </div>
       <div data-reveal="">
-        <div style="font-size:12px;letter-spacing:0.26em;text-transform:uppercase;color:#f1907f;font-weight:700;margin-bottom:16px;">About</div>
+        <div class="eyebrow" style="font-size:12px;letter-spacing:0.26em;text-transform:uppercase;color:#f1907f;font-weight:700;margin-bottom:16px;">About</div>
         <h2 style="margin:0 0 22px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;color:#1b2542;font-size:clamp(30px,4.2vw,44px);line-height:1.06;letter-spacing:-0.03em;">I’m curious by nature.</h2>
         <p style="font-size:16.5px;line-height:1.6;color:#46557a;margin:0 0 16px;">I like exploring new ideas, asking questions, and working through sticky problems that need creative solutions.</p>
         <p style="font-size:16.5px;line-height:1.6;color:#46557a;margin:0 0 16px;">That mindset shapes how I approach instructional design. I bring a research-informed lens to design and development, taking time to understand the learner, the context, and the real problem before deciding what the learning experience should become.</p>
@@ -309,7 +327,7 @@
     <div data-reveal="" style="max-width:1120px;margin:0 auto;border-radius:30px;overflow:hidden;position:relative;isolation:isolate;background:linear-gradient(118deg,#ffc27a 0%,#ffb05a 26%,#f1907f 62%,#b97f9e 100%);padding:clamp(40px,6vw,72px) clamp(28px,5vw,64px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px;">
       <div data-shader-bg aria-hidden="true" class="shader-bg"></div>
       <div style="max-width:680px;position:relative;z-index:1;">
-        <div style="font-size:12px;letter-spacing:0.26em;text-transform:uppercase;color:#1b2542;font-weight:700;margin-bottom:14px;opacity:.7;">Let's work together</div>
+        <div class="eyebrow" style="font-size:12px;letter-spacing:0.26em;text-transform:uppercase;color:#1b2542;font-weight:700;margin-bottom:14px;opacity:.7;">Let's work together</div>
         <h2 style="margin:0 0 16px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;color:#1b2542;font-size:clamp(28px,4.2vw,46px);line-height:1.06;letter-spacing:-0.035em;">Need help bringing AI into your learning, or building learning people actually enjoy?</h2>
         <p style="margin:0;font-size:17px;line-height:1.55;color:#1b2542;opacity:.82;max-width:600px;">From custom AI-built assessment tools to scenario-based courses and co-designed programs, I help teams create learning that's engaging, accessible, and built to work.</p>
       </div>
@@ -325,12 +343,12 @@
       
       <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(28px,4.4vw,44px);line-height:1.05;letter-spacing:-0.03em;color:#fff;max-width:620px;">Curious design for real-world learning.</h2><a class="glass-tint" href="mailto:n.neutzling@gmail.com" style="display:inline-flex;align-items:center;gap:9px;background:#f1907f;color:#1b2542;font-weight:700;font-size:17px;text-decoration:none;padding:16px 36px;border-radius:100px;box-shadow:0 14px 34px -10px rgba(241,144,127,.6);">Email me →</a>
       <div style="display:flex;flex-wrap:wrap;gap:24px;justify-content:center;align-items:center;font-size:15px;">
-        <a href="https://www.linkedin.com/in/nicoleneutzling" target="_blank" rel="noopener" style="color:#ffb05a;text-decoration:none;font-weight:600;border-bottom:2px solid rgba(255,176,90,.5);padding-bottom:2px;">LinkedIn ↗</a>
-        <a href="mailto:n.neutzling@gmail.com" style="color:#ffb05a;text-decoration:none;font-weight:600;border-bottom:2px solid rgba(255,176,90,.5);padding-bottom:2px;">n.neutzling@gmail.com</a>
+        <a class="foot-link" href="https://www.linkedin.com/in/nicoleneutzling" target="_blank" rel="noopener" style="color:#ffb05a;text-decoration:none;font-weight:600;border-bottom:2px solid rgba(255,176,90,.5);padding-bottom:2px;">LinkedIn ↗</a>
+        <a class="foot-link" href="mailto:n.neutzling@gmail.com" style="color:#ffb05a;text-decoration:none;font-weight:600;border-bottom:2px solid rgba(255,176,90,.5);padding-bottom:2px;">n.neutzling@gmail.com</a>
       </div>
       <div style="margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:6px;">
         <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:22px;color:#fff;letter-spacing:-0.03em;">Nicole Neutzling</span>
-        <span style="font-size:12.5px;color:#7e89a8;">© 2026 · Built to WCAG AA · Instructional Design Portfolio</span>
+        <span class="foot-note" style="font-size:12.5px;color:#7e89a8;">© 2026 · Built to WCAG AA · Instructional Design Portfolio</span>
       </div>
     </div>
   </footer>
@@ -341,7 +359,7 @@
       <article onClick="{{ stop }}" style="background:#ffffff;border-radius:26px;max-width:860px;width:100%;overflow:hidden;box-shadow:0 40px 90px -30px rgba(20,29,53,.6);">
         <div style="position:relative;background:{{ sel.headBg }};padding:36px clamp(22px,4vw,40px) 32px;">
           <button class="glass glass-btn" onClick="{{ closeProject }}" aria-label="Close" style="position:absolute;top:18px;right:18px;width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:22px;line-height:1;color:#1b2542;">×</button>
-          <div style="font-size:11.5px;letter-spacing:0.16em;text-transform:uppercase;font-weight:700;color:{{ sel.headSub }};margin-bottom:14px;">{{ sel.context }}</div>
+          <div class="eyebrow-sm" style="font-size:11.5px;letter-spacing:0.16em;text-transform:uppercase;font-weight:700;color:{{ sel.headSub }};margin-bottom:14px;">{{ sel.context }}</div>
           <h2 style="margin:0 0 18px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(26px,4.2vw,38px);line-height:1.06;letter-spacing:-0.03em;color:{{ sel.headText }};max-width:92%;">{{ sel.title }}</h2>
           <div style="display:inline-flex;align-items:center;gap:9px;background:#ffffff;border-radius:14px;padding:11px 16px;">
             <span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:rgba(241,144,127,.16);color:#d76b58;font-weight:800;font-size:12px;">✓</span><span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:15px;color:#1b2542;">{{ sel.outcome }}</span>
@@ -351,16 +369,16 @@
         <div style="padding:clamp(24px,4vw,40px);">
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px;">
             <sc-for list="{{ sel.tools }}" as="t" hint-placeholder-count="4">
-              <span style="font-size:12px;font-weight:600;color:#46557a;border:1px solid rgba(27,37,66,.12);border-radius:100px;padding:5px 12px;">{{ t }}</span>
+              <span class="chip" style="font-size:12px;font-weight:600;color:#46557a;border:1px solid rgba(27,37,66,.12);border-radius:100px;padding:5px 12px;">{{ t }}</span>
             </sc-for>
           </div>
 
           <div style="display:flex;flex-direction:column;gap:26px;">
-            <div><div style="font-family:'Bricolage Grotesque',sans-serif;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;color:#f1907f;font-weight:700;margin-bottom:9px;">Overview</div><p style="margin:0;font-size:16px;line-height:1.62;color:#3b4a6b;">{{ sel.overview }}</p></div>
-            <div><div style="font-family:'Bricolage Grotesque',sans-serif;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;color:#f1907f;font-weight:700;margin-bottom:9px;">The challenge</div><p style="margin:0;font-size:16px;line-height:1.62;color:#3b4a6b;">{{ sel.challenge }}</p></div>
-            <div><div style="font-family:'Bricolage Grotesque',sans-serif;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;color:#f1907f;font-weight:700;margin-bottom:9px;">My role</div><p style="margin:0;font-size:16px;line-height:1.62;color:#3b4a6b;">{{ sel.role }}</p></div>
+            <div><div class="modal-label" style="font-family:'Bricolage Grotesque',sans-serif;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;color:#f1907f;font-weight:700;margin-bottom:9px;">Overview</div><p style="margin:0;font-size:16px;line-height:1.62;color:#3b4a6b;">{{ sel.overview }}</p></div>
+            <div><div class="modal-label" style="font-family:'Bricolage Grotesque',sans-serif;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;color:#f1907f;font-weight:700;margin-bottom:9px;">The challenge</div><p style="margin:0;font-size:16px;line-height:1.62;color:#3b4a6b;">{{ sel.challenge }}</p></div>
+            <div><div class="modal-label" style="font-family:'Bricolage Grotesque',sans-serif;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;color:#f1907f;font-weight:700;margin-bottom:9px;">My role</div><p style="margin:0;font-size:16px;line-height:1.62;color:#3b4a6b;">{{ sel.role }}</p></div>
             <div>
-              <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;color:#f1907f;font-weight:700;margin-bottom:9px;">Design &amp; development approach</div>
+              <div class="modal-label" style="font-family:'Bricolage Grotesque',sans-serif;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;color:#f1907f;font-weight:700;margin-bottom:9px;">Design &amp; development approach</div>
               <p style="margin:0 0 16px;font-size:16px;line-height:1.62;color:#3b4a6b;">{{ sel.approach }}</p>
               <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;">
                 <sc-for list="{{ sel.approachPoints }}" as="pt" hint-placeholder-count="5">
@@ -373,17 +391,17 @@
             </div>
             <sc-if value="{{ sel.hasStatus }}" hint-placeholder-val="{{ false }}">
               <div style="background:#eef5f9;border-radius:16px;padding:22px;">
-                <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;color:#1b2542;font-weight:700;margin-bottom:9px;">{{ sel.statusLabel }}</div>
+                <div class="modal-label" style="font-family:'Bricolage Grotesque',sans-serif;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;color:#1b2542;font-weight:700;margin-bottom:9px;">{{ sel.statusLabel }}</div>
                 <p style="margin:0;font-size:16px;line-height:1.62;color:#3b4a6b;">{{ sel.status }}</p>
               </div>
             </sc-if>
             <div style="background:#f4f9fb;border-radius:16px;padding:22px;border:1px solid rgba(241,144,127,.28);">
-              <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;color:#d76b58;font-weight:700;margin-bottom:9px;">What this project demonstrates</div>
+              <div class="modal-label" style="font-family:'Bricolage Grotesque',sans-serif;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;color:#d76b58;font-weight:700;margin-bottom:9px;">What this project demonstrates</div>
               <p style="margin:0;font-size:16px;line-height:1.62;color:#1b2542;font-weight:500;">{{ sel.demonstrates }}</p>
             </div>
           </div>
 
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px;">
+          <div class="shots-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px;">
             <sc-for list="{{ sel.shots }}" as="shot" hint-placeholder-count="2">
               <div style="height:200px;border-radius:14px;background-image:{{ shot.bg }};background-size:cover;background-position:{{ shot.pos }};display:flex;align-items:flex-end;justify-content:flex-start;border:1px solid rgba(27,37,66,.08);overflow:hidden;">
                 <sc-if value="{{ shot.isImg }}" hint-placeholder-val="{{ false }}">
