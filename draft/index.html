@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nicole Neutzling, Learning Designer and eLearning Developer</title>
+<meta name="claude:search" content="A one-page portfolio website for a learning designer and eLearning developer. Visitors read three case studies with storyboards and course screenshots, browse more projects, see services for clients, and find contact details. Light grey paper look with blue annotation notes and yellow highlighted results, like a reviewed storyboard.">
+<meta name="description" content="Nicole Neutzling designs and builds eLearning for health care, certification prep and professional programs. Available for freelance projects and full-time roles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #F3F5F4;
+    --sheet: #FFFFFF;
+    --ink: #1E2B33;
+    --ink-soft: #4A5961;
+    --pencil: #2D5BD2;
+    --pencil-deep: #1F44A8;
+    --rule: #C9D1D3;
+    --highlight: #FFE45C;
+
+    --serif: "Literata", Georgia, "Times New Roman", serif;
+    --sans: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+
+    --step--1: 0.875rem;
+    --step-0: 1.0625rem;
+    --step-1: 1.3rem;
+    --step-2: 1.625rem;
+    --step-3: 2.125rem;
+    --step-4: clamp(2.4rem, 5.2vw, 4.25rem);
+
+    --gutter: clamp(1.25rem, 4vw, 3rem);
+    --max: 76rem;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: var(--step-0);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: var(--pencil-deep); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--pencil); outline-offset: 3px; border-radius: 2px; }
+
+  .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: #fff; padding: .6rem 1rem; z-index: 10; font-family: var(--sans); }
+  .skip:focus { left: 1rem; top: 1rem; }
+
+  .wrap { max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+
+  h1, h2, h3 { font-weight: 500; line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+  h2 { font-size: var(--step-3); }
+  h3 { font-size: var(--step-2); }
+  p { margin: 0 0 1em; }
+  .measure { max-width: 36em; }
+
+  /* Annotation voice: the blue pencil used on storyboards */
+  .note {
+    font-family: var(--sans);
+    color: var(--pencil-deep);
+    font-size: var(--step--1);
+    line-height: 1.45;
+  }
+
+  /* ---------- Header ---------- */
+  .site-header { padding-block: 1.25rem; }
+  .site-header .wrap { display: flex; flex-wrap: wrap; gap: .5rem 2rem; align-items: baseline; justify-content: space-between; }
+  .brand { font-family: var(--serif); font-size: var(--step-1); font-weight: 600; color: var(--ink); text-decoration: none; }
+  .brand span { font-family: var(--sans); font-weight: 400; font-size: var(--step--1); color: var(--ink-soft); margin-left: .6rem; }
+  @media (max-width: 520px) { .brand span { display: block; margin: .1rem 0 0; } }
+  .site-nav ul { list-style: none; display: flex; gap: 1.5rem; margin: 0; padding: 0; font-family: var(--sans); font-size: var(--step--1); }
+  .site-nav a { color: var(--ink); text-decoration: none; padding-block: .25rem; }
+  .site-nav a:hover { color: var(--pencil-deep); text-decoration: underline; }
+
+  /* ---------- Hero ---------- */
+  .hero { padding-block: clamp(2.5rem, 7vw, 5.5rem) clamp(3rem, 7vw, 6rem); }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; align-items: center; }
+  @media (min-width: 960px) { .hero .wrap { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 4rem; } }
+
+  .hero h1 { font-size: var(--step-4); font-weight: 500; line-height: 1.08; letter-spacing: -0.02em; max-width: 14em; }
+  .hero .lede { font-size: var(--step-1); line-height: 1.55; color: var(--ink-soft); margin-top: 1.5rem; max-width: 30em; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin-top: 2rem; align-items: center; font-family: var(--sans); }
+  .button {
+    display: inline-block; background: var(--ink); color: #fff; text-decoration: none;
+    padding: .85rem 1.4rem; border-radius: 4px; font-weight: 700; font-size: var(--step-0);
+  }
+  .button:hover { background: var(--pencil-deep); text-decoration: none; }
+  .textlink { font-weight: 700; color: var(--ink); }
+
+  /* The annotated storyboard frame: the one loud thing on the page */
+  .frame { margin: 0; }
+  .frame-screen {
+    position: relative; background: var(--sheet); border: 1.5px solid var(--ink);
+    border-radius: 6px; padding: clamp(.5rem, 1.5vw, 1rem);
+    box-shadow: 10px 10px 0 -1px var(--paper), 10px 10px 0 0 var(--rule);
+  }
+  .frame-screen img { border-radius: 2px; }
+  .pin {
+    position: absolute; width: 1.85rem; height: 1.85rem; margin: -.92rem 0 0 -.92rem;
+    border-radius: 50%; background: var(--pencil); color: #fff; display: grid; place-items: center;
+    font-family: var(--sans); font-weight: 700; font-size: .85rem;
+    box-shadow: 0 0 0 4px rgba(45, 91, 210, .22);
+  }
+  .frame-notes { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: .8rem; counter-reset: pin; }
+  @media (min-width: 600px) { .frame-notes { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; } }
+  .frame-notes li { display: grid; grid-template-columns: 1.5rem 1fr; gap: .5rem; counter-increment: pin; }
+  .frame-notes li::before {
+    content: counter(pin); width: 1.35rem; height: 1.35rem; border-radius: 50%; border: 1.5px solid var(--pencil);
+    display: grid; place-items: center; font-weight: 700; font-size: .75rem; margin-top: .05rem;
+  }
+  .frame figcaption { margin-top: 1rem; color: var(--ink-soft); font-family: var(--sans); font-size: var(--step--1); }
+
+  /* ---------- Trust line ---------- */
+  .worked-with { border-block: 1px solid var(--rule); padding-block: 1.25rem; font-family: var(--sans); font-size: var(--step--1); color: var(--ink-soft); }
+  .worked-with strong { color: var(--ink); font-weight: 700; }
+
+  /* ---------- Section rhythm ---------- */
+  .section { padding-block: clamp(4rem, 9vw, 7rem); }
+  .section-head { margin-bottom: clamp(2.5rem, 5vw, 4rem); max-width: 40rem; }
+  .section-head p { color: var(--ink-soft); margin-top: .9rem; }
+
+  /* ---------- Case studies ---------- */
+  .case { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-block: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--rule); }
+  .case:first-of-type { border-top: 0; padding-top: 0; }
+  @media (min-width: 960px) {
+    .case { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 4rem; align-items: start; }
+    .case.flip .case-media { order: 2; }
+  }
+  .case-media { display: grid; gap: 1rem; order: 2; }
+  @media (min-width: 960px) { .case-media { order: 0; } }
+  .case-media figure { margin: 0; }
+  .case-media img { border: 1px solid var(--rule); border-radius: 4px; background: var(--sheet); }
+  .case-media figcaption { margin-top: .5rem; }
+  .case-media .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .case-client { font-family: var(--sans); font-size: var(--step--1); color: var(--ink-soft); margin-bottom: .6rem; }
+  .case h3 { margin-bottom: 1.5rem; }
+
+  .board { margin: 0; display: grid; gap: 1.1rem; }
+  .board div { display: grid; gap: .2rem; }
+  .board dt { font-family: var(--sans); font-weight: 700; font-size: var(--step--1); color: var(--pencil-deep); }
+  .board dd { margin: 0; }
+  .result {
+    background: linear-gradient(transparent 12%, var(--highlight) 12%, var(--highlight) 88%, transparent 88%);
+    box-decoration-break: clone; -webkit-box-decoration-break: clone; padding-inline: .2em;
+  }
+  .tools { font-family: var(--sans); font-size: var(--step--1); color: var(--ink-soft); margin-top: 1.4rem; }
+
+  details.more { margin-top: 1.6rem; border-top: 1px solid var(--rule); }
+  details.more summary {
+    cursor: pointer; list-style: none; font-family: var(--sans); font-weight: 700; padding-block: .9rem;
+    display: flex; justify-content: space-between; align-items: center; color: var(--ink);
+  }
+  details.more summary::-webkit-details-marker { display: none; }
+  details.more summary::after { content: "+"; font-size: 1.4rem; line-height: 1; color: var(--pencil); }
+  details.more[open] summary::after { content: "\2212"; }
+  details.more summary:hover { color: var(--pencil-deep); }
+  .more-body { padding-bottom: .5rem; }
+  .more-body h4 { font-family: var(--sans); font-size: var(--step--1); font-weight: 700; margin: 1.2rem 0 .3rem; color: var(--ink); }
+  .more-body ul { padding-left: 1.1rem; margin: 0; }
+  .more-body li { margin-bottom: .35rem; }
+  .links { list-style: none; padding: 0 !important; margin-top: 1rem !important; font-family: var(--sans); }
+
+  /* ---------- More work ---------- */
+  .shelf { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.5rem; }
+  @media (min-width: 760px) { .shelf { grid-template-columns: repeat(3, 1fr); gap: 2rem; } }
+  .shelf img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; width: 100%; border: 1px solid var(--rule); border-radius: 4px; background: var(--sheet); }
+  .shelf h3 { font-size: var(--step-1); margin: 1rem 0 .4rem; }
+  .shelf p { font-size: var(--step--1); line-height: 1.6; color: var(--ink-soft); font-family: var(--sans); margin-bottom: .6rem; }
+  .shelf .links { margin-top: 0 !important; font-size: var(--step--1); }
+  .shelf .links li + li { margin-top: .25rem; }
+
+  /* ---------- Services ---------- */
+  .services { background: var(--sheet); border-block: 1px solid var(--rule); }
+  .offers { display: grid; gap: 2.5rem; }
+  @media (min-width: 860px) { .offers { grid-template-columns: repeat(3, 1fr); gap: 3rem; } }
+  .offers h3 { font-size: var(--step-1); margin-bottom: .6rem; }
+  .offers p { margin-bottom: .6rem; }
+  .offers .note { margin: 0; }
+
+  .steps-wrap { margin-top: clamp(3rem, 6vw, 4.5rem); padding-top: 2rem; border-top: 1px solid var(--rule); display: grid; gap: 1.5rem; }
+  @media (min-width: 860px) { .steps-wrap { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 3rem; } }
+  .steps-wrap h3 { font-size: var(--step-1); }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; counter-reset: step; }
+  @media (min-width: 640px) { .steps { grid-template-columns: repeat(5, 1fr); gap: 1.25rem; } }
+  .steps li { counter-increment: step; font-family: var(--sans); font-size: var(--step--1); line-height: 1.5; color: var(--ink-soft); }
+  .steps li::before { content: counter(step); display: block; font-family: var(--serif); font-size: var(--step-2); color: var(--pencil); line-height: 1; margin-bottom: .4rem; }
+  .steps strong { display: block; color: var(--ink); font-size: var(--step-0); margin-bottom: .15rem; }
+
+  /* ---------- About ---------- */
+  .about-grid { display: grid; gap: 2.5rem; }
+  @media (min-width: 900px) { .about-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 4.5rem; } }
+  .portrait { margin: 0; max-width: 20rem; }
+  .portrait img { border-radius: 4px; aspect-ratio: 1; object-fit: cover; }
+  .about-body h2 { margin-bottom: 1.5rem; max-width: 18em; }
+  .about-body .measure p:first-child { font-size: var(--step-1); line-height: 1.55; }
+  .kit { display: grid; gap: 1.5rem; margin-top: 2.5rem; font-family: var(--sans); font-size: var(--step--1); }
+  @media (min-width: 640px) { .kit { grid-template-columns: 1fr 1fr; gap: 2rem; } }
+  .kit h3 { font-family: var(--sans); font-size: var(--step--1); font-weight: 700; color: var(--pencil-deep); margin-bottom: .4rem; }
+  .kit p { color: var(--ink-soft); line-height: 1.7; margin: 0; }
+
+  .hiring { margin-top: 2.5rem; padding: 1.25rem 1.4rem; border: 1.5px dashed var(--pencil); border-radius: 6px; max-width: 40rem; }
+  .hiring p { margin: 0; }
+
+  /* ---------- Contact ---------- */
+  .contact { background: var(--ink); color: #E8EDEF; }
+  .contact h2 { font-size: var(--step-4); line-height: 1.08; max-width: 13em; color: #fff; letter-spacing: -0.02em; }
+  .contact p { color: #C2CDD2; max-width: 34em; margin-top: 1.25rem; font-size: var(--step-1); line-height: 1.55; }
+  .contact .textlink { color: #fff; }
+  .contact .button { background: #fff; color: var(--ink); }
+  .contact .button:hover { background: var(--highlight); color: var(--ink); }
+  .contact :focus-visible { outline-color: var(--highlight); }
+
+  .site-footer { background: var(--ink); color: #9AA9B0; font-family: var(--sans); font-size: var(--step--1); padding-block: 2rem 2.5rem; border-top: 1px solid #34444D; }
+  .site-footer p { margin: 0; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top">Nicole Neutzling <span>Learning designer and eLearning developer</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <h1>I turn complex, high-stakes content into training people can actually use.</h1>
+        <p class="lede">I design and build eLearning for health care, certification prep and professional programs, from the first SME conversation to the finished course.</p>
+        <div class="actions">
+          <a class="button" href="mailto:n.neutzling@gmail.com?subject=Learning%20design%20project">Start a project</a>
+          <a class="textlink" href="#work">See my work</a>
+        </div>
+      </div>
+
+      <figure class="frame">
+        <div class="frame-screen">
+          <img src="img/peak-hero.webp" width="940" height="715" alt="A practice exam question from the Peak PMP Prep simulator, with a countdown timer, a flag-for-review box, four answer choices and Previous and Next buttons.">
+          <span class="pin" style="left:31%; top:23%" aria-hidden="true">1</span>
+          <span class="pin" style="left:92%; top:9.5%" aria-hidden="true">2</span>
+          <span class="pin" style="left:93%; top:80.5%" aria-hidden="true">3</span>
+        </div>
+        <ol class="frame-notes note">
+          <li>A countdown timer and 180 questions, timed like the real PMP exam.</li>
+          <li>Learners flag questions to revisit, just as they will on test day.</li>
+          <li>Learners move freely between questions, and every answer saves.</li>
+        </ol>
+        <figcaption>From the exam simulator I built for Peak PMP Prep: five full practice exams, more than 500 questions.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="worked-with">
+    <div class="wrap">
+      <p style="margin:0">Recent work for <strong>Peak PMP Prep</strong>, the <strong>REDI Canada</strong> Real Estate Development Program, and <strong>PHSA</strong> health-care education in British Columbia.</p>
+    </div>
+  </div>
+
+  <section class="section" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="work-title">Selected work</h2>
+        <p>Three projects that show how I work: what the problem was, what I built, and what changed.</p>
+      </div>
+
+      <!-- Peak -->
+      <article class="case" aria-labelledby="peak-title">
+        <div class="case-media">
+          <figure>
+            <img src="img/peak-question.webp" width="1600" height="901" loading="lazy" alt="Storyboard page for the Peak PMP Prep question screen, with style and functionality notes beside the screen design.">
+            <figcaption class="note">Storyboard for the question screen, the screen learners spend the most time on.</figcaption>
+          </figure>
+          <figure>
+            <img src="img/peak-brand.webp" width="1600" height="909" loading="lazy" alt="Brand and visual style storyboard page showing the Peak colour palette, Jost typography and button styles.">
+            <figcaption class="note">Brand and visual style sheet used for every assessment screen.</figcaption>
+          </figure>
+        </div>
+        <div>
+          <p class="case-client">Peak PMP Prep, certification exam prep</p>
+          <h3 id="peak-title">A 10-week PMP exam prep course, from concept to launch in about three months</h3>
+          <dl class="board">
+            <div><dt>The problem</dt><dd>Working professionals needed realistic exam practice and clear feedback, and the course had to launch on a tight timeline.</dd></div>
+            <div><dt>What I did</dt><dd>Structured the content into a 10-week path, built the course in Rise and Storyline, and wrote custom JavaScript to turn Storyline into a full exam simulator.</dd></div>
+            <div><dt>The result</dt><dd><span class="result">5.0 stars from 187 Google reviews, and a 98% exam pass rate.</span></dd></div>
+          </dl>
+          <p class="tools">Articulate Rise, Articulate Storyline, JavaScript, Claude Code</p>
+          <details class="more">
+            <summary>Read the full case study</summary>
+            <div class="more-body">
+              <p>I worked with a subject matter expert, a video producer and a graphic designer. My part was the learning experience: structuring content, supporting development and building the interactive learning and assessment pieces.</p>
+              <h4>How I approached it</h4>
+              <ul>
+                <li>Worked with the SME to set priorities and organize dense exam content</li>
+                <li>Coordinated with video and graphic design for one consistent experience</li>
+                <li>Built exam-style practice for retrieval, application and confidence</li>
+                <li>Used ChatGPT, Claude and Claude Code to write the JavaScript behind five simulators and 500+ questions</li>
+                <li>When Storyline reached its limits, prototyped an app-based exam experience</li>
+              </ul>
+              <h4>Where it is now</h4>
+              <p>The course is being redesigned to improve flow and usability, building on what we learned from the first rapid build.</p>
+              <ul class="links">
+                <li><a href="https://peakpmprep.com/">Visit Peak PMP Prep</a></li>
+                <li><a href="https://docs.google.com/presentation/d/1Ny4dEzIFLJ1Do_qnWHW8AbBcV7f-SEL-/edit?usp=sharing&amp;ouid=118044540957710536406&amp;rtpof=true&amp;sd=true">View the example storyboard</a></li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- REDP -->
+      <article class="case flip" aria-labelledby="redp-title">
+        <div class="case-media">
+          <figure>
+            <img src="img/redp-course.webp" width="1600" height="637" loading="lazy" alt="Course screen titled The CRE Development Process, showing five phases from planning to operations as connected arrows.">
+            <figcaption class="note">The development cycle that ties every course in the program together.</figcaption>
+          </figure>
+          <figure style="max-width: 22rem">
+            <img src="img/redp-workbook.webp" width="1096" height="1410" loading="lazy" alt="Site design plan page from the program workbook, with fields for design elements and implementation.">
+            <figcaption class="note">Workbook template learners fill in as they apply each stage.</figcaption>
+          </figure>
+        </div>
+        <div>
+          <p class="case-client">REDI Canada, professional development</p>
+          <h3 id="redp-title">Nine experts, one connected program for real estate professionals</h3>
+          <dl class="board">
+            <div><dt>The problem</dt><dd>I joined midway, with half of one course built and nine SMEs each bringing their own content. The program risked feeling like nine separate courses.</dd></div>
+            <div><dt>What I did</dt><dd>Worked one-on-one with each expert, organized every course around the real estate development cycle, and planned video lessons with a film crew.</dd></div>
+            <div><dt>The result</dt><dd><span class="result">A single course concept grew into a full program series.</span> I then evaluated the courses and recommended what to improve next.</dd></div>
+          </dl>
+          <p class="tools">Program design, SME consultation, video production, program evaluation</p>
+          <details class="more">
+            <summary>Read the full case study</summary>
+            <div class="more-body">
+              <p>The program is for people already working in real estate. It follows the development cycle, so learners can see how each topic, role and decision connects to the bigger picture.</p>
+              <h4>How I approached it</h4>
+              <ul>
+                <li>Clarified content, audience needs and learning goals with each SME</li>
+                <li>Designed course structures that fit the overall program vision</li>
+                <li>Turned expert knowledge into practical professional learning</li>
+                <li>Kept structure and tone consistent across many contributors</li>
+                <li>Evaluated finished courses and recommended changes to navigation, flow and consistency</li>
+              </ul>
+              <ul class="links">
+                <li><a href="https://redicanada.org/education/redp-online/">Visit the REDP program</a></li>
+                <li><a href="https://share.articulate.com/48rgmoHNFepoRJ7yjQRPm">Open the course</a></li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- PHSA -->
+      <article class="case" aria-labelledby="phsa-title">
+        <div class="case-media">
+          <figure>
+            <img src="img/phsa-title.webp" width="1600" height="1002" loading="lazy" alt="Title screen of the Infection Prevention and Control course, Precautions for High Threat Pathogens, with illustrated health-care workers in protective equipment.">
+            <figcaption class="note">Course title screen, built in Storyline.</figcaption>
+          </figure>
+          <figure>
+            <img src="img/phsa-3is.webp" width="1600" height="1001" loading="lazy" alt="Interactive screen called The 3Is for Managing HTPs, with three icons for Identify, Isolate and Inform.">
+            <figcaption class="note">An interaction on the three first steps: identify, isolate, inform.</figcaption>
+          </figure>
+        </div>
+        <div>
+          <p class="case-client">PHSA, provincial health-care training</p>
+          <h3 id="phsa-title">High Threat Pathogens, a province-wide course for health-care workers</h3>
+          <dl class="board">
+            <div><dt>The problem</dt><dd>Technical content where accuracy matters, for a broad health-care audience. Partway through, after storyboards and style guides were done, the direction changed.</dd></div>
+            <div><dt>What I did</dt><dd>Worked with SMEs to organize the content, wrote storyboards and style guides, built the course in Storyline, then redeveloped it to match the new approach.</dd></div>
+            <div><dt>The result</dt><dd><span class="result">The course was rebuilt mid-project without losing accuracy or polish.</span></dd></div>
+          </dl>
+          <p class="tools">Articulate Storyline, Claude Code, Canva and Canva AI</p>
+          <details class="more">
+            <summary>Read the full case study</summary>
+            <div class="more-body">
+              <p>The course supports consistent learning across the province in a setting where clarity and usability are essential.</p>
+              <h4>How I approached it</h4>
+              <ul>
+                <li>Turned complex information into clear learning sequences</li>
+                <li>Used storyboards to guide structure and stakeholder review</li>
+                <li>Created style guides to keep every screen consistent</li>
+                <li>Built and revised interactions in Storyline</li>
+                <li>Used AI tools to speed up design and production during the redevelopment</li>
+              </ul>
+              <ul class="links">
+                <li><a href="https://picnet.ca/education/education-modules/high-threat-pathogens/">See the course on PICNet</a></li>
+                <li><a href="mailto:n.neutzling@gmail.com?subject=Review%20link%20for%20High%20Threat%20Pathogens">Ask for the Articulate Review link</a></li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="more" aria-labelledby="more-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:2.5rem">
+        <h2 id="more-title">More work</h2>
+      </div>
+      <ul class="shelf">
+        <li>
+          <img src="img/ipac-scenario.webp" width="1600" height="1351" loading="lazy" alt="Break the Chain Challenge, a scenario where a health-care worker completes a point-of-care risk assessment before entering a patient room.">
+          <h3>IPAC refresher for health-care workers</h3>
+          <p>Cut a 90-minute course to a 30-minute refresher, with a scenario that keeps it active and a guide that helps SMEs decide what stays.</p>
+          <ul class="links">
+            <li><a href="https://share.articulate.com/ffOedZW4ped34oUHwgjjA">Try the scenario</a></li>
+            <li><a href="https://docs.google.com/document/d/1oUDGWqAXb2JmLHCMliw53DQqbGZBxs3ZaOzPaaMU3HU/edit?usp=sharing">View the storyboard</a></li>
+            <li><a href="https://docs.google.com/document/d/1gCqGCz6Cr-SIr6JMo3vwJXC3n97LR1d6/edit?usp=sharing&amp;ouid=118044540957710536406&amp;rtpof=true&amp;sd=true">Read the SME guide</a></li>
+          </ul>
+        </li>
+        <li>
+          <img src="img/acc-title.webp" width="1600" height="731" loading="lazy" alt="Trip Leader Qualifications and Essential Training course screen, with a mountain illustration and course menu.">
+          <h3>Alpine Club of Canada trip leader course</h3>
+          <p>Turned a written handbook into scenario-based eLearning for volunteer trip leaders. In progress and being refined with feedback.</p>
+        </li>
+        <li>
+          <img src="img/bow-yamnuska.webp" width="1600" height="905" loading="lazy" alt="Illustrated title screen for Îyâ Mnathka, Mount Yamnuska, from the Bow Valley interaction.">
+          <h3>Mountains of the Bow Valley</h3>
+          <p>A personal Storyline challenge where dials and sliders let learners explore the peaks, with custom visuals and audio.</p>
+          <ul class="links">
+            <li><a href="https://360.articulate.com/review/content/e2773788-ecde-4cd9-8eaa-e242049a01f8/review">Open on Articulate Review</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section services" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="services-title">How I can help</h2>
+        <p>I work with health organizations, nonprofits, training companies and professional associations, either on a full build or on one part of it.</p>
+      </div>
+      <div class="offers">
+        <div>
+          <h3>Design and build a new course</h3>
+          <p>From needs analysis and storyboards to a finished, accessible course in Rise or Storyline, ready for your LMS.</p>
+          <p class="note">Like the Peak PMP and PHSA courses.</p>
+        </div>
+        <div>
+          <h3>Fix, shorten or connect existing training</h3>
+          <p>An outside review of courses you already have, with clear recommendations, or a redesign that makes them shorter and more focused.</p>
+          <p class="note">Like the REDP evaluation and the IPAC refresher.</p>
+        </div>
+        <div>
+          <h3>Build custom practice and interactions</h3>
+          <p>Exam simulators, scenarios and interactions that go past what authoring tools do out of the box, using code and AI tools where they help.</p>
+          <p class="note">Like the Peak exam simulator.</p>
+        </div>
+      </div>
+
+      <div class="steps-wrap">
+        <h3>How a project runs</h3>
+        <ol class="steps">
+          <li><strong>Analyze</strong>Talk to SMEs and learners to find the real gap.</li>
+          <li><strong>Design</strong>Objectives, storyboards and a style guide you sign off on.</li>
+          <li><strong>Develop</strong>Build the course, interactions and assessments.</li>
+          <li><strong>Pilot</strong>Test with real learners and fix what gets in the way.</li>
+          <li><strong>Evaluate</strong>Check the results and recommend next steps.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="wrap about-grid">
+      <figure class="portrait">
+        <img src="img/nicole.webp" width="1254" height="1254" loading="lazy" alt="Portrait of Nicole Neutzling.">
+      </figure>
+      <div class="about-body">
+        <h2 id="about-title">I came to learning design from the classroom.</h2>
+        <div class="measure">
+          <p>Teaching showed me that information is not the same as learning. Studying in an experiential program in Australia confirmed it: people learn when the material feels real and connects to their own work.</p>
+          <p>So I start every project by understanding the learner, the context and the actual problem before deciding what the course should be. I'm comfortable in the space between "I don't know yet" and "let's figure out what's possible", whether that's dense content, a new tool, an accessibility requirement or a project that changes direction halfway through.</p>
+          <p>I build learning that is practical, accessible and human.</p>
+        </div>
+        <div class="kit">
+          <div>
+            <h3>Design skills</h3>
+            <p>Needs analysis, SME consultation, storyboarding, style guides, scenario writing, assessment design, accessibility (WCAG), program evaluation</p>
+          </div>
+          <div>
+            <h3>Tools</h3>
+            <p>Articulate Storyline and Rise, JavaScript, Claude Code, ChatGPT, Canva, Adobe Premiere and Photoshop, SCORM and LMS platforms</p>
+          </div>
+        </div>
+        <div class="hiring">
+          <p><strong>Hiring for an instructional design role?</strong> I'm also open to full-time positions. <a href="https://www.linkedin.com/in/nicoleneutzling">See my experience on LinkedIn</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <h2 id="contact-title">Have a course that needs to work better?</h2>
+      <p>Tell me who your learners are and what they need to be able to do. I'll tell you how I'd approach it.</p>
+      <div class="actions">
+        <a class="button" href="mailto:n.neutzling@gmail.com?subject=Learning%20design%20project">Email n.neutzling@gmail.com</a>
+        <a class="textlink" href="https://www.linkedin.com/in/nicoleneutzling">Connect on LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Nicole Neutzling, learning designer and eLearning developer. Built to WCAG 2.1 AA.</p>
+  </div>
+</footer>
+</body>
+</html>
