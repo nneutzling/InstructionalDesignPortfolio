@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nicole Neutzling, learning designer (studio draft)</title>
+<meta name="claude:search" content="An interactive one-page portfolio for a learning designer. An illustrated design studio scene opens the page: clicking the computer, storyboard wall, binders, window, bookshelf, sticky notes, clipboard or letter tray slides in a panel with that project or section. Below it the full case studies, services, about and contact sections follow. Pale sage studio with blue-pencil notes and a desk lamp that switches on.">
+<meta name="description" content="Nicole Neutzling designs and builds eLearning for health care, certification prep and professional programs. Available for freelance projects and full-time roles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #F3F5F4;
+    --sheet: #FFFFFF;
+    --ink: #1E2B33;
+    --ink-soft: #4A5961;
+    --pencil: #2D5BD2;
+    --pencil-deep: #1F44A8;
+    --rule: #C9D1D3;
+    --highlight: #FFE45C;
+
+    --serif: "Literata", Georgia, "Times New Roman", serif;
+    --sans: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+
+    --step--1: 0.875rem;
+    --step-0: 1.0625rem;
+    --step-1: 1.3rem;
+    --step-2: 1.625rem;
+    --step-3: 2.125rem;
+    --step-4: clamp(2.4rem, 5.2vw, 4.25rem);
+
+    --gutter: clamp(1.25rem, 4vw, 3rem);
+    --max: 76rem;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: var(--step-0);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: var(--pencil-deep); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--pencil); outline-offset: 3px; border-radius: 2px; }
+
+  .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: #fff; padding: .6rem 1rem; z-index: 10; font-family: var(--sans); }
+  .skip:focus { left: 1rem; top: 1rem; }
+
+  .wrap { max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+
+  h1, h2, h3 { font-weight: 500; line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+  h2 { font-size: var(--step-3); }
+  h3 { font-size: var(--step-2); }
+  p { margin: 0 0 1em; }
+  .measure { max-width: 36em; }
+
+  /* Annotation voice: the blue pencil used on storyboards */
+  .note {
+    font-family: var(--sans);
+    color: var(--pencil-deep);
+    font-size: var(--step--1);
+    line-height: 1.45;
+  }
+
+  /* ---------- Header ---------- */
+  .site-header { padding-block: 1.25rem; }
+  .site-header .wrap { display: flex; flex-wrap: wrap; gap: .5rem 2rem; align-items: baseline; justify-content: space-between; }
+  .brand { font-family: var(--serif); font-size: var(--step-1); font-weight: 600; color: var(--ink); text-decoration: none; }
+  .brand span { font-family: var(--sans); font-weight: 400; font-size: var(--step--1); color: var(--ink-soft); margin-left: .6rem; }
+  @media (max-width: 520px) { .brand span { display: block; margin: .1rem 0 0; } }
+  .site-nav ul { list-style: none; display: flex; gap: 1.5rem; margin: 0; padding: 0; font-family: var(--sans); font-size: var(--step--1); }
+  .site-nav a { color: var(--ink); text-decoration: none; padding-block: .25rem; }
+  .site-nav a:hover { color: var(--pencil-deep); text-decoration: underline; }
+
+  /* ---------- Hero ---------- */
+  .hero { padding-block: clamp(2.5rem, 7vw, 5.5rem) clamp(3rem, 7vw, 6rem); }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; align-items: center; }
+  @media (min-width: 960px) { .hero .wrap { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 4rem; } }
+
+  .hero h1 { font-size: var(--step-4); font-weight: 500; line-height: 1.08; letter-spacing: -0.02em; max-width: 14em; }
+  .hero .lede { font-size: var(--step-1); line-height: 1.55; color: var(--ink-soft); margin-top: 1.5rem; max-width: 30em; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin-top: 2rem; align-items: center; font-family: var(--sans); }
+  .button {
+    display: inline-block; background: var(--ink); color: #fff; text-decoration: none;
+    padding: .85rem 1.4rem; border-radius: 4px; font-weight: 700; font-size: var(--step-0);
+  }
+  .button:hover { background: var(--pencil-deep); text-decoration: none; }
+  .textlink { font-weight: 700; color: var(--ink); }
+
+  /* The annotated storyboard frame: the one loud thing on the page */
+  .frame { margin: 0; }
+  .frame-screen {
+    position: relative; background: var(--sheet); border: 1.5px solid var(--ink);
+    border-radius: 6px; padding: clamp(.5rem, 1.5vw, 1rem);
+    box-shadow: 10px 10px 0 -1px var(--paper), 10px 10px 0 0 var(--rule);
+  }
+  .frame-screen img { border-radius: 2px; }
+  .pin {
+    position: absolute; width: 1.85rem; height: 1.85rem; margin: -.92rem 0 0 -.92rem;
+    border-radius: 50%; background: var(--pencil); color: #fff; display: grid; place-items: center;
+    font-family: var(--sans); font-weight: 700; font-size: .85rem;
+    box-shadow: 0 0 0 4px rgba(45, 91, 210, .22);
+  }
+  .frame-notes { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: .8rem; counter-reset: pin; }
+  @media (min-width: 600px) { .frame-notes { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; } }
+  .frame-notes li { display: grid; grid-template-columns: 1.5rem 1fr; gap: .5rem; counter-increment: pin; }
+  .frame-notes li::before {
+    content: counter(pin); width: 1.35rem; height: 1.35rem; border-radius: 50%; border: 1.5px solid var(--pencil);
+    display: grid; place-items: center; font-weight: 700; font-size: .75rem; margin-top: .05rem;
+  }
+  .frame figcaption { margin-top: 1rem; color: var(--ink-soft); font-family: var(--sans); font-size: var(--step--1); }
+
+  /* ---------- Trust line ---------- */
+  .worked-with { border-block: 1px solid var(--rule); padding-block: 1.25rem; font-family: var(--sans); font-size: var(--step--1); color: var(--ink-soft); }
+  .worked-with strong { color: var(--ink); font-weight: 700; }
+
+  /* ---------- Section rhythm ---------- */
+  .section { padding-block: clamp(4rem, 9vw, 7rem); }
+  .section-head { margin-bottom: clamp(2.5rem, 5vw, 4rem); max-width: 40rem; }
+  .section-head p { color: var(--ink-soft); margin-top: .9rem; }
+
+  /* ---------- Case studies ---------- */
+  .case { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-block: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--rule); }
+  .case:first-of-type { border-top: 0; padding-top: 0; }
+  @media (min-width: 960px) {
+    .case { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 4rem; align-items: start; }
+    .case.flip .case-media { order: 2; }
+  }
+  .case-media { display: grid; gap: 1rem; order: 2; }
+  @media (min-width: 960px) { .case-media { order: 0; } }
+  .case-media figure { margin: 0; }
+  .case-media img { border: 1px solid var(--rule); border-radius: 4px; background: var(--sheet); }
+  .case-media figcaption { margin-top: .5rem; }
+  .case-media .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .case-client { font-family: var(--sans); font-size: var(--step--1); color: var(--ink-soft); margin-bottom: .6rem; }
+  .case h3 { margin-bottom: 1.5rem; }
+
+  .board { margin: 0; display: grid; gap: 1.1rem; }
+  .board div { display: grid; gap: .2rem; }
+  .board dt { font-family: var(--sans); font-weight: 700; font-size: var(--step--1); color: var(--pencil-deep); }
+  .board dd { margin: 0; }
+  .result {
+    background: linear-gradient(transparent 12%, var(--highlight) 12%, var(--highlight) 88%, transparent 88%);
+    box-decoration-break: clone; -webkit-box-decoration-break: clone; padding-inline: .2em;
+  }
+  .tools { font-family: var(--sans); font-size: var(--step--1); color: var(--ink-soft); margin-top: 1.4rem; }
+
+  details.more { margin-top: 1.6rem; border-top: 1px solid var(--rule); }
+  details.more summary {
+    cursor: pointer; list-style: none; font-family: var(--sans); font-weight: 700; padding-block: .9rem;
+    display: flex; justify-content: space-between; align-items: center; color: var(--ink);
+  }
+  details.more summary::-webkit-details-marker { display: none; }
+  details.more summary::after { content: "+"; font-size: 1.4rem; line-height: 1; color: var(--pencil); }
+  details.more[open] summary::after { content: "\2212"; }
+  details.more summary:hover { color: var(--pencil-deep); }
+  .more-body { padding-bottom: .5rem; }
+  .more-body h4 { font-family: var(--sans); font-size: var(--step--1); font-weight: 700; margin: 1.2rem 0 .3rem; color: var(--ink); }
+  .more-body ul { padding-left: 1.1rem; margin: 0; }
+  .more-body li { margin-bottom: .35rem; }
+  .links { list-style: none; padding: 0 !important; margin-top: 1rem !important; font-family: var(--sans); }
+
+  /* ---------- More work ---------- */
+  .shelf { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.5rem; }
+  @media (min-width: 760px) { .shelf { grid-template-columns: repeat(3, 1fr); gap: 2rem; } }
+  .shelf img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; width: 100%; border: 1px solid var(--rule); border-radius: 4px; background: var(--sheet); }
+  .shelf h3 { font-size: var(--step-1); margin: 1rem 0 .4rem; }
+  .shelf p { font-size: var(--step--1); line-height: 1.6; color: var(--ink-soft); font-family: var(--sans); margin-bottom: .6rem; }
+  .shelf .links { margin-top: 0 !important; font-size: var(--step--1); }
+  .shelf .links li + li { margin-top: .25rem; }
+
+  /* ---------- Services ---------- */
+  .services { background: var(--sheet); border-block: 1px solid var(--rule); }
+  .offers { display: grid; gap: 2.5rem; }
+  @media (min-width: 860px) { .offers { grid-template-columns: repeat(3, 1fr); gap: 3rem; } }
+  .offers h3 { font-size: var(--step-1); margin-bottom: .6rem; }
+  .offers p { margin-bottom: .6rem; }
+  .offers .note { margin: 0; }
+
+  .steps-wrap { margin-top: clamp(3rem, 6vw, 4.5rem); padding-top: 2rem; border-top: 1px solid var(--rule); display: grid; gap: 1.5rem; }
+  @media (min-width: 860px) { .steps-wrap { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 3rem; } }
+  .steps-wrap h3 { font-size: var(--step-1); }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; counter-reset: step; }
+  @media (min-width: 640px) { .steps { grid-template-columns: repeat(5, 1fr); gap: 1.25rem; } }
+  .steps li { counter-increment: step; font-family: var(--sans); font-size: var(--step--1); line-height: 1.5; color: var(--ink-soft); }
+  .steps li::before { content: counter(step); display: block; font-family: var(--serif); font-size: var(--step-2); color: var(--pencil); line-height: 1; margin-bottom: .4rem; }
+  .steps strong { display: block; color: var(--ink); font-size: var(--step-0); margin-bottom: .15rem; }
+
+  /* ---------- About ---------- */
+  .about-grid { display: grid; gap: 2.5rem; }
+  @media (min-width: 900px) { .about-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 4.5rem; } }
+  .portrait { margin: 0; max-width: 20rem; }
+  .portrait img { border-radius: 4px; aspect-ratio: 1; object-fit: cover; }
+  .about-body h2 { margin-bottom: 1.5rem; max-width: 18em; }
+  .about-body .measure p:first-child { font-size: var(--step-1); line-height: 1.55; }
+  .kit { display: grid; gap: 1.5rem; margin-top: 2.5rem; font-family: var(--sans); font-size: var(--step--1); }
+  @media (min-width: 640px) { .kit { grid-template-columns: 1fr 1fr; gap: 2rem; } }
+  .kit h3 { font-family: var(--sans); font-size: var(--step--1); font-weight: 700; color: var(--pencil-deep); margin-bottom: .4rem; }
+  .kit p { color: var(--ink-soft); line-height: 1.7; margin: 0; }
+
+  .hiring { margin-top: 2.5rem; padding: 1.25rem 1.4rem; border: 1.5px dashed var(--pencil); border-radius: 6px; max-width: 40rem; }
+  .hiring p { margin: 0; }
+
+  /* ---------- Contact ---------- */
+  .contact { background: var(--ink); color: #E8EDEF; }
+  .contact h2 { font-size: var(--step-4); line-height: 1.08; max-width: 13em; color: #fff; letter-spacing: -0.02em; }
+  .contact p { color: #C2CDD2; max-width: 34em; margin-top: 1.25rem; font-size: var(--step-1); line-height: 1.55; }
+  .contact .textlink { color: #fff; }
+  .contact .button { background: #fff; color: var(--ink); }
+  .contact .button:hover { background: var(--highlight); color: var(--ink); }
+  .contact :focus-visible { outline-color: var(--highlight); }
+
+  .site-footer { background: var(--ink); color: #9AA9B0; font-family: var(--sans); font-size: var(--step--1); padding-block: 2rem 2.5rem; border-top: 1px solid #34444D; }
+  .site-footer p { margin: 0; }
+
+  /* ---------- Studio scene ---------- */
+  .intro { padding-block: clamp(2rem, 5vw, 3.5rem) clamp(1.5rem, 3vw, 2.5rem); }
+  .intro .wrap { display: grid; gap: 1.5rem 4rem; align-items: end; }
+  @media (min-width: 960px) { .intro .wrap { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+  .intro h1 { font-size: clamp(2.2rem, 4.6vw, 3.9rem); line-height: 1.08; letter-spacing: -0.02em; font-weight: 500; }
+  .intro .lede { font-size: var(--step-1); line-height: 1.55; color: var(--ink-soft); margin: 0; }
+  .intro .actions { margin-top: 1.25rem; }
+
+  .studio { position: relative; max-width: 100rem; margin-inline: auto; overflow-x: clip; }
+  .studio svg { display: block; width: 100%; height: auto; }
+  .obj { cursor: pointer; outline: none; }
+  .obj .art { transition: transform .25s ease; transform-box: fill-box; transform-origin: 50% 100%; }
+  .obj:hover .art, .obj:focus-visible .art, .obj.is-hot .art { transform: translateY(-6px); }
+  .obj .hit { fill: transparent; stroke: none; }
+  .obj:focus-visible .hit { stroke: var(--pencil); stroke-width: 4; stroke-dasharray: 10 7; }
+  .dot { fill: var(--pencil); }
+  .ring { fill: none; stroke: var(--pencil); stroke-width: 3; opacity: 0; transform-box: fill-box; transform-origin: center; }
+  .lit .ring { animation: ping 1.6s ease-out 1 both; animation-delay: var(--d, 0s); }
+  @keyframes ping { 0% { opacity: .9; transform: scale(.6); } 100% { opacity: 0; transform: scale(2.4); } }
+  .cone { opacity: 0; transition: opacity .6s ease; pointer-events: none; }
+  .lamp-on .cone { opacity: .42; }
+  .bulb { fill: #E7ECEA; transition: fill .4s ease; }
+  .lamp-on .bulb { fill: var(--highlight); }
+
+  .tag {
+    position: absolute; transform: translate(-50%, -100%); pointer-events: none;
+    font-family: var(--sans); font-size: var(--step--1); font-weight: 700; color: #fff;
+    background: var(--pencil-deep); padding: .35rem .65rem; border-radius: 4px; white-space: nowrap;
+    opacity: 0; transition: opacity .15s ease;
+  }
+  .tag::after { content: ""; position: absolute; left: 50%; bottom: -5px; margin-left: -5px; border: 5px solid transparent; border-bottom: 0; border-top-color: var(--pencil-deep); }
+  .tag.show { opacity: 1; }
+  .tag.edge-r { transform: translate(-90%, -100%); }
+  .tag.edge-r::after { left: 90%; }
+
+  .studio-guide { border-bottom: 1px solid var(--rule); padding-block: 1rem 1.5rem; }
+  .studio-guide .wrap { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; }
+  .studio-guide p { margin: 0; font-family: var(--sans); font-size: var(--step--1); color: var(--ink-soft); }
+  .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .chips button {
+    font: 700 var(--step--1)/1 var(--sans); color: var(--ink); background: var(--sheet);
+    border: 1.5px solid var(--rule); border-radius: 999px; padding: .7rem 1rem; min-height: 44px; cursor: pointer;
+  }
+  .chips button:hover { border-color: var(--pencil); color: var(--pencil-deep); }
+
+  /* ---------- Drawer ---------- */
+  dialog.drawer {
+    position: fixed; inset: 0 0 0 auto; margin: 0; height: 100dvh; max-height: 100dvh; width: min(44rem, 100%); max-width: 100%; overflow-x: hidden;
+    border: 0; padding: 0; background: var(--paper); color: var(--ink);
+    box-shadow: -24px 0 60px rgba(30, 43, 51, .25);
+  }
+  dialog.drawer::backdrop { background: rgba(30, 43, 51, .45); }
+  dialog.drawer[open] { animation: slide .32s cubic-bezier(.2, .8, .2, 1); }
+  @keyframes slide { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    dialog.drawer[open], .lit .ring { animation: none; }
+    .obj .art, .cone, .bulb { transition: none; }
+  }
+  .drawer-bar {
+    position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: .75rem clamp(1.25rem, 4vw, 2.25rem); background: var(--paper); border-bottom: 1px solid var(--rule);
+    font-family: var(--sans); font-size: var(--step--1); color: var(--ink-soft);
+  }
+  .drawer-bar button, .drawer-next {
+    font: 700 var(--step--1)/1 var(--sans); min-height: 44px; padding: .6rem 1rem; border-radius: 4px; cursor: pointer;
+    background: var(--ink); color: #fff; border: 0;
+  }
+  .drawer-body { padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1.25rem, 4vw, 2.25rem) 3rem; }
+  .drawer-body .wrap { padding: 0; }
+  .drawer-body .section, .drawer-body .case { padding: 0; border: 0; background: none; }
+  .drawer-body .case, .drawer-body .about-grid, .drawer-body .offers, .drawer-body .steps-wrap, .drawer-body .kit { grid-template-columns: minmax(0, 1fr) !important; }
+  .drawer-body .case-media { order: 0; }
+  .drawer-body * { min-width: 0; }
+  .drawer-body .steps { grid-template-columns: minmax(0, 1fr) !important; }
+  .drawer-body .shelf { grid-template-columns: minmax(0, 1fr) !important; }
+  .drawer-body .portrait { max-width: 12rem; }
+  .drawer-body .section-head { margin-bottom: 2rem; }
+  .drawer-body.dark { background: var(--ink); color: #E8EDEF; min-height: calc(100dvh - 70px); }
+  .drawer-body.dark h2 { font-size: var(--step-3); }
+  .drawer-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); display: flex; justify-content: flex-end; }
+  .drawer-body.dark .drawer-foot { border-color: #34444D; }
+  .drawer-body.dark .drawer-next { background: #fff; color: var(--ink); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top">Nicole Neutzling <span>Learning designer and eLearning developer</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="intro" id="top">
+    <div class="wrap">
+      <h1>I turn complex, high&#8209;stakes content into training people can actually use.</h1>
+      <div>
+        <p class="lede">I design and build eLearning for health care, certification prep and professional programs. Look around my studio to see the work.</p>
+        <div class="actions">
+          <a class="button" href="mailto:n.neutzling@gmail.com?subject=Learning%20design%20project">Start a project</a>
+          <a class="textlink" href="#work">Skip to the case studies</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="studio" id="studio">
+    <svg viewBox="0 0 1600 900" role="group" aria-label="An illustrated design studio. Each object opens part of the portfolio." stroke="#1E2B33" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <defs>
+        <clipPath id="glass"><rect x="1080" y="110" width="360" height="340"/></clipPath>
+      </defs>
+      <rect x="0" y="0" width="1600" height="760" fill="#DCE4E1" stroke="none"/>
+      <rect x="0" y="760" width="1600" height="140" fill="#C3CCC8" stroke="none"/>
+      <line x1="0" y1="760" x2="1600" y2="760"/>
+
+      <!-- Window: Bow Valley and ACC -->
+      <g class="obj" data-key="mountains" tabindex="0" role="button" aria-label="Window onto the mountains: Bow Valley and Alpine Club projects">
+        <rect class="hit" x="1040" y="78" width="440" height="420"/>
+        <g class="art">
+          <rect x="1060" y="90" width="400" height="380" fill="#FFFFFF"/>
+          <g clip-path="url(#glass)" stroke="none">
+            <rect x="1080" y="110" width="360" height="340" fill="#CFE3EE"/>
+            <circle cx="1385" cy="165" r="22" fill="#FFF3B0"/>
+            <polygon points="1080,360 1150,250 1200,300 1262,198 1330,290 1385,238 1440,320 1440,450 1080,450" fill="#8FA6B8"/>
+            <polygon points="1262,198 1240,236 1256,228 1270,240 1284,224" fill="#FFFFFF"/>
+            <polygon points="1150,250 1134,276 1150,268 1164,274" fill="#FFFFFF"/>
+            <polygon points="1080,450 1080,384 1140,332 1232,322 1250,346 1302,352 1362,420 1440,404 1440,450" fill="#5D7487"/>
+            <g fill="#3F6B57">
+              <polygon points="1100,450 1116,402 1132,450"/><polygon points="1126,450 1145,392 1164,450"/>
+              <polygon points="1300,450 1314,410 1328,450"/><polygon points="1380,450 1398,398 1416,450"/>
+              <polygon points="1408,450 1422,414 1436,450"/>
+            </g>
+          </g>
+          <rect x="1080" y="110" width="360" height="340" fill="none"/>
+          <line x1="1260" y1="110" x2="1260" y2="450" stroke="#FFFFFF" stroke-width="10"/>
+          <line x1="1080" y1="280" x2="1440" y2="280" stroke="#FFFFFF" stroke-width="10"/>
+          <rect x="1044" y="470" width="432" height="18" fill="#FFFFFF"/>
+        </g>
+      </g>
+
+      <!-- Bookshelf: About -->
+      <g class="obj" data-key="about" tabindex="0" role="button" aria-label="Bookshelf: about me, skills and tools">
+        <rect class="hit" x="48" y="60" width="296" height="706"/>
+        <g class="art">
+          <path d="M150 120 L160 88 L210 88 L220 120 Z" fill="#E8766A"/>
+          <ellipse cx="170" cy="78" rx="16" ry="26" fill="#3F6B57" transform="rotate(-25 170 78)"/>
+          <ellipse cx="200" cy="74" rx="16" ry="28" fill="#4E8068" transform="rotate(20 200 74)"/>
+          <ellipse cx="186" cy="68" rx="12" ry="26" fill="#3F6B57"/>
+          <rect x="60" y="120" width="270" height="640" fill="#2F4A5A"/>
+          <g id="books"></g>
+          <g fill="#2F4A5A">
+            <rect x="72" y="258" width="246" height="12"/><rect x="72" y="398" width="246" height="12"/>
+            <rect x="72" y="538" width="246" height="12"/><rect x="72" y="678" width="246" height="12"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- Pinboard: PHSA -->
+      <g class="obj" data-key="phsa" tabindex="0" role="button" aria-label="Storyboard wall: PHSA High Threat Pathogens course">
+        <rect class="hit" x="388" y="58" width="484" height="314"/>
+        <g class="art" transform="translate(0 -40)">
+          <rect x="400" y="110" width="460" height="290" rx="6" fill="#EFE6D6"/>
+          <g id="cards"></g>
+          <polyline points="485,150 630,170 775,150 775,290 630,300 485,290" fill="none" stroke="#2D5BD2" stroke-width="2.5" stroke-dasharray="1 0"/>
+          <g id="pins"></g>
+        </g>
+      </g>
+
+      <!-- Sticky notes: process -->
+      <g class="obj" data-key="process" tabindex="0" role="button" aria-label="Sticky notes: how I work and the services I offer">
+        <rect class="hit" x="890" y="62" width="130" height="276"/>
+        <g class="art" id="notes" font-family="Literata, Georgia, serif" font-size="17"></g>
+      </g>
+
+      <!-- Clipboard: IPAC -->
+      <g class="obj" data-key="ipac" tabindex="0" role="button" aria-label="Clipboard checklist: IPAC refresher for health-care workers">
+        <rect class="hit" x="1484" y="150" width="104" height="210"/>
+        <g class="art">
+          <line x1="1535" y1="150" x2="1535" y2="176"/>
+          <rect x="1494" y="176" width="82" height="170" rx="6" fill="#A47C57"/>
+          <rect x="1504" y="196" width="62" height="140" fill="#FFFFFF"/>
+          <rect x="1516" y="168" width="38" height="18" rx="4" fill="#9AA9B0"/>
+          <g fill="none" stroke-width="2.5">
+            <polyline points="1512,222 1517,228 1526,214" stroke="#2D5BD2"/><line x1="1532" y1="222" x2="1558" y2="222"/>
+            <polyline points="1512,252 1517,258 1526,244" stroke="#2D5BD2"/><line x1="1532" y1="252" x2="1558" y2="252"/>
+            <polyline points="1512,282 1517,288 1526,274" stroke="#2D5BD2"/><line x1="1532" y1="282" x2="1552" y2="282"/>
+            <rect x="1511" y="304" width="12" height="12"/><line x1="1532" y1="312" x2="1556" y2="312"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- Desk -->
+      <g>
+        <rect x="400" y="608" width="24" height="252" fill="#A9825B"/>
+        <rect x="1496" y="608" width="24" height="252" fill="#A9825B"/>
+        <rect x="1250" y="608" width="230" height="200" fill="#B8916A"/>
+        <line x1="1250" y1="708" x2="1480" y2="708"/>
+        <line x1="1340" y1="658" x2="1390" y2="658" stroke-width="6"/>
+        <line x1="1340" y1="758" x2="1390" y2="758" stroke-width="6"/>
+        <rect x="380" y="584" width="1140" height="26" fill="#B8916A"/>
+        <rect x="360" y="560" width="1180" height="26" rx="3" fill="#D8B48A"/>
+      </g>
+
+      <!-- Binders: REDP -->
+      <g class="obj" data-key="redp" tabindex="0" role="button" aria-label="Binders and blueprints: Real Estate Development Program">
+        <rect class="hit" x="418" y="424" width="216" height="140"/>
+        <g class="art">
+          <rect x="430" y="440" width="58" height="120" rx="3" fill="#2D5BD2"/>
+          <rect x="440" y="462" width="38" height="26" fill="#FFFFFF" stroke-width="2"/>
+          <text x="459" y="480" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="11" fill="#1E2B33" stroke="none">REDP</text>
+          <circle cx="459" cy="530" r="7" fill="#FFFFFF" stroke-width="2"/>
+          <rect x="492" y="456" width="50" height="104" rx="3" fill="#1E2B33" stroke="#1E2B33"/>
+          <rect x="500" y="474" width="34" height="6" fill="#FFE45C" stroke="none"/>
+          <rect x="552" y="528" width="76" height="32" rx="16" fill="#A9CCEB"/>
+          <ellipse cx="612" cy="544" rx="9" ry="16" fill="#D6E7F5"/>
+          <path d="M600 500 L630 470 L640 480 L612 512 Z" fill="#A9CCEB"/>
+        </g>
+      </g>
+
+      <!-- Monitor: Peak -->
+      <g class="obj" data-key="peak" tabindex="0" role="button" aria-label="Computer: Peak PMP Prep exam simulator">
+        <rect class="hit" x="640" y="326" width="320" height="238"/>
+        <g class="art"><g transform="translate(800 562) scale(0.85) translate(-820 -562)">
+          <rect x="804" y="528" width="32" height="26" fill="#2F4A5A"/>
+          <rect x="756" y="550" width="128" height="12" rx="4" fill="#2F4A5A"/>
+          <rect x="640" y="300" width="360" height="232" rx="12" fill="#1E2B33"/>
+          <rect x="656" y="316" width="328" height="198" rx="3" fill="#FFFFFF" stroke="none"/>
+          <g stroke="none">
+            <polygon points="676,342 686,326 696,342" fill="#1CC5C4"/><polygon points="670,342 678,330 686,342" fill="#F2C300"/>
+            <text x="706" y="342" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="20" fill="#1E2B33">229:54</text>
+            <text x="966" y="341" text-anchor="end" font-family="Atkinson Hyperlegible, sans-serif" font-size="11" fill="#7A878D">Question 1 of 180</text>
+            <rect x="672" y="352" width="296" height="44" rx="3" fill="#EFEFEF"/>
+            <rect x="682" y="362" width="250" height="6" rx="3" fill="#B7C0C4"/>
+            <rect x="682" y="376" width="200" height="6" rx="3" fill="#B7C0C4"/>
+          </g>
+          <g stroke-width="2" fill="#FFFFFF" stroke="#9AA9B0">
+            <circle cx="684" cy="414" r="6"/><circle cx="684" cy="436" r="6" stroke="#1CC5C4"/><circle cx="684" cy="458" r="6"/><circle cx="684" cy="480" r="6"/>
+          </g>
+          <g stroke="none">
+            <circle cx="684" cy="436" r="3" fill="#1CC5C4"/>
+            <rect x="698" y="411" width="60" height="6" rx="3" fill="#C9D1D3"/>
+            <rect x="698" y="433" width="66" height="6" rx="3" fill="#1E2B33"/>
+            <rect x="698" y="455" width="52" height="6" rx="3" fill="#C9D1D3"/>
+            <rect x="698" y="477" width="48" height="6" rx="3" fill="#C9D1D3"/>
+            <rect x="840" y="476" width="58" height="24" rx="3" fill="#262626"/>
+            <rect x="904" y="476" width="62" height="24" rx="3" fill="#262626"/>
+            <text x="935" y="492" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="10" fill="#FFFFFF">NEXT</text>
+          </g>
+        </g></g>
+      </g>
+
+      <!-- Letters: Contact -->
+      <g class="obj" data-key="contact" tabindex="0" role="button" aria-label="Letter tray: get in touch">
+        <rect class="hit" x="1046" y="472" width="200" height="92"/>
+        <g class="art">
+          <rect x="1072" y="486" width="70" height="56" fill="#FFFFFF" transform="rotate(-8 1107 514)"/>
+          <rect x="1096" y="480" width="70" height="56" fill="#FFFFFF" transform="rotate(6 1131 508)"/>
+          <rect x="1146" y="488" width="14" height="16" fill="#2D5BD2" stroke-width="2" transform="rotate(6 1131 508)"/>
+          <polyline points="1098,484 1131,506 1164,488" fill="none" stroke-width="2" transform="rotate(6 1131 508)"/>
+          <rect x="1060" y="520" width="118" height="40" rx="3" fill="#2F4A5A"/>
+          <path d="M1196 516 L1236 516 L1232 560 L1200 560 Z" fill="#FFE45C"/>
+          <path d="M1234 526 C1250 526 1250 548 1232 548" fill="none"/>
+          <path d="M1208 504 C1202 496 1214 490 1208 482 M1222 504 C1216 496 1228 490 1222 482" fill="none" stroke="#9AA9B0" stroke-width="2.5"/>
+        </g>
+      </g>
+
+      <!-- Lamp (toggle) -->
+      <polygon class="cone" points="1250,402 1332,402 1440,560 1150,560" fill="#FFE45C" stroke="none"/>
+      <g class="obj" id="lamp" data-key="lamp" tabindex="0" role="button" aria-label="Desk lamp" aria-pressed="false">
+        <rect class="hit" x="1236" y="350" width="200" height="214"/>
+        <g class="art">
+          <ellipse cx="1402" cy="556" rx="34" ry="8" fill="#2D5BD2"/>
+          <polyline points="1402,552 1372,452 1302,392" fill="none" stroke-width="7"/>
+          <circle cx="1372" cy="452" r="7" fill="#2D5BD2"/>
+          <path d="M1268 370 L1318 362 L1336 402 L1248 404 Z" fill="#2D5BD2"/>
+          <ellipse class="bulb" cx="1292" cy="404" rx="22" ry="6"/>
+        </g>
+      </g>
+
+      <g id="dots" stroke="none"></g>
+    </svg>
+    <div id="tags"></div>
+  </div>
+
+  <div class="studio-guide">
+    <div class="wrap">
+      <p>Click anything in the studio, or pick from the list.</p>
+      <ul class="chips" id="chips"></ul>
+    </div>
+  </div>
+
+  <div class="worked-with">
+    <div class="wrap">
+      <p style="margin:0">Recent work for <strong>Peak PMP Prep</strong>, the <strong>REDI Canada</strong> Real Estate Development Program, and <strong>PHSA</strong> health-care education in British Columbia.</p>
+    </div>
+  </div>
+
+  <section class="section" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="work-title">Selected work</h2>
+        <p>Three projects that show how I work: what the problem was, what I built, and what changed.</p>
+      </div>
+
+      <!-- Peak -->
+      <article class="case" data-room="peak" aria-labelledby="peak-title">
+        <div class="case-media">
+          <figure>
+            <img src="img/peak-question.webp" width="1600" height="901" loading="lazy" alt="Storyboard page for the Peak PMP Prep question screen, with style and functionality notes beside the screen design.">
+            <figcaption class="note">Storyboard for the question screen, the screen learners spend the most time on.</figcaption>
+          </figure>
+          <figure>
+            <img src="img/peak-brand.webp" width="1600" height="909" loading="lazy" alt="Brand and visual style storyboard page showing the Peak colour palette, Jost typography and button styles.">
+            <figcaption class="note">Brand and visual style sheet used for every assessment screen.</figcaption>
+          </figure>
+        </div>
+        <div>
+          <p class="case-client">Peak PMP Prep, certification exam prep</p>
+          <h3 id="peak-title">A 10-week PMP exam prep course, from concept to launch in about three months</h3>
+          <dl class="board">
+            <div><dt>The problem</dt><dd>Working professionals needed realistic exam practice and clear feedback, and the course had to launch on a tight timeline.</dd></div>
+            <div><dt>What I did</dt><dd>Structured the content into a 10-week path, built the course in Rise and Storyline, and wrote custom JavaScript to turn Storyline into a full exam simulator.</dd></div>
+            <div><dt>The result</dt><dd><span class="result">5.0 stars from 187 Google reviews, and a 98% exam pass rate.</span></dd></div>
+          </dl>
+          <p class="tools">Articulate Rise, Articulate Storyline, JavaScript, Claude Code</p>
+          <details class="more">
+            <summary>Read the full case study</summary>
+            <div class="more-body">
+              <p>I worked with a subject matter expert, a video producer and a graphic designer. My part was the learning experience: structuring content, supporting development and building the interactive learning and assessment pieces.</p>
+              <h4>How I approached it</h4>
+              <ul>
+                <li>Worked with the SME to set priorities and organize dense exam content</li>
+                <li>Coordinated with video and graphic design for one consistent experience</li>
+                <li>Built exam-style practice for retrieval, application and confidence</li>
+                <li>Used ChatGPT, Claude and Claude Code to write the JavaScript behind five simulators and 500+ questions</li>
+                <li>When Storyline reached its limits, prototyped an app-based exam experience</li>
+              </ul>
+              <h4>Where it is now</h4>
+              <p>The course is being redesigned to improve flow and usability, building on what we learned from the first rapid build.</p>
+              <ul class="links">
+                <li><a href="https://peakpmprep.com/">Visit Peak PMP Prep</a></li>
+                <li><a href="https://docs.google.com/presentation/d/1Ny4dEzIFLJ1Do_qnWHW8AbBcV7f-SEL-/edit?usp=sharing&amp;ouid=118044540957710536406&amp;rtpof=true&amp;sd=true">View the example storyboard</a></li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- REDP -->
+      <article class="case flip" data-room="redp" aria-labelledby="redp-title">
+        <div class="case-media">
+          <figure>
+            <img src="img/redp-course.webp" width="1600" height="637" loading="lazy" alt="Course screen titled The CRE Development Process, showing five phases from planning to operations as connected arrows.">
+            <figcaption class="note">The development cycle that ties every course in the program together.</figcaption>
+          </figure>
+          <figure style="max-width: 22rem">
+            <img src="img/redp-workbook.webp" width="1096" height="1410" loading="lazy" alt="Site design plan page from the program workbook, with fields for design elements and implementation.">
+            <figcaption class="note">Workbook template learners fill in as they apply each stage.</figcaption>
+          </figure>
+        </div>
+        <div>
+          <p class="case-client">REDI Canada, professional development</p>
+          <h3 id="redp-title">Nine experts, one connected program for real estate professionals</h3>
+          <dl class="board">
+            <div><dt>The problem</dt><dd>I joined midway, with half of one course built and nine SMEs each bringing their own content. The program risked feeling like nine separate courses.</dd></div>
+            <div><dt>What I did</dt><dd>Worked one-on-one with each expert, organized every course around the real estate development cycle, and planned video lessons with a film crew.</dd></div>
+            <div><dt>The result</dt><dd><span class="result">A single course concept grew into a full program series.</span> I then evaluated the courses and recommended what to improve next.</dd></div>
+          </dl>
+          <p class="tools">Program design, SME consultation, video production, program evaluation</p>
+          <details class="more">
+            <summary>Read the full case study</summary>
+            <div class="more-body">
+              <p>The program is for people already working in real estate. It follows the development cycle, so learners can see how each topic, role and decision connects to the bigger picture.</p>
+              <h4>How I approached it</h4>
+              <ul>
+                <li>Clarified content, audience needs and learning goals with each SME</li>
+                <li>Designed course structures that fit the overall program vision</li>
+                <li>Turned expert knowledge into practical professional learning</li>
+                <li>Kept structure and tone consistent across many contributors</li>
+                <li>Evaluated finished courses and recommended changes to navigation, flow and consistency</li>
+              </ul>
+              <ul class="links">
+                <li><a href="https://redicanada.org/education/redp-online/">Visit the REDP program</a></li>
+                <li><a href="https://share.articulate.com/48rgmoHNFepoRJ7yjQRPm">Open the course</a></li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- PHSA -->
+      <article class="case" data-room="phsa" aria-labelledby="phsa-title">
+        <div class="case-media">
+          <figure>
+            <img src="img/phsa-title.webp" width="1600" height="1002" loading="lazy" alt="Title screen of the Infection Prevention and Control course, Precautions for High Threat Pathogens, with illustrated health-care workers in protective equipment.">
+            <figcaption class="note">Course title screen, built in Storyline.</figcaption>
+          </figure>
+          <figure>
+            <img src="img/phsa-3is.webp" width="1600" height="1001" loading="lazy" alt="Interactive screen called The 3Is for Managing HTPs, with three icons for Identify, Isolate and Inform.">
+            <figcaption class="note">An interaction on the three first steps: identify, isolate, inform.</figcaption>
+          </figure>
+        </div>
+        <div>
+          <p class="case-client">PHSA, provincial health-care training</p>
+          <h3 id="phsa-title">High Threat Pathogens, a province-wide course for health-care workers</h3>
+          <dl class="board">
+            <div><dt>The problem</dt><dd>Technical content where accuracy matters, for a broad health-care audience. Partway through, after storyboards and style guides were done, the direction changed.</dd></div>
+            <div><dt>What I did</dt><dd>Worked with SMEs to organize the content, wrote storyboards and style guides, built the course in Storyline, then redeveloped it to match the new approach.</dd></div>
+            <div><dt>The result</dt><dd><span class="result">The course was rebuilt mid-project without losing accuracy or polish.</span></dd></div>
+          </dl>
+          <p class="tools">Articulate Storyline, Claude Code, Canva and Canva AI</p>
+          <details class="more">
+            <summary>Read the full case study</summary>
+            <div class="more-body">
+              <p>The course supports consistent learning across the province in a setting where clarity and usability are essential.</p>
+              <h4>How I approached it</h4>
+              <ul>
+                <li>Turned complex information into clear learning sequences</li>
+                <li>Used storyboards to guide structure and stakeholder review</li>
+                <li>Created style guides to keep every screen consistent</li>
+                <li>Built and revised interactions in Storyline</li>
+                <li>Used AI tools to speed up design and production during the redevelopment</li>
+              </ul>
+              <ul class="links">
+                <li><a href="https://picnet.ca/education/education-modules/high-threat-pathogens/">See the course on PICNet</a></li>
+                <li><a href="mailto:n.neutzling@gmail.com?subject=Review%20link%20for%20High%20Threat%20Pathogens">Ask for the Articulate Review link</a></li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="more" aria-labelledby="more-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:2.5rem">
+        <h2 id="more-title">More work</h2>
+      </div>
+      <ul class="shelf">
+        <li data-room="ipac">
+          <img src="img/ipac-scenario.webp" width="1600" height="1351" loading="lazy" alt="Break the Chain Challenge, a scenario where a health-care worker completes a point-of-care risk assessment before entering a patient room.">
+          <h3>IPAC refresher for health-care workers</h3>
+          <p>Cut a 90-minute course to a 30-minute refresher, with a scenario that keeps it active and a guide that helps SMEs decide what stays.</p>
+          <ul class="links">
+            <li><a href="https://share.articulate.com/ffOedZW4ped34oUHwgjjA">Try the scenario</a></li>
+            <li><a href="https://docs.google.com/document/d/1oUDGWqAXb2JmLHCMliw53DQqbGZBxs3ZaOzPaaMU3HU/edit?usp=sharing">View the storyboard</a></li>
+            <li><a href="https://docs.google.com/document/d/1gCqGCz6Cr-SIr6JMo3vwJXC3n97LR1d6/edit?usp=sharing&amp;ouid=118044540957710536406&amp;rtpof=true&amp;sd=true">Read the SME guide</a></li>
+          </ul>
+        </li>
+        <li data-room="mountains">
+          <img src="img/acc-title.webp" width="1600" height="731" loading="lazy" alt="Trip Leader Qualifications and Essential Training course screen, with a mountain illustration and course menu.">
+          <h3>Alpine Club of Canada trip leader course</h3>
+          <p>Turned a written handbook into scenario-based eLearning for volunteer trip leaders. In progress and being refined with feedback.</p>
+        </li>
+        <li data-room="mountains">
+          <img src="img/bow-yamnuska.webp" width="1600" height="905" loading="lazy" alt="Illustrated title screen for Îyâ Mnathka, Mount Yamnuska, from the Bow Valley interaction.">
+          <h3>Mountains of the Bow Valley</h3>
+          <p>A personal Storyline challenge where dials and sliders let learners explore the peaks, with custom visuals and audio.</p>
+          <ul class="links">
+            <li><a href="https://360.articulate.com/review/content/e2773788-ecde-4cd9-8eaa-e242049a01f8/review">Open on Articulate Review</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section services" data-room="process" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="services-title">How I can help</h2>
+        <p>I work with health organizations, nonprofits, training companies and professional associations, either on a full build or on one part of it.</p>
+      </div>
+      <div class="offers">
+        <div>
+          <h3>Design and build a new course</h3>
+          <p>From needs analysis and storyboards to a finished, accessible course in Rise or Storyline, ready for your LMS.</p>
+          <p class="note">Like the Peak PMP and PHSA courses.</p>
+        </div>
+        <div>
+          <h3>Fix, shorten or connect existing training</h3>
+          <p>An outside review of courses you already have, with clear recommendations, or a redesign that makes them shorter and more focused.</p>
+          <p class="note">Like the REDP evaluation and the IPAC refresher.</p>
+        </div>
+        <div>
+          <h3>Build custom practice and interactions</h3>
+          <p>Exam simulators, scenarios and interactions that go past what authoring tools do out of the box, using code and AI tools where they help.</p>
+          <p class="note">Like the Peak exam simulator.</p>
+        </div>
+      </div>
+
+      <div class="steps-wrap">
+        <h3>How a project runs</h3>
+        <ol class="steps">
+          <li><strong>Analyze</strong>Talk to SMEs and learners to find the real gap.</li>
+          <li><strong>Design</strong>Objectives, storyboards and a style guide you sign off on.</li>
+          <li><strong>Develop</strong>Build the course, interactions and assessments.</li>
+          <li><strong>Pilot</strong>Test with real learners and fix what gets in the way.</li>
+          <li><strong>Evaluate</strong>Check the results and recommend next steps.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" data-room="about" id="about" aria-labelledby="about-title">
+    <div class="wrap about-grid">
+      <figure class="portrait">
+        <img src="img/nicole.webp" width="1254" height="1254" loading="lazy" alt="Portrait of Nicole Neutzling.">
+      </figure>
+      <div class="about-body">
+        <h2 id="about-title">I came to learning design from the classroom.</h2>
+        <div class="measure">
+          <p>Teaching showed me that information is not the same as learning. Studying in an experiential program in Australia confirmed it: people learn when the material feels real and connects to their own work.</p>
+          <p>So I start every project by understanding the learner, the context and the actual problem before deciding what the course should be. I'm comfortable in the space between "I don't know yet" and "let's figure out what's possible", whether that's dense content, a new tool, an accessibility requirement or a project that changes direction halfway through.</p>
+          <p>I build learning that is practical, accessible and human.</p>
+        </div>
+        <div class="kit">
+          <div>
+            <h3>Design skills</h3>
+            <p>Needs analysis, SME consultation, storyboarding, style guides, scenario writing, assessment design, accessibility (WCAG), program evaluation</p>
+          </div>
+          <div>
+            <h3>Tools</h3>
+            <p>Articulate Storyline and Rise, JavaScript, Claude Code, ChatGPT, Canva, Adobe Premiere and Photoshop, SCORM and LMS platforms</p>
+          </div>
+        </div>
+        <div class="hiring">
+          <p><strong>Hiring for an instructional design role?</strong> I'm also open to full-time positions. <a href="https://www.linkedin.com/in/nicoleneutzling">See my experience on LinkedIn</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" data-room="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <h2 id="contact-title">Have a course that needs to work better?</h2>
+      <p>Tell me who your learners are and what they need to be able to do. I'll tell you how I'd approach it.</p>
+      <div class="actions">
+        <a class="button" href="mailto:n.neutzling@gmail.com?subject=Learning%20design%20project">Email n.neutzling@gmail.com</a>
+        <a class="textlink" href="https://www.linkedin.com/in/nicoleneutzling">Connect on LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
+  <div class="drawer-bar">
+    <span id="drawer-title"></span>
+    <button type="button" id="drawer-close">Close</button>
+  </div>
+  <div class="drawer-body" id="drawer-body"></div>
+</dialog>
+
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Nicole Neutzling, learning designer and eLearning developer. Built to WCAG 2.1 AA.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const NS = 'http://www.w3.org/2000/svg';
+  const rooms = [
+    { key: 'peak', name: 'Peak PMP Prep', at: [800, 330] },
+    { key: 'redp', name: 'Real Estate Development Program', at: [470, 432] },
+    { key: 'phsa', name: 'PHSA High Threat Pathogens', at: [630, 64] },
+    { key: 'ipac', name: 'IPAC refresher', at: [1535, 148], edge: true },
+    { key: 'mountains', name: 'Bow Valley and Alpine Club', at: [1260, 84] },
+    { key: 'process', name: 'How I work', at: [957, 64] },
+    { key: 'about', name: 'About me', at: [195, 60] },
+    { key: 'contact', name: 'Get in touch', at: [1140, 474] }
+  ];
+
+  const svg = document.querySelector('.studio svg');
+  const el = (tag, attrs, parent) => {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    parent.appendChild(n); return n;
+  };
+
+  // Books
+  const books = document.getElementById('books');
+  const colours = ['#2D5BD2', '#FFE45C', '#E8766A', '#F3F5F4', '#1CC5C4', '#9AA9B0', '#FFFFFF', '#3F6B57'];
+  const shelves = [258, 398, 538, 678];
+  let seed = 7;
+  const rand = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  shelves.forEach((base, s) => {
+    let x = 82;
+    while (x < 300) {
+      const w = 14 + Math.round(rand() * 14), h = 70 + Math.round(rand() * 50);
+      if (x + w > 306) break;
+      const lean = s === 2 && x > 250;
+      el('rect', { x, y: base - h, width: w, height: h, fill: colours[Math.floor(rand() * colours.length)], 'stroke-width': 2,
+        transform: lean ? `rotate(12 ${x} ${base})` : '' }, books);
+      x += w + 2;
+      if (s === 1 && x > 190 && x < 220) x += 40;
+    }
+  });
+  el('rect', { x: 204, y: 352, width: 50, height: 46, fill: '#E8766A', 'stroke-width': 2 }, books);
+
+  // Storyboard cards on the pinboard
+  const cards = document.getElementById('cards');
+  const pins = document.getElementById('pins');
+  [[425, 135], [570, 135], [715, 135], [425, 255], [570, 255], [715, 255]].forEach(([x, y], i) => {
+    const r = i % 2 ? -2 : 2;
+    const g = el('g', { transform: `rotate(${r} ${x + 60} ${y + 50})` }, cards);
+    el('rect', { x, y, width: 120, height: 100, fill: '#FFFFFF', 'stroke-width': 2 }, g);
+    el('rect', { x: x + 10, y: y + 10, width: 100, height: 52, fill: i === 0 ? '#243E73' : '#E7ECEA', stroke: 'none' }, g);
+    if (i === 0) el('rect', { x: x + 10, y: y + 56, width: 100, height: 6, fill: '#F2C300', stroke: 'none' }, g);
+    if (i === 1) [0, 1, 2].forEach(c => el('circle', { cx: x + 32 + c * 28, cy: y + 36, r: 10, fill: '#2D5BD2', stroke: 'none' }, g));
+    if (i === 4) el('path', { d: `M${x + 40} ${y + 56} l20 -34 l20 34 Z`, fill: '#5D7487', stroke: 'none' }, g);
+    el('rect', { x: x + 10, y: y + 72, width: 80, height: 5, rx: 2, fill: '#B7C0C4', stroke: 'none' }, g);
+    el('rect', { x: x + 10, y: y + 84, width: 56, height: 5, rx: 2, fill: '#B7C0C4', stroke: 'none' }, g);
+    el('circle', { cx: x + 60, cy: y + 4, r: 6, fill: '#E8766A', 'stroke-width': 2 }, pins);
+  });
+
+  // Sticky notes
+  const notes = document.getElementById('notes');
+  ['Analyze', 'Design', 'Develop', 'Pilot', 'Evaluate'].forEach((word, i) => {
+    const x = i % 2 ? 912 : 900, y = 72 + i * 54;
+    const g = el('g', { transform: `rotate(${i % 2 ? 3 : -3} ${x + 52} ${y + 23})` }, notes);
+    el('rect', { x, y, width: 104, height: 46, fill: '#FFE45C', 'stroke-width': 2 }, g);
+    const t = el('text', { x: x + 52, y: y + 29, 'text-anchor': 'middle', fill: '#1E2B33', stroke: 'none' }, g);
+    t.textContent = word;
+  });
+
+  // Hint dots and hover tags
+  const dots = document.getElementById('dots');
+  const tagLayer = document.getElementById('tags');
+  const tags = {};
+  rooms.forEach((r, i) => {
+    const g = el('g', { style: `--d:${0.9 + i * 0.12}s` }, dots);
+    el('circle', { class: 'ring', cx: r.at[0], cy: r.at[1], r: 11 }, g);
+    el('circle', { class: 'dot', cx: r.at[0], cy: r.at[1], r: 7 }, g);
+    const tag = document.createElement('span');
+    tag.className = 'tag' + (r.edge ? ' edge-r' : '');
+    tag.textContent = r.name;
+    tag.style.left = (r.at[0] / 16) + '%';
+    tag.style.top = ((r.at[1] - 12) / 9) + '%';
+    tagLayer.appendChild(tag);
+    tags[r.key] = tag;
+  });
+
+  // Chips
+  const chips = document.getElementById('chips');
+  rooms.forEach(r => {
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = r.name; b.dataset.key = r.key;
+    li.appendChild(b); chips.appendChild(li);
+  });
+
+  // Drawer: shows the same content as the page below
+  const drawer = document.getElementById('drawer');
+  const body = document.getElementById('drawer-body');
+  const title = document.getElementById('drawer-title');
+  let opener = null;
+
+  const open = key => {
+    const i = rooms.findIndex(r => r.key === key);
+    if (i < 0) return;
+    const r = rooms[i];
+    body.textContent = '';
+    body.classList.toggle('dark', key === 'contact');
+    document.querySelectorAll(`[data-room~="${key}"]`).forEach(src => {
+      const copy = src.cloneNode(true);
+      copy.removeAttribute('id'); copy.removeAttribute('style');
+      copy.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+      copy.querySelectorAll('[aria-labelledby]').forEach(n => n.removeAttribute('aria-labelledby'));
+      copy.querySelectorAll('img').forEach(n => n.loading = 'eager');
+      copy.querySelectorAll('details').forEach(n => n.open = true);
+      if (copy.tagName === 'LI') { const ul = document.createElement('ul'); ul.className = 'shelf'; ul.appendChild(copy); body.appendChild(ul); }
+      else body.appendChild(copy);
+    });
+    const next = rooms[(i + 1) % rooms.length];
+    const foot = document.createElement('div');
+    foot.className = 'drawer-foot';
+    const nb = document.createElement('button');
+    nb.type = 'button'; nb.className = 'drawer-next'; nb.textContent = 'Next: ' + next.name;
+    nb.addEventListener('click', () => { open(next.key); drawer.scrollTop = 0; nb.blur(); document.getElementById('drawer-close').focus(); });
+    foot.appendChild(nb); body.appendChild(foot);
+    title.textContent = r.name;
+    if (!drawer.open) drawer.showModal();
+    drawer.scrollTop = 0;
+  };
+
+  const close = () => drawer.close();
+  document.getElementById('drawer-close').addEventListener('click', close);
+  drawer.addEventListener('click', e => { if (e.target === drawer) close(); });
+  drawer.addEventListener('close', () => { if (opener) opener.focus(); });
+
+  const lamp = document.getElementById('lamp');
+  const toggleLamp = () => {
+    const on = svg.classList.toggle('lamp-on');
+    lamp.setAttribute('aria-pressed', String(on));
+  };
+
+  const activate = node => {
+    const key = node.dataset.key;
+    if (key === 'lamp') return toggleLamp();
+    opener = node; open(key);
+  };
+
+  svg.querySelectorAll('.obj').forEach(node => {
+    const key = node.dataset.key;
+    const show = on => { if (tags[key]) tags[key].classList.toggle('show', on); node.classList.toggle('is-hot', on); };
+    node.addEventListener('click', () => activate(node));
+    node.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(node); } });
+    node.addEventListener('mouseenter', () => show(true));
+    node.addEventListener('mouseleave', () => show(false));
+    node.addEventListener('focus', () => show(true));
+    node.addEventListener('blur', () => show(false));
+  });
+  chips.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    opener = b; open(b.dataset.key);
+  });
+
+  // The one page-load moment: the lamp comes on, then the hint dots ping once
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { svg.classList.add('lamp-on'); lamp.setAttribute('aria-pressed', 'true'); }
+  else setTimeout(() => { toggleLamp(); svg.classList.add('lit'); }, 500);
+}
+</script>
+</body>
+</html>
