@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nicole Neutzling, learning designer (forest walk draft)</title>
-<meta name="claude:search" content="An interactive one-page portfolio for a learning designer that opens with a first-person walk through a pine forest. Scrolling moves the viewer forward along a winding trail, past seven wooden trail signs that each open a project panel, with a progress bar of stops at the bottom. Below it the full case studies, services, about and contact sections follow. Flat illustrated pines, misty mountains and a dirt trail.">
+<meta name="claude:search" content="An interactive one-page portfolio for a learning designer that opens with a first-person walk through a mixed conifer forest of cedar, pine, fir and golden larch. Scrolling moves the viewer forward along a winding trail, past seven wooden trail signs that each open a project panel, with a progress bar of stops at the bottom. Below it the full case studies, services, about and contact sections follow. Flat illustrated trees, misty mountains and a dirt trail.">
 <meta name="description" content="Nicole Neutzling designs and builds eLearning for health care, certification prep and professional programs. Available for freelance projects and full-time roles.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -781,9 +781,13 @@
         let off = 2.3 + rand() * 9;
         const nearSign = stops.some(s => s.side === side && Math.abs(s.z - z) < 2.2);
         if (nearSign && off < 4.5) off += 3;
-        things.push({ type: 'tree', z: z + rand() * 0.4, off: side * off, h: 4.5 + rand() * 6, w: 0.42 + rand() * 0.12, tone: rand() });
+        const r = rand();
+        const kind = r < 0.3 ? 'fir' : r < 0.6 ? 'pine' : r < 0.9 ? 'cedar' : 'larch';
+        const size = { fir: [6, 5], pine: [7, 5], cedar: [6, 5], larch: [6, 4] }[kind];
+        things.push({ type: 'tree', kind, variant: Math.floor(rand() * 3), z: z + rand() * 0.4, off: side * off, h: size[0] + rand() * size[1] });
       }
-      if (rand() < 0.35) things.push({ type: 'bush', z: z + rand() * 0.5, off: side * (1.15 + rand() * 1.1), h: 0.35 + rand() * 0.35, tone: rand() });
+      if (rand() < 0.22) things.push({ type: 'bush', z: z + rand() * 0.5, off: side * (1.3 + rand() * 1.2), h: 0.2 + rand() * 0.22, tone: rand() });
+      if (rand() < 0.5) things.push({ type: 'grass', z: z + rand() * 0.5, off: side * (1.0 + rand() * 0.5), h: 0.18 + rand() * 0.14, tone: rand() });
       if (rand() < 0.08) things.push({ type: 'rock', z: z + rand() * 0.5, off: side * (1.2 + rand() * 1.4), h: 0.25 + rand() * 0.25, tone: rand() });
     }
   }
@@ -791,8 +795,193 @@
 
   const sky = [220, 231, 238], fog = [231, 238, 242];
   const mix = (c, t) => `rgb(${c.map((v, i) => Math.round(v + (fog[i] - v) * t)).join(',')})`;
-  const greens = [[63, 107, 87], [78, 128, 104], [47, 84, 68]];
   const trunk = [107, 79, 54], bush = [94, 148, 120], rock = [154, 169, 176], path = [205, 196, 176], ground = [200, 218, 192];
+
+  // ---------- Tree sprites: cedar, pine, fir, larch ----------
+  // Each species is drawn once per variant and haze level into an offscreen canvas,
+  // then stamped into the scene. Two neighbouring haze levels are blended for smooth depth.
+  const SPECIES = {
+    fir:   { aspect: 0.34, colours: { a: [44, 82, 68], b: [33, 66, 55], t: [92, 70, 52] } },
+    pine:  { aspect: 0.42, colours: { a: [84, 124, 86], b: [64, 101, 70], t: [150, 96, 62] } },
+    cedar: { aspect: 0.78, colours: { a: [104, 140, 74], b: [80, 114, 60], t: [154, 78, 50] } },
+    larch: { aspect: 0.5,  colours: { a: [228, 178, 60], b: [206, 148, 40], t: [107, 79, 54] } }
+  };
+  const LEVELS = 6, VARIANTS = 3;
+  const fogMix = (c, t) => `rgb(${c.map((v, i) => Math.round(v + (fog[i] - v) * t)).join(',')})`;
+  const INK = [30, 43, 51];
+
+  const paint = (g, kind, W2, H2, col, rnd, thin = 1) => {
+    const cx = W2 / 2, base = H2 - 2, h = H2 * 0.96;
+    const lw = Math.max(1.2, H2 / 160) / thin;
+    g.lineJoin = 'round'; g.lineCap = 'round';
+    // Draw a list of shapes so only the outer edge gets an outline: stroke all, then fill all.
+    const twoPass = (shapes, fill, shade) => {
+      g.strokeStyle = col.ink; g.lineWidth = lw * 2;
+      shapes.forEach(s => { g.beginPath(); s(); g.stroke(); });
+      shapes.forEach(s => { g.beginPath(); s(); g.fillStyle = fill; g.fill(); });
+      if (shade) {
+        g.save(); g.beginPath(); g.rect(cx + W2 * 0.02, 0, W2, H2); g.clip();
+        shapes.forEach(s => { g.beginPath(); s(); g.fillStyle = shade; g.fill(); });
+        g.restore();
+      }
+    };
+    const trunk = (top, wb, wt, colour) => {
+      g.beginPath();
+      g.moveTo(cx - wb, base); g.lineTo(cx - wt, top); g.lineTo(cx + wt, top); g.lineTo(cx + wb, base); g.closePath();
+      g.fillStyle = colour; g.fill(); g.strokeStyle = col.ink; g.lineWidth = lw; g.stroke();
+    };
+
+    if (kind === 'fir') {
+      // Subalpine fir: a narrow, dense spire with short ragged tiers
+      trunk(base - h * 0.12, h * 0.025, h * 0.018, col.t);
+      const tiers = 11 + Math.floor(rnd() * 3), top = base - h, bottom = base - h * 0.07;
+      const pts = [];
+      for (let i = 0; i <= tiers; i++) {
+        const y = top + (bottom - top) * (i / tiers);
+        const hw = h * (0.015 + 0.15 * Math.pow(i / tiers, 0.85)) * (0.9 + rnd() * 0.2);
+        pts.push([y, hw]);
+      }
+      const shape = () => {
+        g.moveTo(cx, top);
+        pts.forEach(([y, hw], i) => { if (i) { g.lineTo(cx + hw, y); g.lineTo(cx + hw * 0.55, y - h * 0.012); } });
+        g.lineTo(cx, bottom + h * 0.01);
+        for (let i = pts.length - 1; i > 0; i--) { const [y, hw] = pts[i]; g.lineTo(cx - hw * 0.55, y - h * 0.012); g.lineTo(cx - hw, y); }
+        g.closePath();
+      };
+      twoPass([shape], col.a, col.b);
+    }
+
+    if (kind === 'pine') {
+      // Lodgepole pine: tall bare trunk, clumped crown up top
+      trunk(base - h * 0.8, h * 0.028, h * 0.016, col.t);
+      g.strokeStyle = col.ink; g.lineWidth = lw;
+      for (let i = 0; i < 4; i++) {
+        const y = base - h * (0.3 + i * 0.1), s = i % 2 ? 1 : -1;
+        g.beginPath(); g.moveTo(cx, y); g.lineTo(cx + s * h * 0.05, y - h * 0.03); g.stroke();
+      }
+      const blobs = [];
+      const n = 7 + Math.floor(rnd() * 3);
+      for (let i = 0; i < n; i++) {
+        const k = i / (n - 1);
+        const y = base - h * (0.56 + k * 0.38);
+        const spread = h * 0.17 * (1 - k * 0.55);
+        const x = cx + (rnd() * 2 - 1) * spread;
+        const rx = h * (0.07 + rnd() * 0.04) * (1 - k * 0.3), ry = rx * 0.62;
+        blobs.push(() => g.ellipse(x, y, rx, ry, (rnd() - 0.5) * 0.4, 0, Math.PI * 2));
+      }
+      blobs.push(() => g.ellipse(cx, base - h * 0.97, h * 0.035, h * 0.03, 0, 0, Math.PI * 2));
+      // seed rnd use is inside closures; freeze values by calling once
+      const frozen = blobs.map(b => { const calls = []; const real = g.ellipse.bind(g); g.ellipse = (...a) => calls.push(a); b(); g.ellipse = real; return () => calls.forEach(a => g.ellipse(...a)); });
+      twoPass(frozen, col.a, col.b);
+    }
+
+    if (kind === 'cedar') {
+      // Western red cedar: broad, drooping branch sprays with upturned tips, nodding top, flared red trunk
+      g.beginPath();
+      g.moveTo(cx - h * 0.07, base); g.quadraticCurveTo(cx - h * 0.025, base - h * 0.05, cx - h * 0.025, base - h * 0.22);
+      g.lineTo(cx + h * 0.025, base - h * 0.22); g.quadraticCurveTo(cx + h * 0.025, base - h * 0.05, cx + h * 0.07, base); g.closePath();
+      g.fillStyle = col.t; g.fill(); g.strokeStyle = col.ink; g.lineWidth = lw; g.stroke();
+      const tiers = 8, top = base - h * 0.95, bottom = base - h * 0.14, step = (bottom - top) / tiers;
+      const sprays = [];
+      for (let i = 0; i < tiers; i++) {
+        const y = top + step * i;
+        const hw = h * (0.05 + 0.34 * Math.pow((i + 1) / tiers, 0.9)) * (0.88 + rnd() * 0.24);
+        const droop = step * (1.15 + rnd() * 0.3);
+        for (const s of [-1, 1]) {
+          const tipUp = step * (0.1 + rnd() * 0.08);
+          sprays.push(() => {
+            g.moveTo(cx, y);
+            g.quadraticCurveTo(cx + s * hw * 0.55, y + step * 0.05, cx + s * hw, y + droop - tipUp);
+            g.lineTo(cx + s * hw * 1.02, y + droop - tipUp * 1.3);
+            g.quadraticCurveTo(cx + s * hw * 0.9, y + droop + step * 0.25, cx + s * hw * 0.5, y + droop + step * 0.15);
+            g.quadraticCurveTo(cx + s * hw * 0.2, y + droop + step * 0.1, cx, y + droop + step * 0.25);
+            g.closePath();
+          });
+        }
+      }
+      // nodding leader at the top
+      sprays.push(() => {
+        g.moveTo(cx - h * 0.02, top + step * 0.6);
+        g.quadraticCurveTo(cx - h * 0.01, top - h * 0.04, cx + h * 0.035, top - h * 0.02);
+        g.quadraticCurveTo(cx + h * 0.01, top, cx + h * 0.02, top + step * 0.6); g.closePath();
+      });
+      twoPass(sprays, col.a, col.b);
+      // fine spray texture
+      g.strokeStyle = col.b; g.lineWidth = lw * 0.8;
+      for (let i = 1; i < tiers; i++) {
+        const y = top + step * i + step * 0.6;
+        const hw = h * 0.3 * (i / tiers);
+        g.beginPath(); g.moveTo(cx - hw * 0.8, y); g.quadraticCurveTo(cx - hw * 0.4, y + step * 0.2, cx - hw * 0.1, y); g.stroke();
+      }
+    }
+
+    if (kind === 'larch') {
+      // Larch in autumn: airy golden tufts on short branches, trunk showing through
+      trunk(base - h * 0.98, h * 0.022, h * 0.006, col.t);
+      const tufts = [];
+      const rows = 12;
+      for (let i = 0; i < rows; i++) {
+        const k = i / (rows - 1);
+        const y = base - h * (0.16 + k * 0.8);
+        const len = h * (0.22 * (1 - k) + 0.03);
+        for (const s of [-1, 1]) {
+          if (rnd() < 0.15) continue;
+          const l = len * (0.7 + rnd() * 0.4);
+          g.strokeStyle = col.ink; g.lineWidth = lw * 0.8;
+          g.beginPath(); g.moveTo(cx, y); g.lineTo(cx + s * l, y - l * 0.1); g.stroke();
+          const count = 3 + Math.floor(l / (h * 0.028));
+          for (let j = 0; j < count; j++) {
+            const x = cx + s * l * (0.25 + 0.75 * (j / Math.max(1, count - 1)));
+            const yy = y - l * 0.1 * (j / count) + (rnd() - 0.5) * h * 0.015;
+            const r = h * (0.016 + rnd() * 0.01);
+            tufts.push([x, yy, r * 1.3, r * 0.75]);
+            if (rnd() < 0.6) tufts.push([x + s * r * 0.5, yy - r * 0.9, r, r * 0.65]);
+          }
+        }
+      }
+      tufts.push([cx, base - h * 0.97, h * 0.022, h * 0.03]);
+      twoPass(tufts.map(([x, y, rx, ry]) => () => g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2)), col.a, col.b);
+    }
+  };
+
+  const sprites = {}, vector = {};
+  Object.entries(SPECIES).forEach(([kind, sp]) => {
+    sprites[kind] = [];
+    for (let v = 0; v < VARIANTS; v++) {
+      const levels = [];
+      for (let L = 0; L < LEVELS; L++) {
+        const t = L / (LEVELS - 1) * 0.92;
+        const H2 = L < 2 ? 720 : 360, W2 = Math.ceil(H2 * sp.aspect * 1.15);
+        const c = document.createElement('canvas'); c.width = W2; c.height = H2;
+        let s2 = 97 + v * 31 + kind.length * 7;
+        if (L === 0) vector[`${kind}${v}`] = { seed: s2, H2, W2, col: { a: fogMix(sp.colours.a, 0), b: fogMix(sp.colours.b, 0), t: fogMix(sp.colours.t, 0), ink: fogMix(INK, 0) } };
+        const rnd = () => (s2 = (s2 * 9301 + 49297) % 233280) / 233280;
+        const col = { a: fogMix(sp.colours.a, t), b: fogMix(sp.colours.b, t), t: fogMix(sp.colours.t, t), ink: fogMix(INK, Math.min(1, t * 1.15)) };
+        paint(c.getContext('2d'), kind, W2, H2, col, rnd);
+        levels.push(c);
+      }
+      sprites[kind].push(levels);
+    }
+  });
+  const stamp = (t, p, fade, dz) => {
+    const set = sprites[t.kind][t.variant];
+    if (dz < 3.5) {
+      // Close trees are drawn as vectors so they stay crisp
+      const v = vector[`${t.kind}${t.variant}`];
+      const hpx = t.h * p.s, k = hpx / v.H2;
+      let s2 = v.seed; const rnd = () => (s2 = (s2 * 9301 + 49297) % 233280) / 233280;
+      ctx.save(); ctx.translate(p.x - v.W2 * k / 2, p.y - hpx); ctx.scale(k, k);
+      paint(ctx, t.kind, v.W2, v.H2, v.col, rnd, Math.max(1, k * 0.55));
+      ctx.restore(); ctx.globalAlpha = 1;
+      return;
+    }
+    const f = Math.min(1, fade / 0.92) * (LEVELS - 1);
+    const lo = Math.floor(f), hi = Math.min(LEVELS - 1, lo + 1), mixT = f - lo;
+    const hpx = t.h * p.s, img = set[lo], wpx = hpx * img.width / img.height;
+    const x = p.x - wpx / 2, y = p.y - hpx;
+    ctx.drawImage(img, x, y, wpx, hpx);
+    if (mixT > 0.02 && hi !== lo) { ctx.globalAlpha = mixT; ctx.drawImage(set[hi], x, y, wpx, hpx); ctx.globalAlpha = 1; }
+  };
 
   let W = 0, H = 0, F = 0, horizon = 0, dpr = 1;
   const resize = () => {
@@ -855,23 +1044,23 @@
     ctx.lineJoin = 'round';
     for (const t of things) {
       const dz = t.z - camZ;
-      if (dz > FAR || dz < (t.type === 'tree' ? 0.5 : 1.3)) continue;
+      if (dz > FAR || dz < (t.type === 'tree' ? 1.2 : 1.1)) continue;
       const fade = Math.min(1, Math.max(0, (dz - 8) / (FAR - 8))) ** 0.8;
       const p = project(curve(t.z) + t.off, 0, t.z);
       if (p.x < -p.s * 4 || p.x > W + p.s * 4) continue;
       const ink = mix([30, 43, 51], Math.min(1, fade * 1.2));
       ctx.strokeStyle = ink; ctx.lineWidth = Math.max(0.6, Math.min(3, p.s * 0.05));
       if (t.type === 'tree') {
-        const h = t.h * p.s, w = t.w * t.h * p.s, base = p.y;
-        ctx.fillStyle = mix(trunk, fade);
-        ctx.fillRect(p.x - w * 0.07, base - h * 0.18, w * 0.14, h * 0.18);
-        const c = mix(greens[Math.floor(t.tone * 3)], fade);
-        ctx.fillStyle = c;
-        for (let k = 0; k < 3; k++) {
-          const top = base - h * (0.55 + k * 0.22), bot = base - h * (0.1 + k * 0.24), ww = w * (1 - k * 0.24);
-          ctx.beginPath(); ctx.moveTo(p.x, top - h * 0.12); ctx.lineTo(p.x + ww / 2, bot); ctx.lineTo(p.x - ww / 2, bot); ctx.closePath();
-          ctx.fill(); if (dz < 40) ctx.stroke();
-        }
+        stamp(t, p, fade, dz);
+      } else if (t.type === 'grass') {
+        if (dz > 22) continue;
+        const r = t.h * p.s;
+        ctx.strokeStyle = mix([86, 130, 92], fade); ctx.lineWidth = Math.max(0.6, r * 0.12);
+        ctx.beginPath();
+        ctx.moveTo(p.x - r * 0.3, p.y); ctx.lineTo(p.x - r * 0.6, p.y - r);
+        ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + r * 0.05, p.y - r * 1.3);
+        ctx.moveTo(p.x + r * 0.3, p.y); ctx.lineTo(p.x + r * 0.7, p.y - r * 0.9);
+        ctx.stroke();
       } else if (t.type === 'bush') {
         const r = t.h * p.s;
         ctx.fillStyle = mix(bush, fade * (0.8 + t.tone * 0.2));
