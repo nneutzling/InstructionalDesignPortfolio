@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nicole Neutzling, learning designer (trail map draft)</title>
+<meta name="claude:search" content="An interactive one-page portfolio for a learning designer, opened by an illustrated mountain trail map. Seven numbered stops along a hiking trail open panels with each project, and a small hiker walks to the stop that was clicked. Below it the full case studies, services, about and contact sections follow. Pale valley greens, grey peaks and a red dashed trail.">
+<meta name="description" content="Nicole Neutzling designs and builds eLearning for health care, certification prep and professional programs. Available for freelance projects and full-time roles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #F3F5F4;
+    --sheet: #FFFFFF;
+    --ink: #1E2B33;
+    --ink-soft: #4A5961;
+    --pencil: #2D5BD2;
+    --pencil-deep: #1F44A8;
+    --rule: #C9D1D3;
+    --highlight: #FFE45C;
+
+    --serif: "Literata", Georgia, "Times New Roman", serif;
+    --sans: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+
+    --step--1: 0.875rem;
+    --step-0: 1.0625rem;
+    --step-1: 1.3rem;
+    --step-2: 1.625rem;
+    --step-3: 2.125rem;
+    --step-4: clamp(2.4rem, 5.2vw, 4.25rem);
+
+    --gutter: clamp(1.25rem, 4vw, 3rem);
+    --max: 76rem;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: var(--step-0);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: var(--pencil-deep); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--pencil); outline-offset: 3px; border-radius: 2px; }
+
+  .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: #fff; padding: .6rem 1rem; z-index: 10; font-family: var(--sans); }
+  .skip:focus { left: 1rem; top: 1rem; }
+
+  .wrap { max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+
+  h1, h2, h3 { font-weight: 500; line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+  h2 { font-size: var(--step-3); }
+  h3 { font-size: var(--step-2); }
+  p { margin: 0 0 1em; }
+  .measure { max-width: 36em; }
+
+  /* Annotation voice: the blue pencil used on storyboards */
+  .note {
+    font-family: var(--sans);
+    color: var(--pencil-deep);
+    font-size: var(--step--1);
+    line-height: 1.45;
+  }
+
+  /* ---------- Header ---------- */
+  .site-header { padding-block: 1.25rem; }
+  .site-header .wrap { display: flex; flex-wrap: wrap; gap: .5rem 2rem; align-items: baseline; justify-content: space-between; }
+  .brand { font-family: var(--serif); font-size: var(--step-1); font-weight: 600; color: var(--ink); text-decoration: none; }
+  .brand span { font-family: var(--sans); font-weight: 400; font-size: var(--step--1); color: var(--ink-soft); margin-left: .6rem; }
+  @media (max-width: 520px) { .brand span { display: block; margin: .1rem 0 0; } }
+  .site-nav ul { list-style: none; display: flex; gap: 1.5rem; margin: 0; padding: 0; font-family: var(--sans); font-size: var(--step--1); }
+  .site-nav a { color: var(--ink); text-decoration: none; padding-block: .25rem; }
+  .site-nav a:hover { color: var(--pencil-deep); text-decoration: underline; }
+
+  /* ---------- Hero ---------- */
+  .hero { padding-block: clamp(2.5rem, 7vw, 5.5rem) clamp(3rem, 7vw, 6rem); }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; align-items: center; }
+  @media (min-width: 960px) { .hero .wrap { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 4rem; } }
+
+  .hero h1 { font-size: var(--step-4); font-weight: 500; line-height: 1.08; letter-spacing: -0.02em; max-width: 14em; }
+  .hero .lede { font-size: var(--step-1); line-height: 1.55; color: var(--ink-soft); margin-top: 1.5rem; max-width: 30em; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin-top: 2rem; align-items: center; font-family: var(--sans); }
+  .button {
+    display: inline-block; background: var(--ink); color: #fff; text-decoration: none;
+    padding: .85rem 1.4rem; border-radius: 4px; font-weight: 700; font-size: var(--step-0);
+  }
+  .button:hover { background: var(--pencil-deep); text-decoration: none; }
+  .textlink { font-weight: 700; color: var(--ink); }
+
+  /* The annotated storyboard frame: the one loud thing on the page */
+  .frame { margin: 0; }
+  .frame-screen {
+    position: relative; background: var(--sheet); border: 1.5px solid var(--ink);
+    border-radius: 6px; padding: clamp(.5rem, 1.5vw, 1rem);
+    box-shadow: 10px 10px 0 -1px var(--paper), 10px 10px 0 0 var(--rule);
+  }
+  .frame-screen img { border-radius: 2px; }
+  .pin {
+    position: absolute; width: 1.85rem; height: 1.85rem; margin: -.92rem 0 0 -.92rem;
+    border-radius: 50%; background: var(--pencil); color: #fff; display: grid; place-items: center;
+    font-family: var(--sans); font-weight: 700; font-size: .85rem;
+    box-shadow: 0 0 0 4px rgba(45, 91, 210, .22);
+  }
+  .frame-notes { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: .8rem; counter-reset: pin; }
+  @media (min-width: 600px) { .frame-notes { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; } }
+  .frame-notes li { display: grid; grid-template-columns: 1.5rem 1fr; gap: .5rem; counter-increment: pin; }
+  .frame-notes li::before {
+    content: counter(pin); width: 1.35rem; height: 1.35rem; border-radius: 50%; border: 1.5px solid var(--pencil);
+    display: grid; place-items: center; font-weight: 700; font-size: .75rem; margin-top: .05rem;
+  }
+  .frame figcaption { margin-top: 1rem; color: var(--ink-soft); font-family: var(--sans); font-size: var(--step--1); }
+
+  /* ---------- Trust line ---------- */
+  .worked-with { border-block: 1px solid var(--rule); padding-block: 1.25rem; font-family: var(--sans); font-size: var(--step--1); color: var(--ink-soft); }
+  .worked-with strong { color: var(--ink); font-weight: 700; }
+
+  /* ---------- Section rhythm ---------- */
+  .section { padding-block: clamp(4rem, 9vw, 7rem); }
+  .section-head { margin-bottom: clamp(2.5rem, 5vw, 4rem); max-width: 40rem; }
+  .section-head p { color: var(--ink-soft); margin-top: .9rem; }
+
+  /* ---------- Case studies ---------- */
+  .case { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-block: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--rule); }
+  .case:first-of-type { border-top: 0; padding-top: 0; }
+  @media (min-width: 960px) {
+    .case { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 4rem; align-items: start; }
+    .case.flip .case-media { order: 2; }
+  }
+  .case-media { display: grid; gap: 1rem; order: 2; }
+  @media (min-width: 960px) { .case-media { order: 0; } }
+  .case-media figure { margin: 0; }
+  .case-media img { border: 1px solid var(--rule); border-radius: 4px; background: var(--sheet); }
+  .case-media figcaption { margin-top: .5rem; }
+  .case-media .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .case-client { font-family: var(--sans); font-size: var(--step--1); color: var(--ink-soft); margin-bottom: .6rem; }
+  .case h3 { margin-bottom: 1.5rem; }
+
+  .board { margin: 0; display: grid; gap: 1.1rem; }
+  .board div { display: grid; gap: .2rem; }
+  .board dt { font-family: var(--sans); font-weight: 700; font-size: var(--step--1); color: var(--pencil-deep); }
+  .board dd { margin: 0; }
+  .result {
+    background: linear-gradient(transparent 12%, var(--highlight) 12%, var(--highlight) 88%, transparent 88%);
+    box-decoration-break: clone; -webkit-box-decoration-break: clone; padding-inline: .2em;
+  }
+  .tools { font-family: var(--sans); font-size: var(--step--1); color: var(--ink-soft); margin-top: 1.4rem; }
+
+  details.more { margin-top: 1.6rem; border-top: 1px solid var(--rule); }
+  details.more summary {
+    cursor: pointer; list-style: none; font-family: var(--sans); font-weight: 700; padding-block: .9rem;
+    display: flex; justify-content: space-between; align-items: center; color: var(--ink);
+  }
+  details.more summary::-webkit-details-marker { display: none; }
+  details.more summary::after { content: "+"; font-size: 1.4rem; line-height: 1; color: var(--pencil); }
+  details.more[open] summary::after { content: "\2212"; }
+  details.more summary:hover { color: var(--pencil-deep); }
+  .more-body { padding-bottom: .5rem; }
+  .more-body h4 { font-family: var(--sans); font-size: var(--step--1); font-weight: 700; margin: 1.2rem 0 .3rem; color: var(--ink); }
+  .more-body ul { padding-left: 1.1rem; margin: 0; }
+  .more-body li { margin-bottom: .35rem; }
+  .links { list-style: none; padding: 0 !important; margin-top: 1rem !important; font-family: var(--sans); }
+
+  /* ---------- More work ---------- */
+  .shelf { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.5rem; }
+  @media (min-width: 760px) { .shelf { grid-template-columns: repeat(3, 1fr); gap: 2rem; } }
+  .shelf img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; width: 100%; border: 1px solid var(--rule); border-radius: 4px; background: var(--sheet); }
+  .shelf h3 { font-size: var(--step-1); margin: 1rem 0 .4rem; }
+  .shelf p { font-size: var(--step--1); line-height: 1.6; color: var(--ink-soft); font-family: var(--sans); margin-bottom: .6rem; }
+  .shelf .links { margin-top: 0 !important; font-size: var(--step--1); }
+  .shelf .links li + li { margin-top: .25rem; }
+
+  /* ---------- Services ---------- */
+  .services { background: var(--sheet); border-block: 1px solid var(--rule); }
+  .offers { display: grid; gap: 2.5rem; }
+  @media (min-width: 860px) { .offers { grid-template-columns: repeat(3, 1fr); gap: 3rem; } }
+  .offers h3 { font-size: var(--step-1); margin-bottom: .6rem; }
+  .offers p { margin-bottom: .6rem; }
+  .offers .note { margin: 0; }
+
+  .steps-wrap { margin-top: clamp(3rem, 6vw, 4.5rem); padding-top: 2rem; border-top: 1px solid var(--rule); display: grid; gap: 1.5rem; }
+  @media (min-width: 860px) { .steps-wrap { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 3rem; } }
+  .steps-wrap h3 { font-size: var(--step-1); }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; counter-reset: step; }
+  @media (min-width: 640px) { .steps { grid-template-columns: repeat(5, 1fr); gap: 1.25rem; } }
+  .steps li { counter-increment: step; font-family: var(--sans); font-size: var(--step--1); line-height: 1.5; color: var(--ink-soft); }
+  .steps li::before { content: counter(step); display: block; font-family: var(--serif); font-size: var(--step-2); color: var(--pencil); line-height: 1; margin-bottom: .4rem; }
+  .steps strong { display: block; color: var(--ink); font-size: var(--step-0); margin-bottom: .15rem; }
+
+  /* ---------- About ---------- */
+  .about-grid { display: grid; gap: 2.5rem; }
+  @media (min-width: 900px) { .about-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 4.5rem; } }
+  .portrait { margin: 0; max-width: 20rem; }
+  .portrait img { border-radius: 4px; aspect-ratio: 1; object-fit: cover; }
+  .about-body h2 { margin-bottom: 1.5rem; max-width: 18em; }
+  .about-body .measure p:first-child { font-size: var(--step-1); line-height: 1.55; }
+  .kit { display: grid; gap: 1.5rem; margin-top: 2.5rem; font-family: var(--sans); font-size: var(--step--1); }
+  @media (min-width: 640px) { .kit { grid-template-columns: 1fr 1fr; gap: 2rem; } }
+  .kit h3 { font-family: var(--sans); font-size: var(--step--1); font-weight: 700; color: var(--pencil-deep); margin-bottom: .4rem; }
+  .kit p { color: var(--ink-soft); line-height: 1.7; margin: 0; }
+
+  .hiring { margin-top: 2.5rem; padding: 1.25rem 1.4rem; border: 1.5px dashed var(--pencil); border-radius: 6px; max-width: 40rem; }
+  .hiring p { margin: 0; }
+
+  /* ---------- Contact ---------- */
+  .contact { background: var(--ink); color: #E8EDEF; }
+  .contact h2 { font-size: var(--step-4); line-height: 1.08; max-width: 13em; color: #fff; letter-spacing: -0.02em; }
+  .contact p { color: #C2CDD2; max-width: 34em; margin-top: 1.25rem; font-size: var(--step-1); line-height: 1.55; }
+  .contact .textlink { color: #fff; }
+  .contact .button { background: #fff; color: var(--ink); }
+  .contact .button:hover { background: var(--highlight); color: var(--ink); }
+  .contact :focus-visible { outline-color: var(--highlight); }
+
+  .site-footer { background: var(--ink); color: #9AA9B0; font-family: var(--sans); font-size: var(--step--1); padding-block: 2rem 2.5rem; border-top: 1px solid #34444D; }
+  .site-footer p { margin: 0; }
+
+  /* ---------- Studio scene ---------- */
+  .intro { padding-block: clamp(2rem, 5vw, 3.5rem) clamp(1.5rem, 3vw, 2.5rem); }
+  .intro .wrap { display: grid; gap: 1.5rem 4rem; align-items: end; }
+  @media (min-width: 960px) { .intro .wrap { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+  .intro h1 { font-size: clamp(2.2rem, 4.6vw, 3.9rem); line-height: 1.08; letter-spacing: -0.02em; font-weight: 500; }
+  .intro .lede { font-size: var(--step-1); line-height: 1.55; color: var(--ink-soft); margin: 0; }
+  .intro .actions { margin-top: 1.25rem; }
+
+  .studio { position: relative; max-width: 100rem; margin-inline: auto; overflow-x: clip; }
+  .studio svg { display: block; width: 100%; height: auto; }
+  .obj { cursor: pointer; outline: none; }
+  .obj .art { transition: transform .25s ease; transform-box: fill-box; transform-origin: 50% 100%; }
+  .obj:hover .art, .obj:focus-visible .art, .obj.is-hot .art { transform: translateY(-6px); }
+  .obj .hit { fill: transparent; stroke: none; }
+  .obj:focus-visible .hit { stroke: var(--pencil); stroke-width: 4; stroke-dasharray: 10 7; }
+  .dot { fill: var(--pencil); }
+  .ring { fill: none; stroke: var(--pencil); stroke-width: 3; opacity: 0; transform-box: fill-box; transform-origin: center; }
+  .lit .ring { animation: ping 1.6s ease-out 1 both; animation-delay: var(--d, 0s); }
+  @keyframes ping { 0% { opacity: .9; transform: scale(.6); } 100% { opacity: 0; transform: scale(2.4); } }
+  .cone { opacity: 0; transition: opacity .6s ease; pointer-events: none; }
+  .lamp-on .cone { opacity: .42; }
+  .bulb { fill: #E7ECEA; transition: fill .4s ease; }
+  .lamp-on .bulb { fill: var(--highlight); }
+
+  .tag {
+    position: absolute; transform: translate(-50%, -100%); pointer-events: none;
+    font-family: var(--sans); font-size: var(--step--1); font-weight: 700; color: #fff;
+    background: var(--pencil-deep); padding: .35rem .65rem; border-radius: 4px; white-space: nowrap;
+    opacity: 0; transition: opacity .15s ease;
+  }
+  .tag::after { content: ""; position: absolute; left: 50%; bottom: -5px; margin-left: -5px; border: 5px solid transparent; border-bottom: 0; border-top-color: var(--pencil-deep); }
+  .tag.show { opacity: 1; }
+  .tag.edge-r { transform: translate(-90%, -100%); }
+  .tag.edge-r::after { left: 90%; }
+
+  .studio-guide { border-bottom: 1px solid var(--rule); padding-block: 1rem 1.5rem; }
+  .studio-guide .wrap { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; }
+  .studio-guide p { margin: 0; font-family: var(--sans); font-size: var(--step--1); color: var(--ink-soft); }
+  .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .chips button {
+    font: 700 var(--step--1)/1 var(--sans); color: var(--ink); background: var(--sheet);
+    border: 1.5px solid var(--rule); border-radius: 999px; padding: .7rem 1rem; min-height: 44px; cursor: pointer;
+  }
+  .chips button:hover { border-color: var(--pencil); color: var(--pencil-deep); }
+
+  /* ---------- Drawer ---------- */
+  dialog.drawer {
+    position: fixed; inset: 0 0 0 auto; margin: 0; height: 100dvh; max-height: 100dvh; width: min(44rem, 100%); max-width: 100%; overflow-x: hidden;
+    border: 0; padding: 0; background: var(--paper); color: var(--ink);
+    box-shadow: -24px 0 60px rgba(30, 43, 51, .25);
+  }
+  dialog.drawer::backdrop { background: rgba(30, 43, 51, .45); }
+  dialog.drawer[open] { animation: slide .32s cubic-bezier(.2, .8, .2, 1); }
+  @keyframes slide { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    dialog.drawer[open], .lit .ring { animation: none; }
+    .obj .art, .cone, .bulb { transition: none; }
+  }
+  .drawer-bar {
+    position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: .75rem clamp(1.25rem, 4vw, 2.25rem); background: var(--paper); border-bottom: 1px solid var(--rule);
+    font-family: var(--sans); font-size: var(--step--1); color: var(--ink-soft);
+  }
+  .drawer-bar button, .drawer-next {
+    font: 700 var(--step--1)/1 var(--sans); min-height: 44px; padding: .6rem 1rem; border-radius: 4px; cursor: pointer;
+    background: var(--ink); color: #fff; border: 0;
+  }
+  .drawer-body { padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1.25rem, 4vw, 2.25rem) 3rem; }
+  .drawer-body .wrap { padding: 0; }
+  .drawer-body .section, .drawer-body .case { padding: 0; border: 0; background: none; }
+  .drawer-body .case, .drawer-body .about-grid, .drawer-body .offers, .drawer-body .steps-wrap, .drawer-body .kit { grid-template-columns: minmax(0, 1fr) !important; }
+  .drawer-body .case-media { order: 0; }
+  .drawer-body * { min-width: 0; }
+  .drawer-body .steps { grid-template-columns: minmax(0, 1fr) !important; }
+  .drawer-body .shelf { grid-template-columns: minmax(0, 1fr) !important; }
+  .drawer-body .portrait { max-width: 12rem; }
+  .drawer-body .section-head { margin-bottom: 2rem; }
+  .drawer-body.dark { background: var(--ink); color: #E8EDEF; min-height: calc(100dvh - 70px); }
+  .drawer-body.dark h2 { font-size: var(--step-3); }
+  .drawer-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); display: flex; justify-content: flex-end; }
+  .drawer-body.dark .drawer-foot { border-color: #34444D; }
+  .drawer-body.dark .drawer-next { background: #fff; color: var(--ink); }
+  /* ---------- Studio motion ---------- */
+  .studio svg .sway, .studio svg .card, .studio svg .note, .studio svg .binder, .studio svg .envelope,
+  .studio svg .book, .studio svg .nextbtn, .studio svg .lamphead, .studio svg .sun, .studio svg .sheet { transform-box: fill-box; }
+  .sway { transform-origin: var(--o, 50% 100%); transform-box: view-box !important; }
+  .card { transform-origin: 50% 0; }
+  .note { transform-origin: 50% 0; }
+  .binder { transform-origin: 0 100%; }
+  .book { transform-origin: 50% 100%; }
+  .nextbtn { transform-origin: center; }
+  .lamphead { transform-origin: 100% 100%; }
+  .sun { transform-origin: center; }
+  .tick { stroke-dasharray: 30; stroke-dashoffset: 30; }
+  .flash { pointer-events: none; }
+  .bird { opacity: 0; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Ambient: slow enough to sit in the background */
+    .sway { animation: sway 6s ease-in-out infinite alternate; }
+    .sway.slow { animation-duration: 8s; animation-delay: -3s; }
+    .cloud { animation: drift 46s linear infinite; }
+    .cloud.slow { animation-duration: 70s; animation-delay: -30s; }
+    .bird { animation: glide 19s linear infinite 4s; }
+    .steam { animation: steam 3.2s ease-in-out infinite; }
+    .steam.late { animation-delay: 1.6s; }
+    .led { animation: blink 2.4s steps(2, jump-none) infinite; }
+    .obj:hover .lamphead, .obj:focus-visible .lamphead { animation: nod .6s ease-in-out; }
+    .obj[data-key="process"]:hover .note { animation: flap .5s ease-in-out both; animation-delay: calc(var(--i) * 60ms); }
+
+    /* Click reactions */
+    .react .card { animation: wiggle .5s ease-in-out both; animation-delay: calc(var(--i) * 40ms); }
+    .react .binder { animation: tip .55s cubic-bezier(.3, 1.6, .5, 1) both; }
+    .react .sheet { animation: lift .55s ease-out both; }
+    .react .note { animation: flap .45s ease-in-out both; animation-delay: calc(var(--i) * 50ms); }
+    .react .book { animation: pull .6s cubic-bezier(.3, 1.4, .5, 1) both; }
+    .react .envelope { animation: rise .6s cubic-bezier(.3, 1.4, .5, 1) both; }
+    .react .nextbtn { animation: press .3s ease-in-out both; }
+    .react .flash { animation: flash .45s ease-out .15s both; }
+    .react .bird { animation: swoop 1.1s ease-in both; }
+    .react .sun { animation: glow .7s ease-in-out both; }
+  }
+  .ticked .tick { stroke-dashoffset: 0; transition: stroke-dashoffset .45s ease-out; }
+
+  @keyframes sway { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+  @keyframes drift { from { transform: translateX(-80px); } to { transform: translateX(460px); } }
+  @keyframes glide { 0% { opacity: 1; transform: translate(0, 0); } 28% { opacity: 1; transform: translate(420px, -46px); } 29%, 100% { opacity: 0; transform: translate(420px, -46px); } }
+  @keyframes swoop { 0% { opacity: 1; transform: translate(0, 40px); } 100% { opacity: 1; transform: translate(420px, -40px); } }
+  @keyframes steam { 0% { opacity: 0; transform: translateY(6px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(-12px); } }
+  @keyframes blink { 50% { opacity: .2; } }
+  @keyframes nod { 50% { transform: rotate(-6deg); } }
+  @keyframes wiggle { 30% { transform: rotate(4deg); } 65% { transform: rotate(-3deg); } }
+  @keyframes tip { 45% { transform: rotate(-16deg); } }
+  @keyframes lift { 45% { transform: translateY(-10px) rotate(-6deg); } }
+  @keyframes flap { 40% { transform: scaleY(.82) skewX(-6deg); } }
+  @keyframes pull { 45% { transform: translateY(-34px); } }
+  @keyframes rise { 45% { transform: translateY(-26px) rotate(-4deg); } }
+  @keyframes press { 50% { transform: scale(.88); } }
+  @keyframes flash { 0% { opacity: .85; } 100% { opacity: 0; } }
+  @keyframes glow { 50% { transform: scale(1.35); } }
+
+
+  /* ---------- Trail map ---------- */
+  .map { position: relative; max-width: 100rem; margin-inline: auto; overflow-x: clip; background: #E7EEF2; }
+  .map svg { display: block; width: 100%; height: auto; }
+  .place { font-family: var(--serif); font-style: italic; font-size: 21px; fill: var(--ink); stroke: #FFFFFF; stroke-width: 4px; paint-order: stroke; stroke-linejoin: round; }
+  .proj { font-family: var(--sans); font-size: 15px; font-weight: 700; fill: var(--pencil-deep); stroke: #FFFFFF; stroke-width: 4px; paint-order: stroke; stroke-linejoin: round; }
+  .stop { cursor: pointer; outline: none; }
+  .stop .marker { transition: transform .2s ease; transform-box: fill-box; transform-origin: center; }
+  .stop:hover .marker, .stop:focus-visible .marker, .stop.here .marker { transform: scale(1.18); }
+  .stop .hit { fill: transparent; stroke: none; }
+  .stop:focus-visible .hit { stroke: var(--pencil); stroke-width: 4; stroke-dasharray: 10 7; }
+  .stop.visited .marker circle { fill: #1F44A8; }
+  .trail-base { fill: none; stroke: #FFFFFF; stroke-width: 11; }
+  .trail { fill: none; stroke: #C8443A; stroke-width: 5; stroke-dasharray: 2 12; }
+  .hiker { pointer-events: none; }
+  .label-chip { font-family: var(--sans); }
+  @media (prefers-reduced-motion: no-preference) {
+    .draw .trail-base { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: draw 2.4s ease-in-out .3s forwards; }
+    .draw .trail { opacity: 0; animation: show .4s ease 2.5s forwards; }
+    .walking .hiker-body { animation: bob .32s ease-in-out infinite alternate; }
+    .water { animation: shimmer 5s ease-in-out infinite alternate; }
+    .flag { animation: flutter 1.6s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 0 50%; }
+    .cloud { animation: drift 60s linear infinite; }
+    .cloud.slow { animation-duration: 90s; animation-delay: -40s; }
+    .crane-arm { animation: swing 5s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 0 50%; }
+  }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes show { to { opacity: 1; } }
+  @keyframes bob { from { transform: translateY(0); } to { transform: translateY(-3px); } }
+  @keyframes shimmer { from { opacity: .55; } to { opacity: .95; } }
+  @keyframes flutter { from { transform: skewY(-6deg) scaleX(.9); } to { transform: skewY(5deg) scaleX(1); } }
+  @keyframes drift { from { transform: translateX(-200px); } to { transform: translateX(1800px); } }
+  @keyframes swing { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top">Nicole Neutzling <span>Learning designer and eLearning developer</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="intro" id="top">
+    <div class="wrap">
+      <h1>I turn complex, high&#8209;stakes content into training people can actually use.</h1>
+      <div>
+        <p class="lede">I design and build eLearning for health care, certification prep and professional programs. Follow the trail: every stop is a project.</p>
+        <div class="actions">
+          <a class="button" href="mailto:n.neutzling@gmail.com?subject=Learning%20design%20project">Start a project</a>
+          <a class="textlink" href="#work">Skip to the case studies</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="map" id="map">
+    <svg viewBox="0 0 1600 900" role="group" aria-label="An illustrated trail map of a mountain valley. Each numbered stop on the trail opens a project." stroke="#1E2B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="0" y="0" width="1600" height="900" fill="#E7EEF2" stroke="none"/>
+      <g stroke="none" fill="#FFFFFF">
+        <g class="cloud"><ellipse cx="200" cy="70" rx="60" ry="16"/><ellipse cx="236" cy="58" rx="34" ry="18"/></g>
+        <g class="cloud slow" opacity=".8"><ellipse cx="900" cy="50" rx="70" ry="14"/><ellipse cx="930" cy="40" rx="36" ry="15"/></g>
+      </g>
+      <g id="range-back"></g>
+      <g id="range-front"></g>
+      <path d="M0 420 C 140 392 260 440 400 410 S 640 380 780 420 S 1040 450 1200 425 S 1460 400 1600 430 L1600 900 L0 900 Z" fill="#DCE8D6" stroke="none"/>
+      <g id="contours" fill="none" stroke="#C7D8C1" stroke-width="2"></g>
+      <path d="M300 420 C 320 480 270 520 300 562" fill="none" stroke="#8FC0DC" stroke-width="8"/>
+      <path d="M420 640 C 520 690 540 810 700 850 S 1000 820 1200 870 S 1480 850 1600 872" fill="none" stroke="#8FC0DC" stroke-width="16"/>
+      <path class="water" d="M440 650 C 530 700 552 806 700 842" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="10 14" opacity=".7"/>
+      <ellipse cx="330" cy="610" rx="130" ry="56" fill="#A9CFE6"/>
+      <g class="water" stroke="#FFFFFF" stroke-width="2" fill="none" opacity=".7"><path d="M270 598 h40 M330 620 h56 M250 628 h30"/></g>
+      <g id="forest" stroke="none"></g>
+
+      <!-- Bridge where the trail meets the river -->
+      <g><rect x="408" y="652" width="50" height="12" fill="#A47C57" transform="rotate(-32 433 658)"/></g>
+
+      <path id="trail-path" class="trail-base" d="M170 790 C 280 780 360 690 460 640 S 560 730 640 720 S 840 640 920 600 S 820 420 760 330 S 1000 300 1150 420 S 1340 300 1420 150"/>
+      <path class="trail" d="M170 790 C 280 780 360 690 460 640 S 560 730 640 720 S 840 640 920 600 S 820 420 760 330 S 1000 300 1150 420 S 1340 300 1420 150"/>
+
+      <!-- Stops: landmarks, markers and labels -->
+      <g class="stop" data-key="about" tabindex="0" role="button" aria-label="Stop 1, Trailhead cabin: about me">
+        <rect class="hit" x="70" y="700" width="230" height="160"/>
+        <g>
+          <rect x="88" y="742" width="64" height="40" fill="#A47C57"/>
+          <polygon points="80,744 120,712 160,744" fill="#5D7487"/>
+          <rect x="112" y="758" width="14" height="24" fill="#2F4A5A"/>
+          <rect x="134" y="752" width="12" height="10" fill="#FFE45C" stroke-width="2"/>
+          <rect x="140" y="716" width="8" height="18" fill="#9AA9B0" stroke-width="2"/>
+        </g>
+        <text class="place" x="200" y="838">Trailhead cabin</text>
+        <text class="proj" x="200" y="858">About me</text>
+      </g>
+
+      <g class="stop" data-key="ipac" tabindex="0" role="button" aria-label="Stop 2, Refresher Lake: IPAC refresher course">
+        <rect class="hit" x="210" y="550" width="330" height="130"/>
+        <g>
+          <path d="M300 606 Q 330 620 360 606 L 352 614 Q 330 622 308 614 Z" fill="#E8766A" stroke-width="2"/>
+          <line x1="318" y1="596" x2="344" y2="618" stroke-width="2"/>
+        </g>
+        <text class="place" x="232" y="556">Refresher Lake</text>
+        <text class="proj" x="486" y="664">IPAC refresher</text>
+      </g>
+
+      <g class="stop" data-key="redp" tabindex="0" role="button" aria-label="Stop 3, Development Village: Real Estate Development Program">
+        <rect class="hit" x="540" y="620" width="250" height="160"/>
+        <g>
+          <rect x="560" y="740" width="40" height="28" fill="#FFFFFF"/><polygon points="554,742 580,722 606,742" fill="#2D5BD2"/>
+          <rect x="612" y="748" width="34" height="22" fill="#FFFFFF"/><polygon points="606,750 629,732 652,750" fill="#E8766A"/>
+          <rect x="660" y="744" width="30" height="24" fill="#FFFFFF" stroke-dasharray="4 4"/><polygon points="656,746 675,730 694,746" fill="none" stroke-dasharray="4 4"/>
+          <line x1="712" y1="770" x2="712" y2="660" stroke="#C99A1C" stroke-width="5"/>
+          <g class="crane-arm"><line x1="712" y1="662" x2="770" y2="662" stroke="#C99A1C" stroke-width="5"/><line x1="756" y1="662" x2="756" y2="690" stroke-width="1.5"/><rect x="749" y="690" width="14" height="10" fill="#FFE45C" stroke-width="1.5"/></g>
+        </g>
+        <text class="place" x="548" y="812">Development Village</text>
+        <text class="proj" x="548" y="832">Real Estate Development Program</text>
+      </g>
+
+      <g class="stop" data-key="phsa" tabindex="0" role="button" aria-label="Stop 4, Ranger station: PHSA High Threat Pathogens course">
+        <rect class="hit" x="880" y="520" width="260" height="130"/>
+        <g>
+          <rect x="960" y="560" width="64" height="40" fill="#FFFFFF"/>
+          <polygon points="952,562 992,534 1032,562" fill="#1F44A8"/>
+          <rect x="984" y="574" width="16" height="26" fill="#2F4A5A"/>
+          <line x1="1040" y1="600" x2="1040" y2="530" stroke-width="2.5"/>
+          <rect x="1040" y="530" width="30" height="22" fill="#FFFFFF" stroke-width="2"/>
+          <path d="M1055 535 v12 M1049 541 h12" stroke="#1F44A8" stroke-width="3"/>
+        </g>
+        <text class="place" x="952" y="626">Ranger station</text>
+        <text class="proj" x="952" y="646">PHSA High Threat Pathogens</text>
+      </g>
+
+      <g class="stop" data-key="peak" tabindex="0" role="button" aria-label="Stop 5, Peak PMP: Peak PMP Prep exam course">
+        <rect class="hit" x="600" y="100" width="300" height="270"/>
+        <text class="place" x="792" y="324" font-size="24">Peak PMP</text>
+        <text class="proj" x="792" y="345">98% pass rate</text>
+      </g>
+
+      <g class="stop" data-key="mountains" tabindex="0" role="button" aria-label="Stop 6, Yamnuska lookout: Bow Valley and Alpine Club projects">
+        <rect class="hit" x="1080" y="330" width="260" height="140"/>
+        <g>
+          <line x1="1190" y1="430" x2="1200" y2="372" stroke-width="3"/><line x1="1230" y1="430" x2="1220" y2="372" stroke-width="3"/>
+          <line x1="1194" y1="408" x2="1226" y2="408" stroke-width="2"/><line x1="1192" y1="420" x2="1228" y2="400" stroke-width="2"/>
+          <rect x="1192" y="352" width="36" height="22" fill="#A47C57"/>
+          <polygon points="1186,354 1210,338 1234,354" fill="#5D7487"/>
+        </g>
+        <text class="place" x="1180" y="458">Yamnuska lookout</text>
+        <text class="proj" x="1180" y="478">Bow Valley and Alpine Club</text>
+      </g>
+
+      <g class="stop" data-key="contact" tabindex="0" role="button" aria-label="Stop 7, Summit: get in touch">
+        <rect class="hit" x="1300" y="40" width="260" height="160"/>
+        <g>
+          <line x1="1420" y1="148" x2="1420" y2="82" stroke-width="3"/>
+          <path class="flag" d="M1421 84 L1462 94 L1421 106 Z" fill="#C8443A"/>
+        </g>
+        <text class="place" x="1452" y="140">Summit</text>
+        <text class="proj" x="1452" y="160">Let's talk</text>
+      </g>
+
+      <g id="markers"></g>
+
+      <!-- Hiker -->
+      <g class="hiker" id="hiker">
+        <g class="hiker-body">
+          <ellipse cx="0" cy="2" rx="12" ry="4" fill="#1E2B33" opacity=".18" stroke="none"/>
+          <line x1="-4" y1="0" x2="-1" y2="-14" stroke-width="3"/><line x1="4" y1="0" x2="1" y2="-14" stroke-width="3"/>
+          <rect x="-9" y="-30" width="9" height="14" rx="3" fill="#E8766A" stroke-width="2"/>
+          <rect x="-3" y="-30" width="10" height="17" rx="4" fill="#2D5BD2" stroke-width="2"/>
+          <circle cx="2" cy="-37" r="6" fill="#F2D2B6" stroke-width="2"/>
+          <path d="M-5 -40 Q 2 -48 9 -40 Z" fill="#FFE45C" stroke-width="2"/>
+          <line x1="9" y1="-24" x2="13" y2="2" stroke-width="2"/>
+        </g>
+      </g>
+
+      <!-- Map furniture -->
+      <g transform="translate(30 30)">
+        <rect width="300" height="74" rx="4" fill="#FFFFFF"/>
+        <text x="18" y="32" font-family="Literata, Georgia, serif" font-size="22" fill="#1E2B33" stroke="none">A trail through my work</text>
+        <text x="18" y="56" font-family="Atkinson Hyperlegible, sans-serif" font-size="14" fill="#4A5961" stroke="none">Seven stops, one valley</text>
+      </g>
+      <g transform="translate(1520 800)" aria-hidden="true">
+        <circle r="40" fill="#FFFFFF"/>
+        <polygon points="0,-32 8,0 0,32 -8,0" fill="#1E2B33" stroke="none"/>
+        <polygon points="0,-32 8,0 -8,0" fill="#C8443A" stroke="none"/>
+        <text y="-44" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="14" fill="#1E2B33" stroke="none">N</text>
+      </g>
+    </svg>
+    <div id="tags"></div>
+  </div>
+
+  <div class="studio-guide">
+    <div class="wrap">
+      <p>Click a stop on the trail, or pick from the list.</p>
+      <ul class="chips" id="chips"></ul>
+    </div>
+  </div>
+
+  <div class="worked-with">
+    <div class="wrap">
+      <p style="margin:0">Recent work for <strong>Peak PMP Prep</strong>, the <strong>REDI Canada</strong> Real Estate Development Program, and <strong>PHSA</strong> health-care education in British Columbia.</p>
+    </div>
+  </div>
+
+  <section class="section" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="work-title">Selected work</h2>
+        <p>Three projects that show how I work: what the problem was, what I built, and what changed.</p>
+      </div>
+
+      <!-- Peak -->
+      <article class="case" data-room="peak" aria-labelledby="peak-title">
+        <div class="case-media">
+          <figure>
+            <img src="img/peak-question.webp" width="1600" height="901" loading="lazy" alt="Storyboard page for the Peak PMP Prep question screen, with style and functionality notes beside the screen design.">
+            <figcaption class="note">Storyboard for the question screen, the screen learners spend the most time on.</figcaption>
+          </figure>
+          <figure>
+            <img src="img/peak-brand.webp" width="1600" height="909" loading="lazy" alt="Brand and visual style storyboard page showing the Peak colour palette, Jost typography and button styles.">
+            <figcaption class="note">Brand and visual style sheet used for every assessment screen.</figcaption>
+          </figure>
+        </div>
+        <div>
+          <p class="case-client">Peak PMP Prep, certification exam prep</p>
+          <h3 id="peak-title">A 10-week PMP exam prep course, from concept to launch in about three months</h3>
+          <dl class="board">
+            <div><dt>The problem</dt><dd>Working professionals needed realistic exam practice and clear feedback, and the course had to launch on a tight timeline.</dd></div>
+            <div><dt>What I did</dt><dd>Structured the content into a 10-week path, built the course in Rise and Storyline, and wrote custom JavaScript to turn Storyline into a full exam simulator.</dd></div>
+            <div><dt>The result</dt><dd><span class="result">5.0 stars from 187 Google reviews, and a 98% exam pass rate.</span></dd></div>
+          </dl>
+          <p class="tools">Articulate Rise, Articulate Storyline, JavaScript, Claude Code</p>
+          <details class="more">
+            <summary>Read the full case study</summary>
+            <div class="more-body">
+              <p>I worked with a subject matter expert, a video producer and a graphic designer. My part was the learning experience: structuring content, supporting development and building the interactive learning and assessment pieces.</p>
+              <h4>How I approached it</h4>
+              <ul>
+                <li>Worked with the SME to set priorities and organize dense exam content</li>
+                <li>Coordinated with video and graphic design for one consistent experience</li>
+                <li>Built exam-style practice for retrieval, application and confidence</li>
+                <li>Used ChatGPT, Claude and Claude Code to write the JavaScript behind five simulators and 500+ questions</li>
+                <li>When Storyline reached its limits, prototyped an app-based exam experience</li>
+              </ul>
+              <h4>Where it is now</h4>
+              <p>The course is being redesigned to improve flow and usability, building on what we learned from the first rapid build.</p>
+              <ul class="links">
+                <li><a href="https://peakpmprep.com/">Visit Peak PMP Prep</a></li>
+                <li><a href="https://docs.google.com/presentation/d/1Ny4dEzIFLJ1Do_qnWHW8AbBcV7f-SEL-/edit?usp=sharing&amp;ouid=118044540957710536406&amp;rtpof=true&amp;sd=true">View the example storyboard</a></li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- REDP -->
+      <article class="case flip" data-room="redp" aria-labelledby="redp-title">
+        <div class="case-media">
+          <figure>
+            <img src="img/redp-course.webp" width="1600" height="637" loading="lazy" alt="Course screen titled The CRE Development Process, showing five phases from planning to operations as connected arrows.">
+            <figcaption class="note">The development cycle that ties every course in the program together.</figcaption>
+          </figure>
+          <figure style="max-width: 22rem">
+            <img src="img/redp-workbook.webp" width="1096" height="1410" loading="lazy" alt="Site design plan page from the program workbook, with fields for design elements and implementation.">
+            <figcaption class="note">Workbook template learners fill in as they apply each stage.</figcaption>
+          </figure>
+        </div>
+        <div>
+          <p class="case-client">REDI Canada, professional development</p>
+          <h3 id="redp-title">Nine experts, one connected program for real estate professionals</h3>
+          <dl class="board">
+            <div><dt>The problem</dt><dd>I joined midway, with half of one course built and nine SMEs each bringing their own content. The program risked feeling like nine separate courses.</dd></div>
+            <div><dt>What I did</dt><dd>Worked one-on-one with each expert, organized every course around the real estate development cycle, and planned video lessons with a film crew.</dd></div>
+            <div><dt>The result</dt><dd><span class="result">A single course concept grew into a full program series.</span> I then evaluated the courses and recommended what to improve next.</dd></div>
+          </dl>
+          <p class="tools">Program design, SME consultation, video production, program evaluation</p>
+          <details class="more">
+            <summary>Read the full case study</summary>
+            <div class="more-body">
+              <p>The program is for people already working in real estate. It follows the development cycle, so learners can see how each topic, role and decision connects to the bigger picture.</p>
+              <h4>How I approached it</h4>
+              <ul>
+                <li>Clarified content, audience needs and learning goals with each SME</li>
+                <li>Designed course structures that fit the overall program vision</li>
+                <li>Turned expert knowledge into practical professional learning</li>
+                <li>Kept structure and tone consistent across many contributors</li>
+                <li>Evaluated finished courses and recommended changes to navigation, flow and consistency</li>
+              </ul>
+              <ul class="links">
+                <li><a href="https://redicanada.org/education/redp-online/">Visit the REDP program</a></li>
+                <li><a href="https://share.articulate.com/48rgmoHNFepoRJ7yjQRPm">Open the course</a></li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- PHSA -->
+      <article class="case" data-room="phsa" aria-labelledby="phsa-title">
+        <div class="case-media">
+          <figure>
+            <img src="img/phsa-title.webp" width="1600" height="1002" loading="lazy" alt="Title screen of the Infection Prevention and Control course, Precautions for High Threat Pathogens, with illustrated health-care workers in protective equipment.">
+            <figcaption class="note">Course title screen, built in Storyline.</figcaption>
+          </figure>
+          <figure>
+            <img src="img/phsa-3is.webp" width="1600" height="1001" loading="lazy" alt="Interactive screen called The 3Is for Managing HTPs, with three icons for Identify, Isolate and Inform.">
+            <figcaption class="note">An interaction on the three first steps: identify, isolate, inform.</figcaption>
+          </figure>
+        </div>
+        <div>
+          <p class="case-client">PHSA, provincial health-care training</p>
+          <h3 id="phsa-title">High Threat Pathogens, a province-wide course for health-care workers</h3>
+          <dl class="board">
+            <div><dt>The problem</dt><dd>Technical content where accuracy matters, for a broad health-care audience. Partway through, after storyboards and style guides were done, the direction changed.</dd></div>
+            <div><dt>What I did</dt><dd>Worked with SMEs to organize the content, wrote storyboards and style guides, built the course in Storyline, then redeveloped it to match the new approach.</dd></div>
+            <div><dt>The result</dt><dd><span class="result">The course was rebuilt mid-project without losing accuracy or polish.</span></dd></div>
+          </dl>
+          <p class="tools">Articulate Storyline, Claude Code, Canva and Canva AI</p>
+          <details class="more">
+            <summary>Read the full case study</summary>
+            <div class="more-body">
+              <p>The course supports consistent learning across the province in a setting where clarity and usability are essential.</p>
+              <h4>How I approached it</h4>
+              <ul>
+                <li>Turned complex information into clear learning sequences</li>
+                <li>Used storyboards to guide structure and stakeholder review</li>
+                <li>Created style guides to keep every screen consistent</li>
+                <li>Built and revised interactions in Storyline</li>
+                <li>Used AI tools to speed up design and production during the redevelopment</li>
+              </ul>
+              <ul class="links">
+                <li><a href="https://picnet.ca/education/education-modules/high-threat-pathogens/">See the course on PICNet</a></li>
+                <li><a href="mailto:n.neutzling@gmail.com?subject=Review%20link%20for%20High%20Threat%20Pathogens">Ask for the Articulate Review link</a></li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="more" aria-labelledby="more-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:2.5rem">
+        <h2 id="more-title">More work</h2>
+      </div>
+      <ul class="shelf">
+        <li data-room="ipac">
+          <img src="img/ipac-scenario.webp" width="1600" height="1351" loading="lazy" alt="Break the Chain Challenge, a scenario where a health-care worker completes a point-of-care risk assessment before entering a patient room.">
+          <h3>IPAC refresher for health-care workers</h3>
+          <p>Cut a 90-minute course to a 30-minute refresher, with a scenario that keeps it active and a guide that helps SMEs decide what stays.</p>
+          <ul class="links">
+            <li><a href="https://share.articulate.com/ffOedZW4ped34oUHwgjjA">Try the scenario</a></li>
+            <li><a href="https://docs.google.com/document/d/1oUDGWqAXb2JmLHCMliw53DQqbGZBxs3ZaOzPaaMU3HU/edit?usp=sharing">View the storyboard</a></li>
+            <li><a href="https://docs.google.com/document/d/1gCqGCz6Cr-SIr6JMo3vwJXC3n97LR1d6/edit?usp=sharing&amp;ouid=118044540957710536406&amp;rtpof=true&amp;sd=true">Read the SME guide</a></li>
+          </ul>
+        </li>
+        <li data-room="mountains">
+          <img src="img/acc-title.webp" width="1600" height="731" loading="lazy" alt="Trip Leader Qualifications and Essential Training course screen, with a mountain illustration and course menu.">
+          <h3>Alpine Club of Canada trip leader course</h3>
+          <p>Turned a written handbook into scenario-based eLearning for volunteer trip leaders. In progress and being refined with feedback.</p>
+        </li>
+        <li data-room="mountains">
+          <img src="img/bow-yamnuska.webp" width="1600" height="905" loading="lazy" alt="Illustrated title screen for Îyâ Mnathka, Mount Yamnuska, from the Bow Valley interaction.">
+          <h3>Mountains of the Bow Valley</h3>
+          <p>A personal Storyline challenge where dials and sliders let learners explore the peaks, with custom visuals and audio.</p>
+          <ul class="links">
+            <li><a href="https://360.articulate.com/review/content/e2773788-ecde-4cd9-8eaa-e242049a01f8/review">Open on Articulate Review</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section services" data-room="process" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="services-title">How I can help</h2>
+        <p>I work with health organizations, nonprofits, training companies and professional associations, either on a full build or on one part of it.</p>
+      </div>
+      <div class="offers">
+        <div>
+          <h3>Design and build a new course</h3>
+          <p>From needs analysis and storyboards to a finished, accessible course in Rise or Storyline, ready for your LMS.</p>
+          <p class="note">Like the Peak PMP and PHSA courses.</p>
+        </div>
+        <div>
+          <h3>Fix, shorten or connect existing training</h3>
+          <p>An outside review of courses you already have, with clear recommendations, or a redesign that makes them shorter and more focused.</p>
+          <p class="note">Like the REDP evaluation and the IPAC refresher.</p>
+        </div>
+        <div>
+          <h3>Build custom practice and interactions</h3>
+          <p>Exam simulators, scenarios and interactions that go past what authoring tools do out of the box, using code and AI tools where they help.</p>
+          <p class="note">Like the Peak exam simulator.</p>
+        </div>
+      </div>
+
+      <div class="steps-wrap">
+        <h3>How a project runs</h3>
+        <ol class="steps">
+          <li><strong>Analyze</strong>Talk to SMEs and learners to find the real gap.</li>
+          <li><strong>Design</strong>Objectives, storyboards and a style guide you sign off on.</li>
+          <li><strong>Develop</strong>Build the course, interactions and assessments.</li>
+          <li><strong>Pilot</strong>Test with real learners and fix what gets in the way.</li>
+          <li><strong>Evaluate</strong>Check the results and recommend next steps.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" data-room="about" id="about" aria-labelledby="about-title">
+    <div class="wrap about-grid">
+      <figure class="portrait">
+        <img src="img/nicole.webp" width="1254" height="1254" loading="lazy" alt="Portrait of Nicole Neutzling.">
+      </figure>
+      <div class="about-body">
+        <h2 id="about-title">I came to learning design from the classroom.</h2>
+        <div class="measure">
+          <p>Teaching showed me that information is not the same as learning. Studying in an experiential program in Australia confirmed it: people learn when the material feels real and connects to their own work.</p>
+          <p>So I start every project by understanding the learner, the context and the actual problem before deciding what the course should be. I'm comfortable in the space between "I don't know yet" and "let's figure out what's possible", whether that's dense content, a new tool, an accessibility requirement or a project that changes direction halfway through.</p>
+          <p>I build learning that is practical, accessible and human.</p>
+        </div>
+        <div class="kit">
+          <div>
+            <h3>Design skills</h3>
+            <p>Needs analysis, SME consultation, storyboarding, style guides, scenario writing, assessment design, accessibility (WCAG), program evaluation</p>
+          </div>
+          <div>
+            <h3>Tools</h3>
+            <p>Articulate Storyline and Rise, JavaScript, Claude Code, ChatGPT, Canva, Adobe Premiere and Photoshop, SCORM and LMS platforms</p>
+          </div>
+        </div>
+        <div class="hiring">
+          <p><strong>Hiring for an instructional design role?</strong> I'm also open to full-time positions. <a href="https://www.linkedin.com/in/nicoleneutzling">See my experience on LinkedIn</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" data-room="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <h2 id="contact-title">Have a course that needs to work better?</h2>
+      <p>Tell me who your learners are and what they need to be able to do. I'll tell you how I'd approach it.</p>
+      <div class="actions">
+        <a class="button" href="mailto:n.neutzling@gmail.com?subject=Learning%20design%20project">Email n.neutzling@gmail.com</a>
+        <a class="textlink" href="https://www.linkedin.com/in/nicoleneutzling">Connect on LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
+  <div class="drawer-bar">
+    <span id="drawer-title"></span>
+    <button type="button" id="drawer-close">Close</button>
+  </div>
+  <div class="drawer-body" id="drawer-body"></div>
+</dialog>
+
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Nicole Neutzling, learning designer and eLearning developer. Built to WCAG 2.1 AA.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs, parent) => {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    parent.appendChild(n); return n;
+  };
+  const stops = [
+    { key: 'about', place: 'Trailhead cabin', name: 'About me', at: [170, 790] },
+    { key: 'ipac', place: 'Refresher Lake', name: 'IPAC refresher', at: [460, 640] },
+    { key: 'redp', place: 'Development Village', name: 'Real Estate Development Program', at: [640, 720] },
+    { key: 'phsa', place: 'Ranger station', name: 'PHSA High Threat Pathogens', at: [920, 600] },
+    { key: 'peak', place: 'Peak PMP', name: 'Peak PMP Prep', at: [760, 330] },
+    { key: 'mountains', place: 'Yamnuska lookout', name: 'Bow Valley and Alpine Club', at: [1150, 420] },
+    { key: 'contact', place: 'Summit', name: 'Get in touch', at: [1420, 150] }
+  ];
+  const svg = document.querySelector('.map svg');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Mountains: [peak x, peak y, half width, base y]
+  const mountain = (parent, x, y, w, base, fill, shade, flat) => {
+    const top = flat ? `${x - 50},${y} ${x + 40},${y - 6}` : `${x},${y}`;
+    el('polygon', { points: `${x - w},${base} ${top} ${x + w},${base}`, fill }, parent);
+    el('polygon', { points: `${flat ? x + 40 : x},${flat ? y - 6 : y} ${x + w},${base} ${x + w * 0.15},${base}`, fill: shade, stroke: 'none' }, parent);
+    const h = (base - y) * 0.22, cx = flat ? x - 5 : x;
+    if (!flat) el('polygon', { points: `${x},${y} ${x - w * 0.22},${y + h} ${x - w * 0.08},${y + h * 0.75} ${x + w * 0.02},${y + h * 1.05} ${x + w * 0.12},${y + h * 0.7} ${x + w * 0.22},${y + h}`, fill: '#FFFFFF' }, parent);
+  };
+  const back = document.getElementById('range-back');
+  [[120, 230, 190], [340, 180, 190], [560, 240, 170], [1000, 190, 200], [1240, 240, 170], [1560, 200, 180]]
+    .forEach(([x, y, w]) => mountain(back, x, y, w, 430, '#B9C7D2', '#A7B7C4'));
+  const front = document.getElementById('range-front');
+  mountain(front, 760, 100, 240, 440, '#8FA6B8', '#7389A0');
+  mountain(front, 1090, 250, 170, 450, '#7D93A6', '#677D91', true);
+  mountain(front, 1420, 92, 210, 450, '#8FA6B8', '#7389A0');
+
+  // Contour lines on the valley floor
+  const contours = document.getElementById('contours');
+  [[1300, 620, 170, 60], [1300, 620, 110, 36], [180, 520, 120, 34], [900, 470, 140, 30]].forEach(([cx, cy, rx, ry]) =>
+    el('ellipse', { cx, cy, rx, ry }, contours));
+
+  // Forest
+  const forest = document.getElementById('forest');
+  let seed = 11;
+  const rand = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  [[80, 440, 300, 540, 26], [500, 450, 700, 560, 22], [980, 660, 1220, 800, 24], [1290, 480, 1580, 700, 34], [40, 620, 150, 720, 10], [820, 450, 960, 540, 12]]
+    .forEach(([x1, y1, x2, y2, n]) => {
+      const pts = [];
+      for (let i = 0; i < n; i++) pts.push([x1 + rand() * (x2 - x1), y1 + rand() * (y2 - y1)]);
+      pts.sort((a, b) => a[1] - b[1]).forEach(([x, y]) => {
+        const h = 22 + rand() * 12;
+        el('polygon', { points: `${x - h * 0.38},${y} ${x},${y - h} ${x + h * 0.38},${y}`, fill: rand() > 0.5 ? '#3F6B57' : '#4E8068' }, forest);
+      });
+    });
+
+  // Trail length and where each stop sits along it
+  const path = document.getElementById('trail-path');
+  const len = path.getTotalLength();
+  svg.style.setProperty('--len', len);
+  const along = ([sx, sy]) => {
+    let best = 0, bestD = Infinity;
+    for (let l = 0; l <= len; l += 4) {
+      const p = path.getPointAtLength(l), d = (p.x - sx) ** 2 + (p.y - sy) ** 2;
+      if (d < bestD) { bestD = d; best = l; }
+    }
+    return best;
+  };
+  stops.forEach(s => { s.len = along(s.at); });
+
+  // Numbered markers (the trail is a real sequence)
+  const markers = document.getElementById('markers');
+  const groups = {};
+  svg.querySelectorAll('.stop').forEach(g => { groups[g.dataset.key] = g; });
+  stops.forEach((s, i) => {
+    const m = el('g', { class: 'marker' }, groups[s.key]);
+    el('circle', { cx: s.at[0], cy: s.at[1], r: 17, fill: '#C8443A', stroke: '#FFFFFF', 'stroke-width': 4 }, m);
+    const t = el('text', { x: s.at[0], y: s.at[1] + 6, 'text-anchor': 'middle', fill: '#FFFFFF', stroke: 'none', 'font-family': 'Atkinson Hyperlegible, sans-serif', 'font-weight': 700, 'font-size': 17 }, m);
+    t.textContent = i + 1;
+  });
+
+  // Hiker
+  const hiker = document.getElementById('hiker');
+  let pos = stops[0].len, walking = null;
+  const place = l => { const p = path.getPointAtLength(l); hiker.setAttribute('transform', `translate(${p.x + 20} ${p.y - 8})`); };
+  place(pos);
+
+  const walkTo = (target, done) => {
+    cancelAnimationFrame(walking);
+    if (reduce) { pos = target; place(pos); return done(); }
+    const from = pos, dist = Math.abs(target - from);
+    const dur = Math.min(1700, Math.max(500, dist * 1.1));
+    const t0 = performance.now();
+    svg.classList.add('walking');
+    const step = now => {
+      const k = Math.min(1, (now - t0) / dur), e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+      pos = from + (target - from) * e; place(pos);
+      if (k < 1) walking = requestAnimationFrame(step);
+      else { svg.classList.remove('walking'); done(); }
+    };
+    walking = requestAnimationFrame(step);
+  };
+
+  // Hover tags show the project name
+  const tags = {};
+  const tagLayer = document.getElementById('tags');
+  stops.forEach(s => {
+    const tag = document.createElement('span');
+    tag.className = 'tag';
+    tag.textContent = s.name;
+    tag.style.left = (s.at[0] / 16) + '%';
+    tag.style.top = ((s.at[1] - 24) / 9) + '%';
+    tagLayer.appendChild(tag); tags[s.key] = tag;
+  });
+
+  // Chips
+  const chips = document.getElementById('chips');
+  stops.forEach((s, i) => {
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = `${i + 1}. ${s.name}`; b.dataset.key = s.key;
+    li.appendChild(b); chips.appendChild(li);
+  });
+
+  // Drawer, filled from the full sections further down the page
+  const drawer = document.getElementById('drawer');
+  const body = document.getElementById('drawer-body');
+  const title = document.getElementById('drawer-title');
+  let opener = null;
+  const open = key => {
+    const i = stops.findIndex(s => s.key === key);
+    const s = stops[i];
+    body.textContent = '';
+    body.classList.toggle('dark', key === 'contact');
+    document.querySelectorAll(`[data-room~="${key}"]`).forEach(src => {
+      const copy = src.cloneNode(true);
+      copy.removeAttribute('id'); copy.removeAttribute('style');
+      copy.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+      copy.querySelectorAll('[aria-labelledby]').forEach(n => n.removeAttribute('aria-labelledby'));
+      copy.querySelectorAll('img').forEach(n => n.loading = 'eager');
+      copy.querySelectorAll('details').forEach(n => n.open = true);
+      if (copy.tagName === 'LI') { const ul = document.createElement('ul'); ul.className = 'shelf'; ul.appendChild(copy); body.appendChild(ul); }
+      else body.appendChild(copy);
+    });
+    const next = stops[(i + 1) % stops.length];
+    const foot = document.createElement('div');
+    foot.className = 'drawer-foot';
+    const nb = document.createElement('button');
+    nb.type = 'button'; nb.className = 'drawer-next';
+    nb.textContent = i === stops.length - 1 ? 'Back to the trailhead' : `Next stop: ${next.place}`;
+    nb.addEventListener('click', () => { drawer.close(); go(next.key, groups[next.key]); });
+    foot.appendChild(nb); body.appendChild(foot);
+    title.textContent = `Stop ${i + 1}: ${s.place}`;
+    if (!drawer.open) drawer.showModal();
+    drawer.scrollTop = 0;
+    groups[key].classList.add('visited');
+  };
+  document.getElementById('drawer-close').addEventListener('click', () => drawer.close());
+  drawer.addEventListener('click', e => { if (e.target === drawer) drawer.close(); });
+  drawer.addEventListener('close', () => { if (opener && document.activeElement !== opener) opener.focus(); });
+
+  const go = (key, from) => {
+    opener = from;
+    const s = stops.find(x => x.key === key);
+    Object.values(groups).forEach(g => g.classList.toggle('here', g.dataset.key === key));
+    walkTo(s.len, () => open(key));
+  };
+
+  Object.values(groups).forEach(g => {
+    const key = g.dataset.key;
+    const show = on => tags[key].classList.toggle('show', on);
+    g.addEventListener('click', () => go(key, g));
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(key, g); } });
+    g.addEventListener('mouseenter', () => show(true));
+    g.addEventListener('mouseleave', () => show(false));
+    g.addEventListener('focus', () => show(true));
+    g.addEventListener('blur', () => show(false));
+  });
+  chips.addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(b.dataset.key, b); });
+
+  // The one page-load moment: the trail draws itself up the valley
+  if (!reduce) svg.classList.add('draw');
+}
+</script>
+</body>
+</html>
