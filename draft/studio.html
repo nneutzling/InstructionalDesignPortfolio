@@ -307,6 +307,65 @@
   .drawer-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); display: flex; justify-content: flex-end; }
   .drawer-body.dark .drawer-foot { border-color: #34444D; }
   .drawer-body.dark .drawer-next { background: #fff; color: var(--ink); }
+  /* ---------- Studio motion ---------- */
+  .studio svg .sway, .studio svg .card, .studio svg .note, .studio svg .binder, .studio svg .envelope,
+  .studio svg .book, .studio svg .nextbtn, .studio svg .lamphead, .studio svg .sun, .studio svg .sheet { transform-box: fill-box; }
+  .sway { transform-origin: var(--o, 50% 100%); transform-box: view-box !important; }
+  .card { transform-origin: 50% 0; }
+  .note { transform-origin: 50% 0; }
+  .binder { transform-origin: 0 100%; }
+  .book { transform-origin: 50% 100%; }
+  .nextbtn { transform-origin: center; }
+  .lamphead { transform-origin: 100% 100%; }
+  .sun { transform-origin: center; }
+  .tick { stroke-dasharray: 30; stroke-dashoffset: 30; }
+  .flash { pointer-events: none; }
+  .bird { opacity: 0; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Ambient: slow enough to sit in the background */
+    .sway { animation: sway 6s ease-in-out infinite alternate; }
+    .sway.slow { animation-duration: 8s; animation-delay: -3s; }
+    .cloud { animation: drift 46s linear infinite; }
+    .cloud.slow { animation-duration: 70s; animation-delay: -30s; }
+    .bird { animation: glide 19s linear infinite 4s; }
+    .steam { animation: steam 3.2s ease-in-out infinite; }
+    .steam.late { animation-delay: 1.6s; }
+    .led { animation: blink 2.4s steps(2, jump-none) infinite; }
+    .obj:hover .lamphead, .obj:focus-visible .lamphead { animation: nod .6s ease-in-out; }
+    .obj[data-key="process"]:hover .note { animation: flap .5s ease-in-out both; animation-delay: calc(var(--i) * 60ms); }
+
+    /* Click reactions */
+    .react .card { animation: wiggle .5s ease-in-out both; animation-delay: calc(var(--i) * 40ms); }
+    .react .binder { animation: tip .55s cubic-bezier(.3, 1.6, .5, 1) both; }
+    .react .sheet { animation: lift .55s ease-out both; }
+    .react .note { animation: flap .45s ease-in-out both; animation-delay: calc(var(--i) * 50ms); }
+    .react .book { animation: pull .6s cubic-bezier(.3, 1.4, .5, 1) both; }
+    .react .envelope { animation: rise .6s cubic-bezier(.3, 1.4, .5, 1) both; }
+    .react .nextbtn { animation: press .3s ease-in-out both; }
+    .react .flash { animation: flash .45s ease-out .15s both; }
+    .react .bird { animation: swoop 1.1s ease-in both; }
+    .react .sun { animation: glow .7s ease-in-out both; }
+  }
+  .ticked .tick { stroke-dashoffset: 0; transition: stroke-dashoffset .45s ease-out; }
+
+  @keyframes sway { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+  @keyframes drift { from { transform: translateX(-80px); } to { transform: translateX(460px); } }
+  @keyframes glide { 0% { opacity: 1; transform: translate(0, 0); } 28% { opacity: 1; transform: translate(420px, -46px); } 29%, 100% { opacity: 0; transform: translate(420px, -46px); } }
+  @keyframes swoop { 0% { opacity: 1; transform: translate(0, 40px); } 100% { opacity: 1; transform: translate(420px, -40px); } }
+  @keyframes steam { 0% { opacity: 0; transform: translateY(6px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(-12px); } }
+  @keyframes blink { 50% { opacity: .2; } }
+  @keyframes nod { 50% { transform: rotate(-6deg); } }
+  @keyframes wiggle { 30% { transform: rotate(4deg); } 65% { transform: rotate(-3deg); } }
+  @keyframes tip { 45% { transform: rotate(-16deg); } }
+  @keyframes lift { 45% { transform: translateY(-10px) rotate(-6deg); } }
+  @keyframes flap { 40% { transform: scaleY(.82) skewX(-6deg); } }
+  @keyframes pull { 45% { transform: translateY(-34px); } }
+  @keyframes rise { 45% { transform: translateY(-26px) rotate(-4deg); } }
+  @keyframes press { 50% { transform: scale(.88); } }
+  @keyframes flash { 0% { opacity: .85; } 100% { opacity: 0; } }
+  @keyframes glow { 50% { transform: scale(1.35); } }
+
 </style>
 </head>
 <body>
@@ -344,61 +403,106 @@
     <svg viewBox="0 0 1600 900" role="group" aria-label="An illustrated design studio. Each object opens part of the portfolio." stroke="#1E2B33" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
       <defs>
         <clipPath id="glass"><rect x="1080" y="110" width="360" height="340"/></clipPath>
+        <pattern id="wallpaper" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.5" fill="#CBD5D1" stroke="none"/></pattern>
       </defs>
+
+      <!-- Room -->
       <rect x="0" y="0" width="1600" height="760" fill="#DCE4E1" stroke="none"/>
+      <rect x="0" y="0" width="1600" height="760" fill="url(#wallpaper)" stroke="none"/>
+      <rect x="0" y="742" width="1600" height="18" fill="#EEF2F0" stroke="none"/>
       <rect x="0" y="760" width="1600" height="140" fill="#C3CCC8" stroke="none"/>
+      <polygon points="1040,760 1480,760 1600,880 1600,900 1150,900" fill="#D2DAD6" stroke="none"/>
+      <g stroke="#B2BCB8" stroke-width="2"><line x1="0" y1="806" x2="1600" y2="806"/><line x1="0" y1="856" x2="1600" y2="856"/></g>
       <line x1="0" y1="760" x2="1600" y2="760"/>
+      <line x1="0" y1="742" x2="1600" y2="742" stroke-width="2"/>
+
+      <!-- Rug and desk shadow -->
+            <ellipse cx="950" cy="862" rx="560" ry="10" fill="#1E2B33" opacity=".12" stroke="none"/>
+
+      <!-- Wall art: diploma -->
+      <g>
+        <rect x="1498" y="388" width="78" height="62" fill="#C4CECA" stroke="none" transform="translate(6 6)"/>
+        <rect x="1498" y="388" width="78" height="62" fill="#FFFFFF"/>
+        <rect x="1508" y="398" width="58" height="42" fill="none" stroke-width="1.5"/>
+        <line x1="1516" y1="410" x2="1558" y2="410" stroke-width="2"/><line x1="1520" y1="420" x2="1554" y2="420" stroke-width="2"/>
+        <circle cx="1537" cy="432" r="6" fill="#FFE45C" stroke-width="2"/>
+      </g>
 
       <!-- Window: Bow Valley and ACC -->
       <g class="obj" data-key="mountains" tabindex="0" role="button" aria-label="Window onto the mountains: Bow Valley and Alpine Club projects">
         <rect class="hit" x="1040" y="78" width="440" height="420"/>
         <g class="art">
+          <rect x="1068" y="98" width="400" height="380" fill="#C4CECA" stroke="none"/>
           <rect x="1060" y="90" width="400" height="380" fill="#FFFFFF"/>
           <g clip-path="url(#glass)" stroke="none">
             <rect x="1080" y="110" width="360" height="340" fill="#CFE3EE"/>
-            <circle cx="1385" cy="165" r="22" fill="#FFF3B0"/>
+            <rect x="1080" y="110" width="360" height="90" fill="#BBD7E8"/>
+            <circle class="sun" cx="1385" cy="165" r="22" fill="#FFF3B0"/>
+            <g class="cloud" fill="#FFFFFF"><ellipse cx="1120" cy="170" rx="30" ry="11"/><ellipse cx="1140" cy="162" rx="20" ry="12"/></g>
+            <g class="cloud slow" fill="#FFFFFF" opacity=".85"><ellipse cx="1060" cy="228" rx="36" ry="10"/><ellipse cx="1080" cy="220" rx="18" ry="10"/></g>
+            <path class="bird" d="M1060 210 q7 -7 14 0 q7 -7 14 0" fill="none" stroke="#1E2B33" stroke-width="2.5"/>
             <polygon points="1080,360 1150,250 1200,300 1262,198 1330,290 1385,238 1440,320 1440,450 1080,450" fill="#8FA6B8"/>
+            <polygon points="1262,198 1330,290 1300,290 1262,240" fill="#7F96A9"/>
             <polygon points="1262,198 1240,236 1256,228 1270,240 1284,224" fill="#FFFFFF"/>
             <polygon points="1150,250 1134,276 1150,268 1164,274" fill="#FFFFFF"/>
+            <polygon points="1385,238 1372,258 1386,252 1398,258" fill="#FFFFFF"/>
             <polygon points="1080,450 1080,384 1140,332 1232,322 1250,346 1302,352 1362,420 1440,404 1440,450" fill="#5D7487"/>
+            <polygon points="1140,332 1232,322 1236,334 1150,344" fill="#4D6376"/>
             <g fill="#3F6B57">
               <polygon points="1100,450 1116,402 1132,450"/><polygon points="1126,450 1145,392 1164,450"/>
               <polygon points="1300,450 1314,410 1328,450"/><polygon points="1380,450 1398,398 1416,450"/>
-              <polygon points="1408,450 1422,414 1436,450"/>
+              <polygon points="1408,450 1422,414 1436,450"/><polygon points="1160,450 1172,420 1184,450"/>
             </g>
           </g>
           <rect x="1080" y="110" width="360" height="340" fill="none"/>
           <line x1="1260" y1="110" x2="1260" y2="450" stroke="#FFFFFF" stroke-width="10"/>
           <line x1="1080" y1="280" x2="1440" y2="280" stroke="#FFFFFF" stroke-width="10"/>
+          <line x1="1092" y1="128" x2="1140" y2="128" stroke="#FFFFFF" stroke-width="3" opacity=".8"/>
           <rect x="1044" y="470" width="432" height="18" fill="#FFFFFF"/>
+          <!-- small succulent on the sill -->
+          <path d="M1408 470 L1404 452 L1432 452 L1428 470 Z" fill="#E8766A" stroke-width="2.5"/>
+          <g fill="#4E8068" stroke-width="2"><ellipse cx="1412" cy="444" rx="6" ry="10" transform="rotate(-25 1412 444)"/><ellipse cx="1424" cy="444" rx="6" ry="10" transform="rotate(25 1424 444)"/><ellipse cx="1418" cy="440" rx="5" ry="11"/></g>
         </g>
       </g>
 
       <!-- Bookshelf: About -->
+      <polygon points="330,130 346,146 346,742 330,742" fill="#C4CECA" stroke="none"/>
       <g class="obj" data-key="about" tabindex="0" role="button" aria-label="Bookshelf: about me, skills and tools">
-        <rect class="hit" x="48" y="60" width="296" height="706"/>
+        <rect class="hit" x="48" y="40" width="296" height="726"/>
         <g class="art">
+          <g class="sway" style="--o: 185px 120px">
+            <ellipse cx="170" cy="78" rx="16" ry="26" fill="#3F6B57" transform="rotate(-25 170 78)"/>
+            <ellipse cx="200" cy="74" rx="16" ry="28" fill="#4E8068" transform="rotate(20 200 74)"/>
+            <ellipse cx="186" cy="64" rx="12" ry="28" fill="#3F6B57"/>
+          </g>
           <path d="M150 120 L160 88 L210 88 L220 120 Z" fill="#E8766A"/>
-          <ellipse cx="170" cy="78" rx="16" ry="26" fill="#3F6B57" transform="rotate(-25 170 78)"/>
-          <ellipse cx="200" cy="74" rx="16" ry="28" fill="#4E8068" transform="rotate(20 200 74)"/>
-          <ellipse cx="186" cy="68" rx="12" ry="26" fill="#3F6B57"/>
+          <line x1="158" y1="98" x2="212" y2="98" stroke-width="2"/>
           <rect x="60" y="120" width="270" height="640" fill="#2F4A5A"/>
+          <rect x="72" y="132" width="246" height="616" fill="#263D4A" stroke="none"/>
           <g id="books"></g>
           <g fill="#2F4A5A">
             <rect x="72" y="258" width="246" height="12"/><rect x="72" y="398" width="246" height="12"/>
             <rect x="72" y="538" width="246" height="12"/><rect x="72" y="678" width="246" height="12"/>
           </g>
+          <!-- small framed photo on a shelf -->
+          <rect x="262" y="494" width="40" height="44" fill="#FFFFFF" stroke-width="2.5"/>
+          <rect x="268" y="500" width="28" height="26" fill="#A9CCEB" stroke="none"/>
+          <polygon points="268,526 278,510 286,518 290,512 296,526" fill="#5D7487" stroke="none"/>
         </g>
       </g>
 
       <!-- Pinboard: PHSA -->
       <g class="obj" data-key="phsa" tabindex="0" role="button" aria-label="Storyboard wall: PHSA High Threat Pathogens course">
         <rect class="hit" x="388" y="58" width="484" height="314"/>
-        <g class="art" transform="translate(0 -40)">
-          <rect x="400" y="110" width="460" height="290" rx="6" fill="#EFE6D6"/>
-          <g id="cards"></g>
-          <polyline points="485,150 630,170 775,150 775,290 630,300 485,290" fill="none" stroke="#2D5BD2" stroke-width="2.5" stroke-dasharray="1 0"/>
-          <g id="pins"></g>
+        <g class="art">
+          <g transform="translate(0 -40)">
+            <rect x="408" y="118" width="460" height="290" rx="6" fill="#C4CECA" stroke="none"/>
+            <rect x="400" y="110" width="460" height="290" rx="6" fill="#EFE6D6"/>
+            <rect x="410" y="120" width="440" height="270" rx="3" fill="none" stroke="#DCCFB8" stroke-width="2"/>
+            <g id="cards"></g>
+            <polyline points="485,150 630,170 775,150 775,290 630,300 485,290" fill="none" stroke="#2D5BD2" stroke-width="2.5"/>
+            <g id="pins"></g>
+          </g>
         </g>
       </g>
 
@@ -413,6 +517,8 @@
         <rect class="hit" x="1484" y="150" width="104" height="210"/>
         <g class="art">
           <line x1="1535" y1="150" x2="1535" y2="176"/>
+          <circle cx="1535" cy="150" r="4" fill="#9AA9B0" stroke-width="2"/>
+          <rect x="1500" y="182" width="82" height="170" rx="6" fill="#C4CECA" stroke="none"/>
           <rect x="1494" y="176" width="82" height="170" rx="6" fill="#A47C57"/>
           <rect x="1504" y="196" width="62" height="140" fill="#FFFFFF"/>
           <rect x="1516" y="168" width="38" height="18" rx="4" fill="#9AA9B0"/>
@@ -421,35 +527,60 @@
             <polyline points="1512,252 1517,258 1526,244" stroke="#2D5BD2"/><line x1="1532" y1="252" x2="1558" y2="252"/>
             <polyline points="1512,282 1517,288 1526,274" stroke="#2D5BD2"/><line x1="1532" y1="282" x2="1552" y2="282"/>
             <rect x="1511" y="304" width="12" height="12"/><line x1="1532" y1="312" x2="1556" y2="312"/>
+            <polyline class="tick" points="1512,310 1517,316 1526,302" stroke="#2D5BD2" stroke-width="3"/>
           </g>
         </g>
       </g>
 
       <!-- Desk -->
+      <path d="M860 610 C 860 700, 930 720, 980 760" fill="none" stroke="#2F4A5A" stroke-width="5"/>
       <g>
         <rect x="400" y="608" width="24" height="252" fill="#A9825B"/>
         <rect x="1496" y="608" width="24" height="252" fill="#A9825B"/>
         <rect x="1250" y="608" width="230" height="200" fill="#B8916A"/>
+        <rect x="1250" y="608" width="230" height="14" fill="#9C7853" stroke="none"/>
         <line x1="1250" y1="708" x2="1480" y2="708"/>
         <line x1="1340" y1="658" x2="1390" y2="658" stroke-width="6"/>
         <line x1="1340" y1="758" x2="1390" y2="758" stroke-width="6"/>
+        <rect x="1250" y="608" width="230" height="200" fill="none"/>
         <rect x="380" y="584" width="1140" height="26" fill="#B8916A"/>
         <rect x="360" y="560" width="1180" height="26" rx="3" fill="#D8B48A"/>
+        <g stroke="#B8916A" stroke-width="2"><path d="M420 572 h120 M600 576 h90 M980 571 h140 M1300 575 h110"/></g>
+        <g stroke="#9C7853" stroke-width="2"><path d="M460 597 h80 M760 596 h120 M1120 598 h70"/></g>
       </g>
+
+      <!-- Floor plant -->
+      <g class="sway slow" style="--o: 365px 700px">
+        <path d="M365 700 C 340 650, 300 630, 296 600" fill="none" stroke="#3F6B57" stroke-width="3"/>
+        <ellipse cx="312" cy="622" rx="14" ry="34" fill="#3F6B57" transform="rotate(-40 312 622)"/>
+        <ellipse cx="342" cy="606" rx="13" ry="40" fill="#4E8068" transform="rotate(-15 342 606)"/>
+        <ellipse cx="376" cy="598" rx="13" ry="44" fill="#3F6B57" transform="rotate(8 376 598)"/>
+        <ellipse cx="404" cy="626" rx="13" ry="34" fill="#4E8068" transform="rotate(35 404 626)"/>
+        <ellipse cx="360" cy="648" rx="11" ry="28" fill="#5E9478" transform="rotate(-5 360 648)"/>
+      </g>
+      <path d="M334 700 L398 700 L388 760 L344 760 Z" fill="#F3F5F4"/>
+      <line x1="336" y1="712" x2="396" y2="712" stroke-width="2"/>
 
       <!-- Binders: REDP -->
       <g class="obj" data-key="redp" tabindex="0" role="button" aria-label="Binders and blueprints: Real Estate Development Program">
         <rect class="hit" x="418" y="424" width="216" height="140"/>
         <g class="art">
-          <rect x="430" y="440" width="58" height="120" rx="3" fill="#2D5BD2"/>
-          <rect x="440" y="462" width="38" height="26" fill="#FFFFFF" stroke-width="2"/>
-          <text x="459" y="480" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="11" fill="#1E2B33" stroke="none">REDP</text>
-          <circle cx="459" cy="530" r="7" fill="#FFFFFF" stroke-width="2"/>
           <rect x="492" y="456" width="50" height="104" rx="3" fill="#1E2B33" stroke="#1E2B33"/>
           <rect x="500" y="474" width="34" height="6" fill="#FFE45C" stroke="none"/>
+          <rect x="500" y="486" width="34" height="3" fill="#9AA9B0" stroke="none"/>
+          <g class="binder">
+            <rect x="430" y="440" width="58" height="120" rx="3" fill="#2D5BD2"/>
+            <rect x="476" y="440" width="12" height="120" fill="#1F44A8" stroke="none"/>
+            <rect x="476" y="440" width="12" height="120" fill="none"/>
+            <rect x="440" y="462" width="30" height="26" fill="#FFFFFF" stroke-width="2"/>
+            <text x="455" y="480" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="9.5" fill="#1E2B33" stroke="none">REDP</text>
+            <circle cx="455" cy="530" r="7" fill="#FFFFFF" stroke-width="2"/>
+          </g>
+          <path class="sheet" d="M600 500 L630 470 L640 480 L612 512 Z" fill="#A9CCEB"/>
           <rect x="552" y="528" width="76" height="32" rx="16" fill="#A9CCEB"/>
+          <line x1="566" y1="534" x2="566" y2="554" stroke="#7FA9D3" stroke-width="2"/>
           <ellipse cx="612" cy="544" rx="9" ry="16" fill="#D6E7F5"/>
-          <path d="M600 500 L630 470 L640 480 L612 512 Z" fill="#A9CCEB"/>
+          <ellipse cx="612" cy="544" rx="3" ry="6" fill="none" stroke-width="1.5"/>
         </g>
       </g>
 
@@ -457,46 +588,65 @@
       <g class="obj" data-key="peak" tabindex="0" role="button" aria-label="Computer: Peak PMP Prep exam simulator">
         <rect class="hit" x="640" y="326" width="320" height="238"/>
         <g class="art"><g transform="translate(800 562) scale(0.85) translate(-820 -562)">
+          <rect x="650" y="310" width="360" height="232" rx="12" fill="#C4CECA" stroke="none"/>
           <rect x="804" y="528" width="32" height="26" fill="#2F4A5A"/>
           <rect x="756" y="550" width="128" height="12" rx="4" fill="#2F4A5A"/>
           <rect x="640" y="300" width="360" height="232" rx="12" fill="#1E2B33"/>
+          <circle class="led" cx="820" cy="523" r="3" fill="#1CC5C4" stroke="none"/>
           <rect x="656" y="316" width="328" height="198" rx="3" fill="#FFFFFF" stroke="none"/>
           <g stroke="none">
             <polygon points="676,342 686,326 696,342" fill="#1CC5C4"/><polygon points="670,342 678,330 686,342" fill="#F2C300"/>
-            <text x="706" y="342" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="20" fill="#1E2B33">229:54</text>
-            <text x="966" y="341" text-anchor="end" font-family="Atkinson Hyperlegible, sans-serif" font-size="11" fill="#7A878D">Question 1 of 180</text>
+            <text id="timer" x="706" y="342" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="20" fill="#1E2B33">229:54</text>
+            <text id="qnum" x="966" y="341" text-anchor="end" font-family="Atkinson Hyperlegible, sans-serif" font-size="11" fill="#7A878D">Question 1 of 180</text>
             <rect x="672" y="352" width="296" height="44" rx="3" fill="#EFEFEF"/>
-            <rect x="682" y="362" width="250" height="6" rx="3" fill="#B7C0C4"/>
-            <rect x="682" y="376" width="200" height="6" rx="3" fill="#B7C0C4"/>
+            <rect class="qline" x="682" y="362" width="250" height="6" rx="3" fill="#B7C0C4"/>
+            <rect class="qline" x="682" y="376" width="200" height="6" rx="3" fill="#B7C0C4"/>
           </g>
           <g stroke-width="2" fill="#FFFFFF" stroke="#9AA9B0">
-            <circle cx="684" cy="414" r="6"/><circle cx="684" cy="436" r="6" stroke="#1CC5C4"/><circle cx="684" cy="458" r="6"/><circle cx="684" cy="480" r="6"/>
+            <circle cx="684" cy="414" r="6"/><circle cx="684" cy="436" r="6"/><circle cx="684" cy="458" r="6"/><circle cx="684" cy="480" r="6"/>
           </g>
           <g stroke="none">
-            <circle cx="684" cy="436" r="3" fill="#1CC5C4"/>
+            <circle id="pick" cx="684" cy="436" r="3.5" fill="#1CC5C4"/>
             <rect x="698" y="411" width="60" height="6" rx="3" fill="#C9D1D3"/>
-            <rect x="698" y="433" width="66" height="6" rx="3" fill="#1E2B33"/>
+            <rect x="698" y="433" width="66" height="6" rx="3" fill="#C9D1D3"/>
             <rect x="698" y="455" width="52" height="6" rx="3" fill="#C9D1D3"/>
             <rect x="698" y="477" width="48" height="6" rx="3" fill="#C9D1D3"/>
             <rect x="840" y="476" width="58" height="24" rx="3" fill="#262626"/>
-            <rect x="904" y="476" width="62" height="24" rx="3" fill="#262626"/>
-            <text x="935" y="492" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="10" fill="#FFFFFF">NEXT</text>
+            <g class="nextbtn">
+              <rect x="904" y="476" width="62" height="24" rx="3" fill="#262626"/>
+              <text x="935" y="492" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="10" fill="#FFFFFF">NEXT</text>
+            </g>
+            <rect class="flash" x="656" y="316" width="328" height="198" fill="#FFFFFF" opacity="0"/>
           </g>
         </g></g>
       </g>
 
       <!-- Letters: Contact -->
       <g class="obj" data-key="contact" tabindex="0" role="button" aria-label="Letter tray: get in touch">
-        <rect class="hit" x="1046" y="472" width="200" height="92"/>
+        <rect class="hit" x="1046" y="460" width="200" height="104"/>
         <g class="art">
           <rect x="1072" y="486" width="70" height="56" fill="#FFFFFF" transform="rotate(-8 1107 514)"/>
-          <rect x="1096" y="480" width="70" height="56" fill="#FFFFFF" transform="rotate(6 1131 508)"/>
-          <rect x="1146" y="488" width="14" height="16" fill="#2D5BD2" stroke-width="2" transform="rotate(6 1131 508)"/>
-          <polyline points="1098,484 1131,506 1164,488" fill="none" stroke-width="2" transform="rotate(6 1131 508)"/>
+          <g class="envelope">
+            <g transform="rotate(6 1131 508)">
+              <rect x="1096" y="480" width="70" height="56" fill="#FFFFFF"/>
+              <rect x="1146" y="488" width="14" height="16" fill="#2D5BD2" stroke-width="2"/>
+              <polyline points="1098,484 1131,506 1164,488" fill="none" stroke-width="2"/>
+            </g>
+          </g>
           <rect x="1060" y="520" width="118" height="40" rx="3" fill="#2F4A5A"/>
+          <line x1="1070" y1="532" x2="1168" y2="532" stroke="#4A6676" stroke-width="2"/>
           <path d="M1196 516 L1236 516 L1232 560 L1200 560 Z" fill="#FFE45C"/>
           <path d="M1234 526 C1250 526 1250 548 1232 548" fill="none"/>
-          <path d="M1208 504 C1202 496 1214 490 1208 482 M1222 504 C1216 496 1228 490 1222 482" fill="none" stroke="#9AA9B0" stroke-width="2.5"/>
+          <g fill="none" stroke="#9AA9B0" stroke-width="2.5">
+            <path class="steam" d="M1208 506 C1202 498 1214 492 1208 484"/>
+            <path class="steam late" d="M1222 506 C1216 498 1228 492 1222 484"/>
+          </g>
+          <!-- pencil -->
+          <g transform="rotate(-12 1040 552)">
+            <rect x="990" y="548" width="70" height="9" fill="#FFE45C" stroke-width="2"/>
+            <polygon points="1060,548 1074,552.5 1060,557" fill="#E8D3B0" stroke-width="2"/>
+            <rect x="982" y="548" width="8" height="9" fill="#E8766A" stroke-width="2"/>
+          </g>
         </g>
       </g>
 
@@ -506,10 +656,14 @@
         <rect class="hit" x="1236" y="350" width="200" height="214"/>
         <g class="art">
           <ellipse cx="1402" cy="556" rx="34" ry="8" fill="#2D5BD2"/>
-          <polyline points="1402,552 1372,452 1302,392" fill="none" stroke-width="7"/>
+          <polyline points="1402,552 1372,452" fill="none" stroke-width="7"/>
+          <g class="lamphead">
+            <polyline points="1372,452 1302,392" fill="none" stroke-width="7"/>
+            <path d="M1268 370 L1318 362 L1336 402 L1248 404 Z" fill="#2D5BD2"/>
+            <path d="M1276 374 L1300 371" stroke="#FFFFFF" stroke-width="2.5" opacity=".6"/>
+            <ellipse class="bulb" cx="1292" cy="404" rx="22" ry="6"/>
+          </g>
           <circle cx="1372" cy="452" r="7" fill="#2D5BD2"/>
-          <path d="M1268 370 L1318 362 L1336 402 L1248 404 Z" fill="#2D5BD2"/>
-          <ellipse class="bulb" cx="1292" cy="404" rx="22" ry="6"/>
         </g>
       </g>
 
@@ -833,14 +987,18 @@
       if (s === 1 && x > 190 && x < 220) x += 40;
     }
   });
-  el('rect', { x: 204, y: 352, width: 50, height: 46, fill: '#E8766A', 'stroke-width': 2 }, books);
+  const pull = el('g', { class: 'book' }, books);
+  el('rect', { x: 230, y: 300, width: 22, height: 98, fill: '#FFE45C', 'stroke-width': 2 }, pull);
+  el('line', { x1: 234, y1: 316, x2: 248, y2: 316, 'stroke-width': 2 }, pull);
+  el('rect', { x: 196, y: 372, width: 30, height: 26, fill: '#E8766A', 'stroke-width': 2 }, books);
 
   // Storyboard cards on the pinboard
   const cards = document.getElementById('cards');
   const pins = document.getElementById('pins');
   [[425, 135], [570, 135], [715, 135], [425, 255], [570, 255], [715, 255]].forEach(([x, y], i) => {
     const r = i % 2 ? -2 : 2;
-    const g = el('g', { transform: `rotate(${r} ${x + 60} ${y + 50})` }, cards);
+    const wrap = el('g', { class: 'card', style: `--i:${i}` }, cards);
+    const g = el('g', { transform: `rotate(${r} ${x + 60} ${y + 50})` }, wrap);
     el('rect', { x, y, width: 120, height: 100, fill: '#FFFFFF', 'stroke-width': 2 }, g);
     el('rect', { x: x + 10, y: y + 10, width: 100, height: 52, fill: i === 0 ? '#243E73' : '#E7ECEA', stroke: 'none' }, g);
     if (i === 0) el('rect', { x: x + 10, y: y + 56, width: 100, height: 6, fill: '#F2C300', stroke: 'none' }, g);
@@ -849,14 +1007,18 @@
     el('rect', { x: x + 10, y: y + 72, width: 80, height: 5, rx: 2, fill: '#B7C0C4', stroke: 'none' }, g);
     el('rect', { x: x + 10, y: y + 84, width: 56, height: 5, rx: 2, fill: '#B7C0C4', stroke: 'none' }, g);
     el('circle', { cx: x + 60, cy: y + 4, r: 6, fill: '#E8766A', 'stroke-width': 2 }, pins);
+    el('circle', { cx: x + 58, cy: y + 2, r: 1.8, fill: '#FFFFFF', stroke: 'none' }, pins);
   });
 
   // Sticky notes
   const notes = document.getElementById('notes');
   ['Analyze', 'Design', 'Develop', 'Pilot', 'Evaluate'].forEach((word, i) => {
     const x = i % 2 ? 912 : 900, y = 72 + i * 54;
-    const g = el('g', { transform: `rotate(${i % 2 ? 3 : -3} ${x + 52} ${y + 23})` }, notes);
+    const wrap = el('g', { class: 'note', style: `--i:${i}` }, notes);
+    const g = el('g', { transform: `rotate(${i % 2 ? 3 : -3} ${x + 52} ${y + 23})` }, wrap);
+    el('rect', { x: x + 4, y: y + 5, width: 104, height: 46, fill: '#C4CECA', stroke: 'none' }, g);
     el('rect', { x, y, width: 104, height: 46, fill: '#FFE45C', 'stroke-width': 2 }, g);
+    el('rect', { x, y, width: 104, height: 8, fill: '#F2D23A', stroke: 'none' }, g);
     const t = el('text', { x: x + 52, y: y + 29, 'text-anchor': 'middle', fill: '#1E2B33', stroke: 'none' }, g);
     t.textContent = word;
   });
@@ -932,11 +1094,35 @@
     lamp.setAttribute('aria-pressed', String(on));
   };
 
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let busy = false;
   const activate = node => {
     const key = node.dataset.key;
     if (key === 'lamp') return toggleLamp();
-    opener = node; open(key);
+    opener = node;
+    if (key === 'ipac') node.classList.add('ticked');
+    if (key === 'peak') nextQuestion();
+    if (reduce) return open(key);
+    if (busy) return;
+    busy = true;
+    node.classList.remove('react'); void node.getBBox(); node.classList.add('react');
+    setTimeout(() => { busy = false; open(key); }, 420);
+    setTimeout(() => node.classList.remove('react'), 1200);
   };
+
+  // Live exam timer on the monitor
+  const timer = document.getElementById('timer');
+  const qnum = document.getElementById('qnum');
+  const pick = document.getElementById('pick');
+  let secs = 229 * 60 + 54, q = 1;
+  const nextQuestion = () => {
+    q = q % 180 + 1; qnum.textContent = `Question ${q} of 180`;
+    pick.setAttribute('cy', 414 + 22 * Math.floor(Math.random() * 4));
+  };
+  if (!reduce) setInterval(() => {
+    secs = secs > 0 ? secs - 1 : 230 * 60;
+    timer.textContent = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
+  }, 1000);
 
   svg.querySelectorAll('.obj').forEach(node => {
     const key = node.dataset.key;
@@ -954,7 +1140,6 @@
   });
 
   // The one page-load moment: the lamp comes on, then the hint dots ping once
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce) { svg.classList.add('lamp-on'); lamp.setAttribute('aria-pressed', 'true'); }
   else setTimeout(() => { toggleLamp(); svg.classList.add('lit'); }, 500);
 }
