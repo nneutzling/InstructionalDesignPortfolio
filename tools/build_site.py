@@ -113,7 +113,7 @@ for k, t in CATS:
 page('index', 'Nicole Neutzling, learning designer', 'Designing better ways to learn, work and solve complex problems. Case studies and playable demos.', f'''<section class="hero">{STARS}{header()}
 <div class="band"><div class="grid"><div class="a10"><p class="label">LEARNING STRATEGY · AI · TECHNOLOGY</p><h1>Designing better ways to learn, work and solve complex problems.</h1>
 <p class="actions"><a class="button" href="index.html#work">See my work</a><a href="{MAILTO}">Email me</a></p></div></div></div></section>
-<section class="band intro"><div class="grid"><p class="a10">I design and build human-centred learning experiences, AI-enabled applications and digital learning systems that turn complex information into practical capability. From learning strategy and program design to custom assessment tools and AI-powered workflows, I bring together instructional design, technology and creative problem-solving.</p></div></section>
+<section class="band intro"><div class="grid"><p class="full">I design and build human-centred learning experiences, AI-enabled applications and digital learning systems that turn complex information into practical capability. From learning strategy and program design to custom assessment tools and AI-powered workflows, I bring together instructional design, technology and creative problem-solving.</p></div></section>
 <div id="work"><div class="grid"><h2 class="full work-title">Featured work</h2></div>{cats}</div>
 <section class="band tint"><div class="grid pillars"><h2 class="full">What I bring</h2>
 <div class="p1"><h3>Strategic thinking</h3><p>Diagnosing learning problems and designing solutions.</p></div>
