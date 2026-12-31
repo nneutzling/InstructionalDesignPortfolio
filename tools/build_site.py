@@ -35,14 +35,12 @@ def links(ls):
     return ''.join(f'<a href="{e(l["url"])}">{e(l["label"])}</a>' for l in ls)
 
 
-def project(p, small=False):
+def project(p):
     href = p['id'] + '.html'
     shot = f'<a class="shot" href="{href}" tabindex="-1" aria-hidden="true">{img(p["shots"][0])}</a>'
     head = f'<h3><a href="{href}">{e(p["title"])}</a></h3><p class="sub">{e(p["sub"])}</p>'
     nav = f'<p class="links"><a href="{href}" aria-label="Read the case study: {e(p["title"])}">Read the case study</a>{links(p["links"][:1]) if p["links"] and p["links"][0]["url"].startswith("courses/") else ""}</p>'
-    if small:
-        return f'<article class="grid project small {p["cat"]}">{shot}<div>{head}<p class="out">{e(p["outcome"])}</p><p>{e(p["desc"])}</p>{nav}</div></article>'
-    return f'<article class="grid project {p["cat"]}">{shot}<div class="t">{head}<p>{e(p["desc"])}</p></div><div class="o"><p class="out">{e(p["outcome"])}</p>{nav}</div></article>'
+    return f'<article class="grid project {p["cat"]}">{shot}<div class="t">{head}<p class="out">{e(p["outcome"])}</p><p>{e(p["desc"])}</p>{nav}</div></article>'
 
 
 def contact(tag='h2'):
@@ -105,7 +103,7 @@ page('index', 'Nicole Neutzling, learning designer', 'Designing better ways to l
 # Selected work
 cats = ''
 for k, t in CATS:
-    cats += f'<section class="band cat {k}"><div class="grid"><h2 class="full">{t}</h2></div>' + ''.join(project(p, small=k == 'health') for p in P if p['cat'] == k) + '</section>'
+    cats += f'<section class="band cat {k}"><div class="grid"><h2 class="full">{t}</h2></div>' + ''.join(project(p) for p in P if p['cat'] == k) + '</section>'
 page('work', 'Selected work | Nicole Neutzling', 'Five featured case studies and three supporting projects in learning design, AI and technology.', f'<div class="page-head"><div class="grid"><h1 class="full">Selected work</h1></div></div>{cats}', 'work')
 
 # Case studies
