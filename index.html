@@ -71,8 +71,6 @@
   .work-result{margin:0;font-size:17px;line-height:1.5;color:#3b4a6b}
   .work-more{margin:12px 0 0;font-size:15px;font-weight:600;color:#1b2542;text-decoration:underline;text-underline-offset:4px}
   .work-row:hover .work-more{color:#a33c28}
-  .proc-list{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:28px}
-  .proc-list strong{display:block;color:#fff;font-size:18px;margin-bottom:6px}.proc-list span{color:#c3cde2;font-size:16px;line-height:1.5}
   .two-col{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:28px}
   .two-col h3{margin:0 0 8px;font-size:18px}.two-col p{margin:0;font-size:17px;line-height:1.65;color:#3b4a6b}
   .case{position:relative;background:#fff;max-width:860px;width:100%;border-radius:10px;padding:clamp(24px,5vw,52px)}
@@ -83,7 +81,7 @@
   .case figure{margin:26px 0 0}.case img{display:block;width:auto;max-width:100%;max-height:560px;border:1px solid #d3dbe6}.case figcaption{margin-top:8px;font-size:15px;color:#46557a}
   .case-tools{margin:26px 0 0;font-size:16px;line-height:1.55;color:#3b4a6b}
   .case-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.case-links a{background:#1b2542;color:#fff;font-weight:700;font-size:15px;text-decoration:none;padding:13px 20px;border-radius:100px}
-  @media (max-width: 760px){.work-row{grid-template-columns:1fr;gap:16px}.work-row h3{font-size:23px}.proc-list{grid-template-columns:1fr;gap:18px}.two-col{grid-template-columns:1fr;gap:26px}}
+  @media (max-width: 760px){.work-row{grid-template-columns:1fr;gap:16px}.work-row h3{font-size:23px}.two-col{grid-template-columns:1fr;gap:26px}}
   .work h2{margin:72px 0 24px;font:700 clamp(28px,3.6vw,40px)/1.08 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em}.work h2:first-child{margin-top:0}
   .work-sub{margin:0 0 8px;font-size:18px;font-weight:600;color:#1b2542}
   .work-lead .work-row:first-of-type{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);padding-bottom:40px}.work-lead .work-row:first-of-type h3{font-size:clamp(26px,3vw,34px)}
@@ -244,16 +242,6 @@
         </sc-for>
       </div>
       <p style="margin:36px 0 0;font-size:16px;color:#46557a;">More projects and full demos are available on request.</p>
-    </div>
-  </section>
-
-  <!-- ===== PROCESS ===== -->
-  <section id="process" style="background:#141d35;padding:80px clamp(20px,5vw,40px);">
-    <div style="max-width:1120px;margin:0 auto;">
-      <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;color:#ffffff;font-size:clamp(32px,4.4vw,46px);line-height:1.06;letter-spacing:-0.03em;">How a project runs</h2>
-      <ol class="proc-list">
-        <sc-for list="{{ steps }}" as="s" hint-placeholder-count="5"><li><strong>{{ s.title }}</strong><span>{{ s.desc }}</span></li></sc-for>
-      </ol>
     </div>
   </section>
 
@@ -738,16 +726,8 @@ class Component extends DCLogic {
     }
   ];
 
-  steps = [
-    { title: 'Analyze', desc: 'Talk with experts and find the real gap.' },
-    { title: 'Design', desc: 'Write objectives, storyboards and a style guide.' },
-    { title: 'Develop', desc: 'Build the interactions, simulators and assessments.' },
-    { title: 'Implement', desc: 'Pilot with real learners and fix what gets in the way.' },
-    { title: 'Evaluate', desc: 'Measure results, gather feedback and recommend improvements.' },
-  ];
-
   navItems = [
-    { label: 'Selected work', id: 'work' }, { label: 'Process', id: 'process' },
+    { label: 'Selected work', id: 'work' }, 
     { label: 'Skills and tools', id: 'skills' },
     { label: 'About', id: 'about' }, { label: 'Contact', id: 'contact' },
   ];
@@ -880,7 +860,7 @@ class Component extends DCLogic {
       menuOpen: this.state.menuOpen,
       hasSelected: !!sp,
       sel: sp || { label: '', sub: '', title: '', sections: [], result: '', tools: '', shots: [], links: [] },
-      tech: projects.filter(p => p.group === 'tech'), strategy: projects.filter(p => p.group === 'strategy'), health: projects.filter(p => p.group === 'health'), steps: this.steps, navItems,
+      tech: projects.filter(p => p.group === 'tech'), strategy: projects.filter(p => p.group === 'strategy'), health: projects.filter(p => p.group === 'health'), navItems,
       rootRef: this.rootRef,
       toggleMenu: this.toggleMenu, closeMenu: this.closeMenu, scrollTop: this.scrollTop,
       closeProject: this.closeProject, stop: (e) => e && e.stopPropagation && e.stopPropagation(),

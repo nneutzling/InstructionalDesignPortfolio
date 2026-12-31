@@ -2,7 +2,7 @@
 
 Static portfolio site, ready for GitHub Pages.
 
-- `index.html` — portfolio page (case studies, process, skills, contact)
+- `index.html` — portfolio page (projects in three categories, skills, about, contact)
 - `support.js` — runtime the page needs; keep it next to `index.html`
 - `images/` — screenshots and profile watermark
 - `assets/shader-banner.js` — animated ShaderGradient background for the "Let's work together" banner (source in `tools/shader-banner/`)
