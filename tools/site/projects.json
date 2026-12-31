@@ -1,0 +1,376 @@
+[
+ {
+  "id": "ai-assessment",
+  "cat": "tech",
+  "title": "AI-Powered Assessment Engineering",
+  "sub": "Building Custom PMP and CAPM Exam Systems",
+  "outcome": "5-star Google rating and 600+ successful learners for Peak PMP Prep",
+  "desc": "Realistic exam simulators and an application builder with live AI feedback, built in custom code because authoring tools couldn’t do the job.",
+  "shots": [
+   {
+    "src": "images/peak-capm-results.png",
+    "alt": "Results screen showing an 80 percent score and performance bars for each exam domain",
+    "label": "Exam results, scored by domain"
+   },
+   {
+    "src": "images/app-peak.webp",
+    "alt": "Practice quiz question about how a travel company should build an app, with four answer choices and a progress bar",
+    "label": "A question in the public sample quiz"
+   },
+   {
+    "src": "images/peak-application-builder.webp",
+    "alt": "PMP Application Builder showing instructions, readiness progress and education options",
+    "label": "The PMP Application Builder"
+   }
+  ],
+  "sections": [
+   {
+    "h": "The challenge",
+    "paras": [
+     "Professional certification candidates need more than banks of practice questions. They need realistic examination conditions, meaningful feedback, transparent performance data and opportunities to identify knowledge gaps before sitting the actual exam.",
+     "Existing authoring tools couldn’t support the level of functionality and assessment control required."
+    ],
+    "items": []
+   },
+   {
+    "h": "My approach",
+    "paras": [
+     "I designed and developed a custom assessment ecosystem for PMP and CAPM learners, using Claude, Claude Code, JavaScript and SCORM to build interactive assessment applications that extend beyond conventional eLearning functionality.",
+     "The system combined instructional design, assessment architecture, custom application development and structured subject-matter expert review."
+    ],
+    "items": []
+   },
+   {
+    "h": "What I built",
+    "paras": [],
+    "items": [
+     "Custom PMP and CAPM examination simulators, including full-length assessments.",
+     "Timed examinations with countdowns, automatic submission and question navigation.",
+     "Domain-level scoring and performance feedback.",
+     "Multiple assessment formats, including interactive network-diagram questions.",
+     "A centralized question bank and structured SME review process.",
+     "An AI-supported PMP Application Builder connected to the Claude API, providing feedback on learners’ project descriptions."
+    ]
+   },
+   {
+    "h": "My contribution",
+    "paras": [
+     "I owned the assessment design and technical development, translating learning requirements and SME feedback into working applications. I also established review protocols to validate assessment accuracy, AI feedback quality and learner experience before release."
+    ],
+    "items": []
+   },
+   {
+    "h": "What this demonstrates",
+    "paras": [
+     "The ability to identify limitations in conventional learning technology and build custom, AI-enabled solutions that address complex learning and assessment requirements while maintaining human oversight and quality assurance."
+    ],
+    "items": []
+   }
+  ],
+  "result": "The assessments are part of Peak PMP Prep, a 10-week course I also helped design and build, with a 5-star Google rating and 600+ successful learners.",
+  "tools": "HTML, JavaScript, SCORM 1.2, Claude, ChatGPT",
+  "links": [
+   {
+    "label": "Try an 8-question sample quiz",
+    "url": "courses/peak-pmp-sample/index.html"
+   },
+   {
+    "label": "Peak PMP Prep website",
+    "url": "https://peakpmprep.com/"
+   },
+   {
+    "label": "Example storyboard",
+    "url": "https://docs.google.com/presentation/d/1Ny4dEzIFLJ1Do_qnWHW8AbBcV7f-SEL-/edit?usp=sharing&ouid=118044540957710536406&rtpof=true&sd=true"
+   }
+  ]
+ },
+ {
+  "id": "bow-valley",
+  "cat": "tech",
+  "title": "Mountains of the Bow Valley",
+  "sub": "Custom interactive learning technology",
+  "outcome": "Works on any device, with a keyboard or a screen reader",
+  "desc": "A Storyline interaction I rebuilt in HTML and JavaScript. Spin the world to visit six mountains.",
+  "shots": [
+   {
+    "src": "images/app-bow.webp",
+    "alt": "Opening screen of Mountains of the Bow Valley, an illustrated globe with trees, a river and mountains",
+    "label": "The web version"
+   },
+   {
+    "src": "images/bow-yamnuska.webp",
+    "alt": "Illustrated title screen for Îyâ Mnathka, Mount Yamnuska",
+    "label": "Îyâ Mnathka, Mount Yamnuska"
+   }
+  ],
+  "sections": [
+   {
+    "h": "",
+    "paras": [
+     "I made this to get better at dials and sliders, two of Storyline’s fussier controls. Turning the dial moves you from peak to peak and changes what you see and hear.",
+     "I built it on my own, including the variables and triggers behind it. The mountain artwork and audio were generated with AI tools.",
+     "Later I rebuilt it in HTML and JavaScript so it runs in any browser, on desktop or mobile, with keyboard and screen-reader support."
+    ],
+    "items": []
+   }
+  ],
+  "result": "It works on the web without a Storyline licence. Next I’d like to add more about each mountain.",
+  "tools": "Storyline, HTML, JavaScript, Claude Code",
+  "links": [
+   {
+    "label": "Try it",
+    "url": "courses/bow-valley/index.html"
+   }
+  ]
+ },
+ {
+  "id": "larch-and-lichen",
+  "cat": "tech",
+  "title": "Larch and Lichen",
+  "sub": "AI-enabled learning product development",
+  "outcome": "Four units a season, each with an educator guide and online lessons",
+  "desc": "My own line of lessons about the Columbia Valley for grades 3 to 5. I handle the design, writing and development.",
+  "shots": [
+   {
+    "src": "images/app-larch.webp",
+    "alt": "Interactive life cycle diagram of a sockeye salmon with the spawning adult stage open",
+    "label": "Sockeye life-cycle explorer"
+   },
+   {
+    "src": "images/app-larch-game.webp",
+    "alt": "Swim upstream game with rows of moving logs and rocks across a river",
+    "label": "The swim-upstream game"
+   },
+   {
+    "src": "images/larch-home.png",
+    "alt": "Larch and Lichen Learning home page with the headline Step outside. The valley is already teaching.",
+    "label": "Larch and Lichen home page"
+   }
+  ],
+  "sections": [
+   {
+    "h": "",
+    "paras": [
+     "Most environmental education resources are generic. I started Larch and Lichen so students in the Columbia Valley could learn from the forests, wetlands and wildlife they live beside.",
+     "There are four units per season, each with an educator guide and short online lessons. The salmon lesson has a life cycle to click through, a swim-upstream game, narration and a field journal to print.",
+     "I do all of the design, writing and development. AI tools help me draft and build faster, and I check everything for accuracy, local relevance and reading level."
+    ],
+    "items": []
+   }
+  ],
+  "result": "Larch and Lichen is active, with new lessons and educator resources in development.",
+  "tools": "HTML, JavaScript, Claude Design, Claude Code, AI illustration and audio",
+  "links": [
+   {
+    "label": "Play the salmon game",
+    "url": "courses/larch-salmon-game/index.html"
+   },
+   {
+    "label": "Explore the life cycle",
+    "url": "courses/larch-life-cycle/index.html"
+   }
+  ]
+ },
+ {
+  "id": "real-estate-development",
+  "cat": "strategy",
+  "title": "Real Estate Development Program",
+  "sub": "Professional education program strategy",
+  "outcome": "Nine experts’ courses became one professional program",
+  "desc": "A professional education program for REDI Canada, organized around the real estate development cycle.",
+  "shots": [
+   {
+    "src": "images/redp-commercial-course.png",
+    "alt": "Course screen showing the phases of the commercial real estate development process",
+    "label": "The development process, from the commercial course"
+   },
+   {
+    "src": "images/redp-workbook.png",
+    "alt": "Site design plan template from the program workbook",
+    "label": "Site design plan from the program workbook"
+   }
+  ],
+  "sections": [
+   {
+    "h": "",
+    "paras": [
+     "The Real Estate Development Program is for people already working in the industry. When I joined, about half of one course existed and nine subject matter experts were each bringing their own material.",
+     "I worked one-on-one with each expert, from the first conversation to the finished course. We tied every course to a part of the development cycle, so learners could see how the topics connect. I also worked with a film crew on the video lessons.",
+     "More recently I evaluated the existing courses and recommended improvements to consistency, navigation and flow."
+    ],
+    "items": []
+   }
+  ],
+  "result": "What began as a single course concept is now a professional development series.",
+  "tools": "Program design, expert interviews, video planning, evaluation",
+  "links": [
+   {
+    "label": "REDP program website",
+    "url": "https://redicanada.org/education/redp-online/"
+   }
+  ]
+ },
+ {
+  "id": "absporu",
+  "cat": "strategy",
+  "title": "AbSPORU",
+  "sub": "Co-designed learning for complex audiences",
+  "outcome": "Used by more than 500 researchers and patient partners",
+  "desc": "Online courses and certificates in patient-oriented research, designed with the people who use them.",
+  "shots": [
+   {
+    "src": "images/absporu-kt-flip-cards.webp",
+    "alt": "Two flip cards: Improve Patient Outcomes and Enhance Health Services",
+    "label": "Flip cards from the Knowledge Translation module"
+   },
+   {
+    "src": "images/absporu-knowledge-synthesis.webp",
+    "alt": "Illustrated robot characters beside a plain-language explanation of knowledge synthesis",
+    "label": "Knowledge synthesis, explained with characters"
+   }
+  ],
+  "sections": [
+   {
+    "h": "",
+    "paras": [
+     "In patient-oriented research, patients and researchers work as partners. These courses had to suit both: researchers with deep expertise, and patient partners who often have no research background.",
+     "I designed the courses with patient partners and health researchers. I worked on the full set of modules, including equity, diversity, inclusion and accessibility, patient engagement, knowledge translation, and implementation science. I also designed certificates that prepare new patient partners to join a research project.",
+     "I kept the language plain and used flip cards, reflection questions and illustrated characters to explain the more abstract ideas."
+    ],
+    "items": []
+   }
+  ],
+  "result": "More than 500 researchers and patient partners have used the modules and certificates.",
+  "tools": "Co-design, online course design, certificate design",
+  "links": [
+   {
+    "label": "Introduction to Implementation Science",
+    "url": "https://absporu.ca/elearning-module/introduction-to-implementation-science/"
+   },
+   {
+    "label": "All AbSPORU modules",
+    "url": "https://absporu.ca/training-opportunities/elearning-modules/"
+   }
+  ]
+ },
+ {
+  "id": "high-threat-pathogens",
+  "cat": "health",
+  "title": "High threat pathogens training",
+  "sub": "PHSA",
+  "outcome": "Redeveloped partway through without losing quality",
+  "desc": "A province-wide course for health-care workers, built in Storyline.",
+  "shots": [
+   {
+    "src": "images/phsa-storyline-title.webp",
+    "alt": "Course title screen: Infection Prevention and Control, Precautions for High Threat Pathogens",
+    "label": "Course title screen"
+   },
+   {
+    "src": "images/phsa-storyline-3is.webp",
+    "alt": "Interactive screen with three icons: Identify, Isolate and Inform",
+    "label": "Identify, isolate, inform"
+   }
+  ],
+  "sections": [
+   {
+    "h": "",
+    "paras": [
+     "This province-wide course covers technical material that has to be right, for a broad health-care audience.",
+     "I worked with subject matter experts to organize the content, wrote the storyboards and style guides, and built the course in Storyline.",
+     "After the first storyboards and style guides were done, the direction changed. I reworked the design and rebuilt the course to match, using Claude Code and Canva to speed up production."
+    ],
+    "items": []
+   }
+  ],
+  "result": "The course was redeveloped partway through the project without losing quality.",
+  "tools": "Storyline, Claude Code, Canva",
+  "links": []
+ },
+ {
+  "id": "infection-prevention",
+  "cat": "health",
+  "title": "Infection prevention refresher",
+  "sub": "Provincial health care",
+  "outcome": "90 minutes of training cut to 30",
+  "desc": "A shorter course for staff who had already completed the full version, with a scenario to practise in.",
+  "shots": [
+   {
+    "src": "images/app-ipac.webp",
+    "alt": "Scenario screen asking what to consider in a point of care risk assessment before entering a patient’s room",
+    "label": "The scenario prototype"
+   },
+   {
+    "src": "images/ipac-storyboard-frame.webp",
+    "alt": "Illustration of a health-care worker greeting a patient who uses a wheelchair",
+    "label": "Storyboard frame"
+   }
+  ],
+  "sections": [
+   {
+    "h": "",
+    "paras": [
+     "Health-care staff who had already taken the full infection prevention and control course needed a refresher. Repeating all 90 minutes was too much.",
+     "I compared the original course with what a refresher needs to do, then worked out a way to decide what to keep, shorten or cut. I put it into a guide so the subject matter experts could make those decisions consistently.",
+     "The storyboard concentrates on the practices that carry the most risk and come up most often. I designed a sample scenario to keep learners actively making decisions."
+    ],
+    "items": []
+   }
+  ],
+  "result": "A 90-minute course became a 30-minute refresher.",
+  "tools": "Storyline, storyboarding, scenario design",
+  "links": [
+   {
+    "label": "Play the prototype",
+    "url": "courses/ipac-refresher-game/index.html"
+   },
+   {
+    "label": "Sample storyboard",
+    "url": "https://docs.google.com/document/d/1oUDGWqAXb2JmLHCMliw53DQqbGZBxs3ZaOzPaaMU3HU/edit?usp=sharing"
+   },
+   {
+    "label": "Guide for experts",
+    "url": "https://docs.google.com/document/d/1gCqGCz6Cr-SIr6JMo3vwJXC3n97LR1d6/edit?usp=sharing&ouid=118044540957710536406&rtpof=true&sd=true"
+   }
+  ]
+ },
+ {
+  "id": "trip-leader",
+  "cat": "health",
+  "title": "Trip leader course",
+  "sub": "Alpine Club of Canada (work in progress)",
+  "outcome": "Work in progress",
+  "desc": "A written handbook being turned into scenario-based training for volunteer trip leaders.",
+  "shots": [
+   {
+    "src": "images/app-acc.webp",
+    "alt": "Trip Leader’s Guide course with a contents menu and the first section, qualifications and essential training",
+    "label": "The course so far"
+   },
+   {
+    "src": "images/acc-course-scenario.webp",
+    "alt": "Scenario screen about changing conditions on route, with an audio player and mountain illustration",
+    "label": "Scenario: changing conditions on route"
+   }
+  ],
+  "sections": [
+   {
+    "h": "",
+    "paras": [
+     "The club’s trip leaders are volunteers, and their guidance lived in a written handbook. Leading a trip takes judgment, so reading the rules only goes so far.",
+     "I built the course from the updated guide and the earlier handbook. Voiced scenarios ask leaders how they would respond to situations they are likely to meet.",
+     "I used Articulate AI for a first outline, then edited it for accuracy, tone and flow. The custom graphics were made with Canva AI and Gemini."
+    ],
+    "items": []
+   }
+  ],
+  "result": "In progress. I’m revising the course with feedback before it’s finished.",
+  "tools": "Rise, Articulate AI, Canva AI, Gemini",
+  "links": [
+   {
+    "label": "Open the course",
+    "url": "courses/alpine-club/index.html"
+   }
+  ]
+ }
+]

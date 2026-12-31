@@ -2,10 +2,12 @@
 
 Static portfolio site, ready for GitHub Pages.
 
-- `index.html` — portfolio page (projects in three categories, skills, about, contact)
-- `support.js` — runtime the page needs; keep it next to `index.html`
+- `index.html`, `work.html`, `capabilities.html`, `about.html`, `contact.html` and one page per case study — generated, so do not edit them by hand
+- `tools/site/` — the source: project text and images (`projects.json`), About text (`about.html`) and styles (`site.css`)
+- `tools/build_site.py` — page layout and the rest of the text. Run `python3 tools/build_site.py` to rebuild every page (needs Pillow)
+- `support.js` — runtime from the earlier one-page version, no longer used
 - `images/` — screenshots and profile watermark
-- `assets/shader-banner.js` — animated ShaderGradient background for the "Let's work together" banner (source in `tools/shader-banner/`)
+- `assets/shader-banner.js` — animated ShaderGradient background for the "Let's work together" banner (source in `tools/shader-banner/`); no longer used by the pages
 - `courses/` — hosted eLearning modules, one folder each, linked from the case studies
   - `alpine-club/` — Alpine Club of Canada Trip Leader Guide, standalone web export (public)
   - `bow-valley/` — Mountains of the Bow Valley, web rebuild of the Storyline interaction (public)
@@ -21,6 +23,6 @@ REDP, PHSA and IPAC are client work: show them with screenshots and video only, 
 ## Adding a course
 
 1. Create `courses/<course-name>/` and upload the unzipped web output into it.
-2. In `index.html`, add a link to that case study's `links` list:
-   `{ type: 'live', label: 'Open the course', url: 'courses/<course-name>/index.html' }`
+2. In `tools/site/projects.json`, add a link to that project's `links` list, then rebuild:
+   `{ "label": "Open the course", "url": "courses/<course-name>/index.html" }`
    (for a Storyline publish the start page is usually `story.html`).
