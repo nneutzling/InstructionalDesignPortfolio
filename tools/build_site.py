@@ -27,7 +27,7 @@ def img(s, lazy=True):
 
 
 def header(cur=''):
-    nav = ''.join(f'<a href="{k}.html"{" aria-current=page" if k == cur else ""}>{t}</a>' for k, t in NAV)
+    nav = ''.join(f'<a href="{"index.html#work" if k == "work" else k + ".html"}"{" aria-current=page" if k == cur else ""}>{t}</a>' for k, t in NAV)
     return f'<header class="top"><div class="grid"><a class="brand" href="index.html">Nicole Neutzling</a><nav aria-label="Main">{nav}</nav></div></header>'
 
 
@@ -88,23 +88,18 @@ def page(name, title, desc, body, cur='', top=True, end=True):
 
 
 # Home
+cats = ''
+for k, t in CATS:
+    cats += f'<section class="band cat {k}"><div class="grid"><h2 class="full">{t}</h2></div>' + ''.join(project(p) for p in P if p['cat'] == k) + '</section>'
 page('index', 'Nicole Neutzling, learning designer', 'Designing better ways to learn, work and solve complex problems. Case studies and playable demos.', f'''<section class="hero">{STARS}{header()}
 <div class="band"><div class="grid"><div class="a10"><p class="label">LEARNING STRATEGY · AI · TECHNOLOGY</p><h1>Designing better ways to learn, work and solve complex problems.</h1>
-<p class="actions"><a class="button" href="work.html">See my work</a><a href="{MAILTO}">Email me</a></p></div></div></div></section>
+<p class="actions"><a class="button" href="index.html#work">See my work</a><a href="{MAILTO}">Email me</a></p></div></div></div></section>
 <section class="band intro"><div class="grid"><p class="a10">I design and build human-centred learning experiences, AI-enabled applications and digital learning systems that turn complex information into practical capability. From learning strategy and program design to custom assessment tools and AI-powered workflows, I bring together instructional design, technology and creative problem-solving.</p></div></section>
-<section class="band" id="work" style="padding-top:0"><div class="grid"><h2 class="full">Featured projects</h2></div>
-{project(BY['ai-assessment'])}{project(BY['larch-and-lichen'])}{project(BY['real-estate-development'])}
-<div class="grid" style="margin-top:72px"><p class="full"><a class="more" href="work.html">See all eight projects</a></p></div></section>
+<div id="work">{cats}</div>
 <section class="band tint"><div class="grid pillars"><h2 class="full">What I bring</h2>
 <div class="p1"><h3>Strategic thinking</h3><p>Diagnosing learning problems and designing solutions.</p></div>
 <div class="p2"><h3>Technical capability</h3><p>Building custom digital learning and AI-enabled applications.</p></div>
 <div class="p3"><h3>People and collaboration</h3><p>Bringing SMEs, stakeholders and learners together to deliver effective programs.</p></div></div></section>''', top=False)
-
-# Selected work
-cats = ''
-for k, t in CATS:
-    cats += f'<section class="band cat {k}"><div class="grid"><h2 class="full">{t}</h2></div>' + ''.join(project(p) for p in P if p['cat'] == k) + '</section>'
-page('work', 'Selected work | Nicole Neutzling', 'Five featured case studies and three supporting projects in learning design, AI and technology.', f'<div class="page-head"><div class="grid"><h1 class="full">Selected work</h1></div></div>{cats}', 'work')
 
 # Case studies
 for i, p in enumerate(P):
@@ -121,7 +116,7 @@ for i, p in enumerate(P):
     page(p['id'], f'{p["title"]} | Nicole Neutzling', p['desc'], f'''<article class="case {p['cat']}"><div class="page-head"><div class="grid"><div class="a10"><h1>{e(p['title'])}</h1><p class="sub">{e(p['sub'])}</p></div>{fig(first, False)}</div></div>
 <div class="grid body"><aside><p class="out">{e(p['outcome'])}</p><dl><dt>Tools and methods</dt><dd>{e(p['tools'])}</dd>{see}</dl></aside><div class="story">{story}</div></div>
 <div class="grid">{''.join(fig(s) for s in rest)}</div></article>
-<nav class="next" aria-label="More work"><div class="grid"><p class="a8"><span>Next project</span><br><a class="out" href="{nxt['id']}.html">{e(nxt['title'])}</a></p><p class="full"><a class="more" href="work.html">All projects</a></p></div></nav>''', 'work')
+<nav class="next" aria-label="More work"><div class="grid"><p class="a8"><span>Next project</span><br><a class="out" href="{nxt['id']}.html">{e(nxt['title'])}</a></p><p class="full"><a class="more" href="index.html#work">All projects</a></p></div></nav>''', 'work')
 
 # Capabilities
 C = [('Learning strategy', 'Working out what people need to be able to do, and what a program should become. For REDI Canada, I evaluated the existing courses and recommended what to improve next.', 'real-estate-development'),
