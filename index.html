@@ -60,8 +60,18 @@
   @media (prefers-reduced-motion: reduce){.glass-tint::after{display:none}.glass-tint:hover{transform:none}}
   @media (prefers-reduced-transparency: reduce){.glass{background:rgba(255,255,255,.95);-webkit-backdrop-filter:none;backdrop-filter:none}.glass-dark{background:#22345a}}
   @media (prefers-reduced-motion: reduce){*{animation:none !important}}
-  @media (max-width: 760px){.about-grid{grid-template-columns:1fr !important;gap:36px !important}.about-card{max-width:260px !important;margin:0 auto;aspect-ratio:4/5 !important}}
-  .work-row{position:relative;display:grid;grid-template-columns:300px minmax(0,1fr);gap:36px;align-items:center;padding:28px 0;border-top:1px solid #d3dbe6}
+  /* Layout grid: 12 columns, 24px gutters, 1120px wide. Every section uses it. */
+  :root{--edge:max(clamp(20px,5vw,40px),calc((100% - 1120px) / 2));--gutter:24px}
+  .band{padding:96px 0}
+  .wrap,.grid{width:auto;margin-inline:var(--edge)}
+  .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);flex:1}
+  .c1-4,.skills h2{grid-column:1/5}.c1-6{grid-column:1/7}.c7-12{grid-column:7/13}.c1-8{grid-column:1/9}.c5-8{grid-column:5/9}.c9-12{grid-column:9/13}.c5-12{grid-column:5/13}
+  .intro{background:#eef5f9}.intro p{margin:0;font-size:clamp(18px,1.7vw,21px);line-height:1.55;color:#1b2542}
+  .edge-left{left:var(--edge)}.edge-right{right:var(--edge)}
+  .skills h3{margin:0 0 8px;font-size:18px;line-height:1.4}.skills p{margin:0;font-size:17px;line-height:1.65;color:#3b4a6b}
+  .foot-links,.foot-name{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding-top:8px}.foot-name{gap:6px}
+  .work-row{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);align-items:center;padding:28px 0;border-top:1px solid #d3dbe6}
+  .work-row>img{grid-column:1/5}.work-row>div{grid-column:5/13}
   .work-row img{border-radius:2px;width:100%;aspect-ratio:16/10;object-fit:cover;display:block;border:1px solid #d3dbe6}
   .work-row h3{margin:4px 0 8px;font-size:26px;line-height:1.15;letter-spacing:-.02em}
   .work-open{font:700 1em/1.15 'Bricolage Grotesque',sans-serif;letter-spacing:inherit;color:#1b2542;background:none;border:0;padding:0;text-align:left;cursor:pointer}
@@ -70,23 +80,19 @@
   .work-result{margin:0;font-size:17px;line-height:1.5;color:#3b4a6b}
   .work-more{margin:12px 0 0;font-size:15px;font-weight:600;color:#1b2542;text-decoration:underline;text-underline-offset:4px}
   .work-row:hover .work-more{color:#a33c28}
-  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:28px}
-  .two-col h3{margin:0 0 8px;font-size:18px}.two-col p{margin:0;font-size:17px;line-height:1.65;color:#3b4a6b}
-  .case{position:relative;background:#fff;max-width:860px;width:100%;border-radius:2px;padding:clamp(24px,5vw,52px)}
+  .case{position:relative;background:#fff;max-width:929px;width:100%;border-radius:2px;padding:56px clamp(24px,7.4vw,95px)}
   .case h2{margin:6px 48px 22px 0;font:700 clamp(28px,4.2vw,40px)/1.08 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em}
   .case-close{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;border:1px solid #d3dbe6;background:#fff;color:#1b2542;font-size:24px;line-height:1;cursor:pointer}
   .case-text p{margin:0 0 14px;max-width:40em;font-size:17px;line-height:1.62;color:#3b4a6b}.case-text .case-result{font-weight:600;color:#1b2542}
   .case figure{margin:26px 0 0}.case img{border-radius:2px;display:block;width:auto;max-width:100%;max-height:560px;border:1px solid #d3dbe6}.case figcaption{margin-top:8px;font-size:15px;color:#46557a}
   .case-tools{margin:26px 0 0;font-size:16px;line-height:1.55;color:#3b4a6b}
   .case-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.case-links a{background:#1b2542;color:#fff;font-weight:700;font-size:15px;text-decoration:none;padding:13px 20px;border-radius:2px}
-  @media (max-width: 760px){.work-row{grid-template-columns:1fr;gap:16px}.work-row h3{font-size:23px}.two-col{grid-template-columns:1fr;gap:26px}}
+  @media (max-width: 760px){.band{padding:64px 0}.grid{row-gap:32px}.grid>*,.skills h2,.work-row>*,.work-lead .work-row:first-of-type>*{grid-column:1/-1!important}.work-row{row-gap:16px}.work-row h3{font-size:23px}}
   .work h2{margin:72px 0 24px;font:700 clamp(28px,3.6vw,40px)/1.08 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em}.work h2:first-child{margin-top:0}
   .work-sub{margin:0 0 8px;font-size:17px;font-weight:600;color:#1b2542}
-  .work-lead .work-row:first-of-type{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);padding-bottom:40px}.work-lead .work-row:first-of-type h3{font-size:clamp(26px,3vw,34px)}
-  .work-small{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}.work-small .work-row{grid-template-columns:1fr;gap:16px;align-content:start;border:0;padding:0}.work-small h3{font-size:21px}.work-small .work-result{font-size:16px}
+  .work-lead .work-row:first-of-type{padding-bottom:40px}.work-lead .work-row:first-of-type>img{grid-column:1/7}.work-lead .work-row:first-of-type>div{grid-column:7/13}.work-lead .work-row:first-of-type h3{font-size:clamp(26px,3vw,34px)}
   .case-sub{margin:-12px 0 22px;font-size:20px;font-weight:600;color:#1b2542}
   .case-text h3{margin:26px 0 8px;font:700 21px/1.2 'Bricolage Grotesque',sans-serif;letter-spacing:-.015em}.case-text ul{margin:0 0 14px;padding-left:1.2em;max-width:40em;font-size:17px;line-height:1.6;color:#3b4a6b}.case-text li{margin-bottom:6px}.case-text .case-result{margin-top:22px}
-  @media (max-width: 760px){.work-lead .work-row:first-of-type,.work-small{grid-template-columns:minmax(0,1fr)}}
   /* Phone readability: larger labels, chips and tap targets; single-column screenshots in case studies */
   html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   @media (max-width: 760px){
@@ -99,11 +105,11 @@
 <div ref="{{ rootRef }}" style="font-family:'Plus Jakarta Sans',sans-serif;background:#eef5f9;color:#1b2542;overflow-x:hidden;position:relative;">
 
   <!-- ===== FIXED CHROME ===== -->
-  <button data-wordmark="" onClick="{{ scrollTop }}" aria-label="Back to top" style="position:absolute;top:24px;left:26px;z-index:70;background:none;border:none;cursor:pointer;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:25px;letter-spacing:-0.03em;color:#ffffff;line-height:1;padding:0;display:flex;align-items:center;gap:9px;transition:color .35s ease;">
+  <button data-wordmark="" onClick="{{ scrollTop }}" aria-label="Back to top" class="edge-left" style="position:absolute;top:32px;z-index:70;background:none;border:none;cursor:pointer;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:25px;letter-spacing:-0.03em;color:#ffffff;line-height:1;padding:0;display:flex;align-items:center;gap:9px;transition:color .35s ease;">
     <span style="display:inline-flex;width:22px;height:22px;border-radius:2px;background:#f1907f;align-items:center;justify-content:center;"><span style="display:inline-block;width:8px;height:8px;background:#1b2542;border-radius:2px;transform:rotate(45deg);"></span></span>Nicole Neutzling
   </button>
 
-  <button class="glass glass-btn" onClick="{{ toggleMenu }}" aria-label="Open menu" style="position:fixed;top:20px;right:24px;z-index:70;width:50px;height:50px;border-radius:50%;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0;">
+  <button class="glass glass-btn edge-right" onClick="{{ toggleMenu }}" aria-label="Open menu" style="position:fixed;top:20px;z-index:70;width:50px;height:50px;border-radius:50%;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0;">
     <span style="display:block;width:18px;height:2px;border-radius:2px;background:#1b2542;"></span>
     <span style="display:block;width:18px;height:2px;border-radius:2px;background:#1b2542;"></span>
     <span style="display:block;width:12px;height:2px;border-radius:2px;background:#f1907f;"></span>
@@ -125,7 +131,7 @@
   </sc-if>
 
   <!-- ===== HERO ===== -->
-  <section id="hero" data-hero="" style="position:relative;width:100vw;height:88svh;min-height:760px;overflow:hidden;background:linear-gradient(180deg,#0d1730 0%,#132c52 40%,#1f4c76 72%,#4f8db6 90%,#a9cfe4 100%);display:flex;align-items:center;">
+  <section id="hero" data-hero="" style="position:relative;width:100%;height:72svh;min-height:560px;overflow:hidden;background:linear-gradient(180deg,#0d1730 0%,#132c52 40%,#1f4c76 72%,#4f8db6 90%,#a9cfe4 100%);display:flex;align-items:center;">
 
     <div class="hero-stars" aria-hidden="true">
       <i class="shooting-star" style="top:9%;left:58%;animation-duration:11s;animation-delay:2.5s;"></i>
@@ -178,22 +184,28 @@
       <span style="left:89.0%;top:24.6%;width:2.5px;height:2.5px;--peak:0.53;animation-duration:4.3s;animation-delay:-5.5s;box-shadow:0 0 2px rgba(255,255,255,.6),0 0 6px rgba(255,255,255,.55);"></span>
     </div>
 
-    <div style="position:relative;z-index:5;padding:0 clamp(24px,7vw,90px);max-width:940px;">
+    <div class="grid" style="position:relative;z-index:5;"><div class="c1-8">
       <p style="margin:0 0 20px;font-size:clamp(12.5px,1.2vw,15px);font-weight:600;letter-spacing:.06em;color:#ffb05a;">LEARNING STRATEGY · AI · TECHNOLOGY</p>
       <h1 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;color:#ffffff;font-size:clamp(37px,5.7vw,72px);line-height:1.01;letter-spacing:-0.038em;text-wrap:balance;">Designing better ways to learn, work and solve complex problems.</h1>
-      <p style="margin:26px 0 0;font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:#dbe4f2;max-width:640px;">I design and build human-centred learning experiences, AI-enabled applications and digital learning systems that turn complex information into practical capability.</p>
-      <p style="margin:16px 0 0;font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:#dbe4f2;max-width:640px;">From learning strategy and program design to custom assessment tools and AI-powered workflows, I bring together instructional design, technology and creative problem-solving.</p>
       <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:34px;">
         <a class="glass-tint" href="#work" onClick="{{ goWork }}" style="display:inline-flex;align-items:center;gap:9px;background:#f1907f;color:#1b2542;font-weight:700;font-size:16px;text-decoration:none;padding:15px 30px;border-radius:2px;box-shadow:0 10px 26px rgba(241,144,127,.32);">See my work</a>
       </div>
       
-    </div>
+    </div></div>
 
     </section>
 
+  <!-- ===== INTRO ===== -->
+  <section id="intro" class="band intro">
+    <div class="grid">
+      <p class="c1-6">I design and build human-centred learning experiences, AI-enabled applications and digital learning systems that turn complex information into practical capability.</p>
+      <p class="c7-12">From learning strategy and program design to custom assessment tools and AI-powered workflows, I bring together instructional design, technology and creative problem-solving.</p>
+    </div>
+  </section>
+
   <!-- ===== SELECTED WORK ===== -->
-  <section id="work" style="padding:88px clamp(20px,5vw,40px) 72px;background:#ffffff;">
-    <div class="work" style="max-width:1120px;margin:0 auto;">
+  <section id="work" class="band" style="background:#ffffff;">
+    <div class="work wrap">
       <h2>AI, technology and innovation</h2>
       <div class="work-lead">
         <sc-for list="{{ tech }}" as="p" hint-placeholder-count="2">
@@ -223,7 +235,7 @@
         </sc-for>
       </div>
       <h2>Healthcare and professional learning</h2>
-      <div class="work-small">
+      <div>
         <sc-for list="{{ health }}" as="p" hint-placeholder-count="2">
           <article class="work-row">
             <img src="{{ p.thumb }}" alt="" loading="lazy" style="object-position:{{ p.thumbPos }};">
@@ -241,21 +253,19 @@
   </section>
 
   <!-- ===== SKILLS & TOOLS ===== -->
-  <section id="skills" style="padding:80px clamp(20px,5vw,40px);">
-    <div style="max-width:1120px;margin:0 auto;">
-      <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;color:#1b2542;font-size:clamp(32px,4.4vw,46px);line-height:1.06;letter-spacing:-0.03em;">Skills and tools</h2>
-      <div class="two-col">
-        <div><h3>Design</h3><p>Needs analysis, SME consultation, storyboarding, style guides, scenario writing, assessment design, accessibility (WCAG), learning science, AI-supported development, program evaluation</p></div>
-        <div><h3>Tools</h3><p>Articulate Storyline and Rise, JavaScript, Claude Code, Claude Design, ChatGPT, Canva, Adobe Premiere and Photoshop, SCORM, LMS platforms</p></div>
-      </div>
+  <section id="skills" class="band">
+    <div class="grid skills">
+      <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;color:#1b2542;font-size:clamp(28px,3.6vw,40px);line-height:1.08;letter-spacing:-0.03em;">Skills and tools</h2>
+      <div class="c5-8"><h3>Design</h3><p>Needs analysis, SME consultation, storyboarding, style guides, scenario writing, assessment design, accessibility (WCAG), learning science, AI-supported development, program evaluation</p></div>
+      <div class="c9-12"><h3>Tools</h3><p>Articulate Storyline and Rise, JavaScript, Claude Code, Claude Design, ChatGPT, Canva, Adobe Premiere and Photoshop, SCORM, LMS platforms</p></div>
     </div>
   </section>
 
   <!-- ===== ABOUT ===== -->
-  <section id="about" style="padding:100px clamp(20px,5vw,40px);background:#cdddea;">
-    <div class="about-grid" style="max-width:1020px;margin:0 auto;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:64px;align-items:start;">
-      <div data-reveal="" style="position:relative;">
-        <div class="about-card" style="border-radius:2px;overflow:hidden;aspect-ratio:4/5;width:100%;max-width:300px;background:#1b2542;border:3px solid #7cb4d6;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:24px;color:#fff;">
+  <section id="about" class="band" style="background:#cdddea;">
+    <div class="grid">
+      <div data-reveal="" class="c1-4" style="position:relative;">
+        <div class="about-card" style="border-radius:2px;overflow:hidden;aspect-ratio:4/5;width:100%;background:#1b2542;border:3px solid #7cb4d6;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:24px;color:#fff;">
           <span aria-hidden="true" style="position:absolute;inset:0;background:url('images/profile-watermark.webp') center top/cover no-repeat;opacity:.55;mix-blend-mode:screen;"></span>
           <span aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,37,66,0) 30%,rgba(27,37,66,.55) 58%,#1b2542 82%);"></span>
           <div></div>
@@ -265,10 +275,10 @@
           </div>
         </div>
       </div>
-      <div data-reveal="">
+      <div data-reveal="" class="c5-12">
         
-        <h2 style="margin:0 0 10px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;color:#1b2542;font-size:clamp(32px,4.4vw,46px);line-height:1.06;letter-spacing:-0.03em;">About Nicole</h2>
-        <h3 style="margin:0 0 22px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;color:#1b2542;font-size:clamp(20px,2.2vw,24px);line-height:1.25;letter-spacing:-0.015em;">Learning designer. Technology enthusiast. Strategic problem-solver.</h3>
+        <h2 style="margin:0 0 10px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;color:#1b2542;font-size:clamp(28px,3.6vw,40px);line-height:1.08;letter-spacing:-0.03em;">About Nicole</h2>
+        <h3 style="margin:0 0 22px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;color:#1b2542;font-size:clamp(20px,2.2vw,24px);line-height:1.25;letter-spacing:-0.015em;text-wrap:balance;">Learning designer. Technology enthusiast. Strategic problem-solver.</h3>
         <p style="font-size:17px;line-height:1.6;color:#3b4a6b;margin:0 0 16px;">I work at the intersection of learning, technology and human behaviour.</p>
         <p style="font-size:17px;line-height:1.6;color:#3b4a6b;margin:0 0 16px;">With more than 20 years in education and over seven years specializing in instructional design and digital learning, I bring together a deep understanding of how people learn with the technical ability to design and build meaningful learning experiences.</p>
         <p style="font-size:17px;line-height:1.6;color:#3b4a6b;margin:0 0 16px;">My work spans healthcare, higher education, professional certification and organizational learning. I’ve partnered with researchers, subject matter experts, program leaders and interdisciplinary teams to turn complex information into practical, accessible and engaging learning.</p>
@@ -281,31 +291,24 @@
   </section>
 
   <!-- ===== HIRE-ME BANNER ===== -->
-  <section style="padding:64px clamp(16px,4vw,40px) 90px;">
-    <div data-reveal="" style="max-width:1120px;margin:0 auto;border-radius:2px;overflow:hidden;position:relative;isolation:isolate;background:linear-gradient(118deg,#ffc27a 0%,#ffb05a 26%,#f1907f 62%,#b97f9e 100%);padding:clamp(40px,6vw,72px) clamp(28px,5vw,64px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px;">
+  <section class="band" style="overflow:hidden;position:relative;isolation:isolate;background:linear-gradient(118deg,#ffc27a 0%,#ffb05a 26%,#f1907f 62%,#b97f9e 100%);">
       <div data-shader-bg aria-hidden="true" class="shader-bg"></div>
-      <div style="max-width:680px;position:relative;z-index:1;">
+      <div class="grid" style="position:relative;z-index:1;align-items:center;">
+      <div class="c1-8">
         
-        <h2 style="margin:0 0 16px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;color:#1b2542;font-size:clamp(28px,4.2vw,46px);line-height:1.06;letter-spacing:-0.035em;">Have a course that needs to work better?</h2>
+        <h2 style="margin:0 0 16px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;color:#1b2542;font-size:clamp(28px,3.6vw,40px);line-height:1.08;letter-spacing:-0.03em;">Have a course that needs to work better?</h2>
         <p style="margin:0;font-size:17px;line-height:1.55;color:#1b2542;opacity:.82;max-width:600px;">I can build it from scratch, shorten or fix what you have, or make custom practice and assessment tools, with AI where it helps.</p>
       </div>
-      <a class="glass-tint" href="#contact" onClick="{{ goContact }}" style="z-index:1;flex:none;display:inline-flex;align-items:center;gap:9px;background:#1b2542;color:#fff;font-weight:700;font-size:17px;text-decoration:none;padding:16px 34px;border-radius:2px;box-shadow:0 14px 34px -10px rgba(27,37,66,.5);">Let’s talk</a>
+      <a class="glass-tint c9-12" href="#contact" onClick="{{ goContact }}" style="justify-self:start;display:inline-flex;align-items:center;gap:9px;background:#1b2542;color:#fff;font-weight:700;font-size:17px;text-decoration:none;padding:16px 34px;border-radius:2px;box-shadow:0 14px 34px -10px rgba(27,37,66,.5);">Let’s talk</a>
     </div>
   </section>
 
   <!-- ===== CONTACT / FOOTER ===== -->
-  <footer id="contact" style="position:relative;background:#141d35;color:#eef5f9;overflow:hidden;padding:80px clamp(20px,5vw,40px);">
-    
-    <div style="position:relative;max-width:1120px;margin:0 auto;min-height:200px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;gap:26px;">
-      <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(28px,4.4vw,44px);line-height:1.05;letter-spacing:-0.03em;color:#fff;max-width:620px;">Get in touch</h2><a class="glass-tint" href="mailto:n.neutzling@gmail.com" style="display:inline-flex;align-items:center;gap:9px;background:#f1907f;color:#1b2542;font-weight:700;font-size:17px;text-decoration:none;padding:16px 36px;border-radius:2px;box-shadow:0 14px 34px -10px rgba(241,144,127,.6);">Email me</a>
-      <div style="display:flex;flex-wrap:wrap;gap:24px;justify-content:flex-start;align-items:center;font-size:15px;">
-        <a class="foot-link" href="https://www.linkedin.com/in/nicoleneutzling" target="_blank" rel="noopener" style="color:#ffb05a;text-decoration:none;font-weight:600;border-bottom:2px solid rgba(255,176,90,.5);padding-bottom:2px;">LinkedIn</a>
-        <a class="foot-link" href="mailto:n.neutzling@gmail.com" style="color:#ffb05a;text-decoration:none;font-weight:600;border-bottom:2px solid rgba(255,176,90,.5);padding-bottom:2px;">n.neutzling@gmail.com</a>
-      </div>
-      <div style="margin-top:14px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;">
-        <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:22px;color:#fff;letter-spacing:-0.03em;">Nicole Neutzling</span>
-        <span class="foot-note" style="font-size:12.5px;color:#7e89a8;">© 2026</span>
-      </div>
+  <footer id="contact" class="band" style="background:#141d35;color:#eef5f9;">
+    <div class="grid">
+      <div class="c1-4"><h2 style="margin:0 0 24px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(28px,3.6vw,40px);line-height:1.08;letter-spacing:-0.03em;color:#fff;">Get in touch</h2><a class="glass-tint" href="mailto:n.neutzling@gmail.com" style="display:inline-flex;align-items:center;gap:9px;background:#f1907f;color:#1b2542;font-weight:700;font-size:17px;text-decoration:none;padding:16px 36px;border-radius:2px;box-shadow:0 14px 34px -10px rgba(241,144,127,.6);">Email me</a></div>
+      <div class="c5-8 foot-links"><a class="foot-link" href="https://www.linkedin.com/in/nicoleneutzling" target="_blank" rel="noopener" style="color:#ffb05a;text-decoration:none;font-weight:600;border-bottom:2px solid rgba(255,176,90,.5);padding-bottom:2px;">LinkedIn</a><a class="foot-link" href="mailto:n.neutzling@gmail.com" style="color:#ffb05a;text-decoration:none;font-weight:600;border-bottom:2px solid rgba(255,176,90,.5);padding-bottom:2px;">n.neutzling@gmail.com</a></div>
+      <div class="c9-12 foot-name"><span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:22px;line-height:1.2;color:#fff;letter-spacing:-0.02em;">Nicole Neutzling</span><span class="foot-note" style="font-size:14px;color:#a3aeca;">© 2026</span></div>
     </div>
   </footer>
 
