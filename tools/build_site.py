@@ -36,11 +36,29 @@ def links(ls):
 
 
 def project(p):
-    href = p['id'] + '.html'
+    href = '#' + p['id']
     shot = f'<a class="shot" href="{href}" tabindex="-1" aria-hidden="true">{img(p["shots"][0])}</a>'
     head = f'<h3><a href="{href}">{e(p["title"])}</a></h3><p class="sub">{e(p["sub"])}</p>'
     nav = f'<p class="links"><a href="{href}" aria-label="Read the case study: {e(p["title"])}">Read the case study</a>{links(p["links"][:1]) if p["links"] and p["links"][0]["url"].startswith("courses/") else ""}</p>'
     return f'<article class="grid project {p["cat"]}">{shot}<div class="t">{head}<p class="out">{e(p["outcome"])}</p><p>{e(p["desc"])}</p>{nav}</div></article>'
+
+
+def case(p):
+    """A case study, shown in a dialog on the page."""
+    story = ''
+    for s in p['sections']:
+        story += (f'<h3>{e(s["h"])}</h3>' if s['h'] else '') + ''.join(f'<p>{e(x)}</p>' for x in s['paras'])
+        if s['items']:
+            story += '<ul class="built">' + ''.join(f'<li>{e(x)}</li>' for x in s['items']) + '</ul>'
+    story += f'<h3>{"Where it stands" if p["id"] in ("trip-leader", "larch-and-lichen", "bow-valley") else "The result"}</h3><p>{e(p["result"])}</p>'
+    see = f'<dt>See it</dt><dd>{links(p["links"])}</dd>' if p['links'] else ''
+    fig = lambda s: f'<figure class="full"><div class="shot">{img(s)}</div><figcaption>{e(s["label"])}</figcaption></figure>'
+    first, rest = p['shots'][0], p['shots'][1:]
+    return f'''<dialog class="case {p['cat']}" id="{p['id']}" aria-labelledby="{p['id']}-title"><button class="close" type="button" aria-label="Close">×</button>
+<div class="grid"><h2 class="full" id="{p['id']}-title">{e(p['title'])}</h2><p class="sub full">{e(p['sub'])}</p>{fig(first)}</div>
+<div class="grid body"><aside><p class="out">{e(p['outcome'])}</p><dl><dt>Tools and methods</dt><dd>{e(p['tools'])}</dd>{see}</dl></aside><div class="story">{story}</div></div>
+<div class="grid">{''.join(fig(s) for s in rest)}</div></dialog>
+'''
 
 
 def contact(tag='h2'):
@@ -48,7 +66,7 @@ def contact(tag='h2'):
 <div class="b6"><p class="who">{EMAIL}</p><p class="in"><a href="{LINKEDIN}">LinkedIn</a></p><p>Get in touch to talk about a project or an opportunity.</p></div></div></section>'''
 
 
-def page(name, title, desc, body, cur='', top=True, end=True):
+def page(name, title, desc, body, cur='', top=True, end=True, after=''):
     og = 'https://www.nicoleneutzling.com/'
     html = f'''<!DOCTYPE html>
 <html lang="en-CA">
@@ -81,6 +99,7 @@ def page(name, title, desc, body, cur='', top=True, end=True):
 </main>
 {contact() if end else ''}
 <footer class="foot"><div class="grid"><span class="full">© 2026 Nicole Neutzling</span></div></footer>
+{after}{'<script src="assets/site.js"></script>' if after else ''}
 </body>
 </html>
 '''
@@ -99,24 +118,7 @@ page('index', 'Nicole Neutzling, learning designer', 'Designing better ways to l
 <section class="band tint"><div class="grid pillars"><h2 class="full">What I bring</h2>
 <div class="p1"><h3>Strategic thinking</h3><p>Diagnosing learning problems and designing solutions.</p></div>
 <div class="p2"><h3>Technical capability</h3><p>Building custom digital learning and AI-enabled applications.</p></div>
-<div class="p3"><h3>People and collaboration</h3><p>Bringing SMEs, stakeholders and learners together to deliver effective programs.</p></div></div></section>''', top=False)
-
-# Case studies
-for i, p in enumerate(P):
-    story = ''
-    for s in p['sections']:
-        story += (f'<h2>{e(s["h"])}</h2>' if s['h'] else '') + ''.join(f'<p>{e(x)}</p>' for x in s['paras'])
-        if s['items']:
-            story += '<ul class="built">' + ''.join(f'<li>{e(x)}</li>' for x in s['items']) + '</ul>'
-    story += f'<h2>{"Where it stands" if p["id"] in ("trip-leader", "larch-and-lichen", "bow-valley") else "The result"}</h2><p>{e(p["result"])}</p>'
-    see = f'<dt>See it</dt><dd>{links(p["links"])}</dd>' if p['links'] else ''
-    first, rest = p['shots'][0], p['shots'][1:]
-    fig = lambda s, lazy=True: f'<figure class="full"><div class="shot">{img(s, lazy)}</div><figcaption>{e(s["label"])}</figcaption></figure>'
-    nxt = P[(i + 1) % len(P)]
-    page(p['id'], f'{p["title"]} | Nicole Neutzling', p['desc'], f'''<article class="case {p['cat']}"><div class="page-head"><div class="grid"><div class="a10"><h1>{e(p['title'])}</h1><p class="sub">{e(p['sub'])}</p></div>{fig(first, False)}</div></div>
-<div class="grid body"><aside><p class="out">{e(p['outcome'])}</p><dl><dt>Tools and methods</dt><dd>{e(p['tools'])}</dd>{see}</dl></aside><div class="story">{story}</div></div>
-<div class="grid">{''.join(fig(s) for s in rest)}</div></article>
-<nav class="next" aria-label="More work"><div class="grid"><p class="a8"><span>Next project</span><br><a class="out" href="{nxt['id']}.html">{e(nxt['title'])}</a></p><p class="full"><a class="more" href="index.html#work">All projects</a></p></div></nav>''', 'work')
+<div class="p3"><h3>People and collaboration</h3><p>Bringing SMEs, stakeholders and learners together to deliver effective programs.</p></div></div></section>''', top=False, after=''.join(map(case, P)))
 
 # Capabilities
 C = [('Learning strategy', 'Working out what people need to be able to do, and what a program should become. For REDI Canada, I evaluated the existing courses and recommended what to improve next.', 'real-estate-development'),
@@ -125,10 +127,10 @@ C = [('Learning strategy', 'Working out what people need to be able to do, and w
      ('Assessment engineering', 'Full-length exams, question banks and scoring by domain. The PMP simulator has 180 questions and the CAPM simulator has 150.', 'ai-assessment'),
      ('Program design', 'Turning many courses and contributors into one program. At AbSPORU, I designed a suite of modules with researchers and patient partners.', 'absporu'),
      ('Learning technology', 'Storyline, Rise, SCORM and LMS delivery, plus accessible builds for the web. Mountains of the Bow Valley started in Storyline and now runs in any browser.', 'bow-valley')]
-rows = ''.join(f'<div class="row"><h2>{t}</h2><div class="d"><p>{d}</p><a href="{k}.html">{e(BY[k]["title"])}</a></div></div>' for t, d, k in C)
+rows = ''.join(f'<div class="row"><h2>{t}</h2><div class="d"><p>{d}</p><a href="#{k}">{e(BY[k]["title"])}</a></div></div>' for t, d, k in C)
 page('capabilities', 'Capabilities | Nicole Neutzling', 'Learning strategy, AI-enabled development, custom applications, assessment engineering, program design and learning technology.', f'''<div class="page-head"><div class="grid"><h1 class="full">Capabilities</h1></div></div>
 <section class="band"><div class="grid caps">{rows}</div></section>
-<section class="band tint"><div class="grid pillars"><h2 class="p1">Skills and tools</h2><div class="p2"><h3>Design</h3><ul class="dots"><li>Needs analysis</li><li>SME consultation</li><li>Storyboarding</li><li>Style guides</li><li>Scenario writing</li><li>Assessment design</li><li>Accessibility (WCAG)</li><li>Learning science</li><li>AI-supported development</li><li>Program evaluation</li></ul></div><div class="p3"><h3>Tools</h3><ul class="dots"><li>Articulate Storyline and Rise</li><li>JavaScript</li><li>Claude Code</li><li>Claude Design</li><li>ChatGPT</li><li>Canva</li><li>Adobe Premiere and Photoshop</li><li>SCORM</li><li>LMS platforms</li></ul></div></div></section>''', 'capabilities')
+<section class="band tint"><div class="grid pillars"><h2 class="p1">Skills and tools</h2><div class="p2"><h3>Design</h3><ul class="dots"><li>Needs analysis</li><li>SME consultation</li><li>Storyboarding</li><li>Style guides</li><li>Scenario writing</li><li>Assessment design</li><li>Accessibility (WCAG)</li><li>Learning science</li><li>AI-supported development</li><li>Program evaluation</li></ul></div><div class="p3"><h3>Tools</h3><ul class="dots"><li>Articulate Storyline and Rise</li><li>JavaScript</li><li>Claude Code</li><li>Claude Design</li><li>ChatGPT</li><li>Canva</li><li>Adobe Premiere and Photoshop</li><li>SCORM</li><li>LMS platforms</li></ul></div></div></section>''', 'capabilities', after=''.join(case(p) for p in P if any(c[2] == p['id'] for c in C)))
 
 # About
 about = (SRC / 'about.html').read_text()
@@ -137,4 +139,5 @@ page('about', 'About | Nicole Neutzling', 'Learning designer. Technology enthusi
 # Contact
 page('contact', 'Contact | Nicole Neutzling', 'Email or LinkedIn, for projects and opportunities.', contact('h1'), 'contact', end=False)
 
-shutil.copy(SRC / 'site.css', ROOT / 'assets' / 'site.css')
+for f in ('site.css', 'site.js'):
+    shutil.copy(SRC / f, ROOT / 'assets' / f)

@@ -2,8 +2,8 @@
 
 Static portfolio site, ready for GitHub Pages.
 
-- `index.html` (all projects, in three categories), `capabilities.html`, `about.html`, `contact.html` and one page per case study — generated, so do not edit them by hand
-- `tools/site/` — the source: project text and images (`projects.json`), About text (`about.html`) and styles (`site.css`)
+- `index.html` (all projects, in three categories), `capabilities.html`, `about.html`, `contact.html` — generated, so do not edit them by hand
+- `tools/site/` — the source: project text and images (`projects.json`), About text (`about.html`) and styles (`site.css`) and the script that opens case studies in a pop-up (`site.js`)
 - `tools/build_site.py` — page layout and the rest of the text. Run `python3 tools/build_site.py` to rebuild every page (needs Pillow)
 - `support.js` — runtime from the earlier one-page version, no longer used
 - `images/` — screenshots and profile watermark
