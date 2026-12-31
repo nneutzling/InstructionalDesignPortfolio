@@ -62,10 +62,10 @@
   @media (prefers-reduced-motion: reduce){*{animation:none !important}}
   @media (max-width: 760px){.about-grid{grid-template-columns:1fr !important;gap:36px !important}.about-card{max-width:260px !important;margin:0 auto;aspect-ratio:4/5 !important}}
   .work-row{position:relative;display:grid;grid-template-columns:300px minmax(0,1fr);gap:36px;align-items:center;padding:28px 0;border-top:1px solid #d3dbe6}
-  .work-row img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;border:1px solid #d3dbe6}
+  .work-row img{border-radius:2px;width:100%;aspect-ratio:16/10;object-fit:cover;display:block;border:1px solid #d3dbe6}
   .work-row h3{margin:4px 0 8px;font-size:26px;line-height:1.15;letter-spacing:-.02em}
   .work-open{font:700 1em/1.15 'Bricolage Grotesque',sans-serif;letter-spacing:inherit;color:#1b2542;background:none;border:0;padding:0;text-align:left;cursor:pointer}
-  .work-open::after{content:"";position:absolute;inset:0}
+  .work-open::after{content:"";position:absolute;inset:0;border-radius:2px}
   .work-open:focus-visible{outline:none}.work-open:focus-visible::after{outline:3px solid #256488;outline-offset:2px}
   .work-client{margin:0;font-size:15px;font-weight:600;color:#a33c28}
   .work-result{margin:0;font-size:17px;line-height:1.5;color:#3b4a6b}
@@ -73,14 +73,14 @@
   .work-row:hover .work-more{color:#a33c28}
   .two-col{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:28px}
   .two-col h3{margin:0 0 8px;font-size:18px}.two-col p{margin:0;font-size:17px;line-height:1.65;color:#3b4a6b}
-  .case{position:relative;background:#fff;max-width:860px;width:100%;border-radius:10px;padding:clamp(24px,5vw,52px)}
+  .case{position:relative;background:#fff;max-width:860px;width:100%;border-radius:2px;padding:clamp(24px,5vw,52px)}
   .case h2{margin:6px 48px 22px 0;font:700 clamp(28px,4.2vw,40px)/1.08 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em}
   .case .work-client{padding-right:48px}
   .case-close{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;border:1px solid #d3dbe6;background:#fff;color:#1b2542;font-size:24px;line-height:1;cursor:pointer}
   .case-text p{margin:0 0 14px;max-width:40em;font-size:17px;line-height:1.62;color:#3b4a6b}.case-text .case-result{font-weight:600;color:#1b2542}
-  .case figure{margin:26px 0 0}.case img{display:block;width:auto;max-width:100%;max-height:560px;border:1px solid #d3dbe6}.case figcaption{margin-top:8px;font-size:15px;color:#46557a}
+  .case figure{margin:26px 0 0}.case img{border-radius:2px;display:block;width:auto;max-width:100%;max-height:560px;border:1px solid #d3dbe6}.case figcaption{margin-top:8px;font-size:15px;color:#46557a}
   .case-tools{margin:26px 0 0;font-size:16px;line-height:1.55;color:#3b4a6b}
-  .case-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.case-links a{background:#1b2542;color:#fff;font-weight:700;font-size:15px;text-decoration:none;padding:13px 20px;border-radius:100px}
+  .case-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.case-links a{background:#1b2542;color:#fff;font-weight:700;font-size:15px;text-decoration:none;padding:13px 20px;border-radius:2px}
   @media (max-width: 760px){.work-row{grid-template-columns:1fr;gap:16px}.work-row h3{font-size:23px}.two-col{grid-template-columns:1fr;gap:26px}}
   .work h2{margin:72px 0 24px;font:700 clamp(28px,3.6vw,40px)/1.08 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em}.work h2:first-child{margin-top:0}
   .work-sub{margin:0 0 8px;font-size:18px;font-weight:600;color:#1b2542}
@@ -102,7 +102,7 @@
 
   <!-- ===== FIXED CHROME ===== -->
   <button data-wordmark="" onClick="{{ scrollTop }}" aria-label="Back to top" style="position:absolute;top:24px;left:26px;z-index:70;background:none;border:none;cursor:pointer;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:25px;letter-spacing:-0.03em;color:#ffffff;line-height:1;padding:0;display:flex;align-items:center;gap:9px;transition:color .35s ease;">
-    <span style="display:inline-flex;width:22px;height:22px;border-radius:7px;background:#f1907f;align-items:center;justify-content:center;"><span style="display:inline-block;width:8px;height:8px;background:#1b2542;border-radius:2px;transform:rotate(45deg);"></span></span>Nicole Neutzling
+    <span style="display:inline-flex;width:22px;height:22px;border-radius:2px;background:#f1907f;align-items:center;justify-content:center;"><span style="display:inline-block;width:8px;height:8px;background:#1b2542;border-radius:2px;transform:rotate(45deg);"></span></span>Nicole Neutzling
   </button>
 
   <button class="glass glass-btn" onClick="{{ toggleMenu }}" aria-label="Open menu" style="position:fixed;top:20px;right:24px;z-index:70;width:50px;height:50px;border-radius:50%;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0;">
@@ -186,7 +186,7 @@
       <p style="margin:26px 0 0;font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:#dbe4f2;max-width:640px;">I design and build human-centred learning experiences, AI-enabled applications and digital learning systems that turn complex information into practical capability.</p>
       <p style="margin:16px 0 0;font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:#dbe4f2;max-width:640px;">From learning strategy and program design to custom assessment tools and AI-powered workflows, I bring together instructional design, technology and creative problem-solving.</p>
       <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:34px;">
-        <a class="glass-tint" href="#work" onClick="{{ goWork }}" style="display:inline-flex;align-items:center;gap:9px;background:#f1907f;color:#1b2542;font-weight:700;font-size:16px;text-decoration:none;padding:15px 30px;border-radius:100px;box-shadow:0 10px 26px rgba(241,144,127,.32);">See my work</a>
+        <a class="glass-tint" href="#work" onClick="{{ goWork }}" style="display:inline-flex;align-items:center;gap:9px;background:#f1907f;color:#1b2542;font-weight:700;font-size:16px;text-decoration:none;padding:15px 30px;border-radius:2px;box-shadow:0 10px 26px rgba(241,144,127,.32);">See my work</a>
       </div>
       
     </div>
@@ -260,7 +260,7 @@
   <section id="about" style="padding:100px clamp(20px,5vw,40px);background:#cdddea;">
     <div class="about-grid" style="max-width:1020px;margin:0 auto;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:64px;align-items:start;">
       <div data-reveal="" style="position:relative;">
-        <div class="about-card" style="border-radius:20px;overflow:hidden;aspect-ratio:4/5;width:100%;max-width:300px;background:#1b2542;border:3px solid #7cb4d6;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:24px;color:#fff;">
+        <div class="about-card" style="border-radius:2px;overflow:hidden;aspect-ratio:4/5;width:100%;max-width:300px;background:#1b2542;border:3px solid #7cb4d6;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:24px;color:#fff;">
           <span aria-hidden="true" style="position:absolute;inset:0;background:url('images/profile-watermark.webp') center top/cover no-repeat;opacity:.55;mix-blend-mode:screen;"></span>
           <span aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,37,66,0) 30%,rgba(27,37,66,.55) 58%,#1b2542 82%);"></span>
           <div></div>
@@ -287,14 +287,14 @@
 
   <!-- ===== HIRE-ME BANNER ===== -->
   <section style="padding:64px clamp(16px,4vw,40px) 90px;">
-    <div data-reveal="" style="max-width:1120px;margin:0 auto;border-radius:30px;overflow:hidden;position:relative;isolation:isolate;background:linear-gradient(118deg,#ffc27a 0%,#ffb05a 26%,#f1907f 62%,#b97f9e 100%);padding:clamp(40px,6vw,72px) clamp(28px,5vw,64px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px;">
+    <div data-reveal="" style="max-width:1120px;margin:0 auto;border-radius:2px;overflow:hidden;position:relative;isolation:isolate;background:linear-gradient(118deg,#ffc27a 0%,#ffb05a 26%,#f1907f 62%,#b97f9e 100%);padding:clamp(40px,6vw,72px) clamp(28px,5vw,64px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px;">
       <div data-shader-bg aria-hidden="true" class="shader-bg"></div>
       <div style="max-width:680px;position:relative;z-index:1;">
         
         <h2 style="margin:0 0 16px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;color:#1b2542;font-size:clamp(28px,4.2vw,46px);line-height:1.06;letter-spacing:-0.035em;">Have a course that needs to work better?</h2>
         <p style="margin:0;font-size:17px;line-height:1.55;color:#1b2542;opacity:.82;max-width:600px;">I can build it from scratch, shorten or fix what you have, or make custom practice and assessment tools, with AI where it helps.</p>
       </div>
-      <a class="glass-tint" href="#contact" onClick="{{ goContact }}" style="z-index:1;flex:none;display:inline-flex;align-items:center;gap:9px;background:#1b2542;color:#fff;font-weight:700;font-size:17px;text-decoration:none;padding:16px 34px;border-radius:100px;box-shadow:0 14px 34px -10px rgba(27,37,66,.5);">Let’s talk</a>
+      <a class="glass-tint" href="#contact" onClick="{{ goContact }}" style="z-index:1;flex:none;display:inline-flex;align-items:center;gap:9px;background:#1b2542;color:#fff;font-weight:700;font-size:17px;text-decoration:none;padding:16px 34px;border-radius:2px;box-shadow:0 14px 34px -10px rgba(27,37,66,.5);">Let’s talk</a>
     </div>
   </section>
 
@@ -302,7 +302,7 @@
   <footer id="contact" style="position:relative;background:#141d35;color:#eef5f9;overflow:hidden;">
     
     <div style="position:relative;max-width:1120px;margin:0 auto;padding:80px clamp(20px,5vw,40px);min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:26px;">
-      <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(28px,4.4vw,44px);line-height:1.05;letter-spacing:-0.03em;color:#fff;max-width:620px;">Get in touch</h2><a class="glass-tint" href="mailto:n.neutzling@gmail.com" style="display:inline-flex;align-items:center;gap:9px;background:#f1907f;color:#1b2542;font-weight:700;font-size:17px;text-decoration:none;padding:16px 36px;border-radius:100px;box-shadow:0 14px 34px -10px rgba(241,144,127,.6);">Email me</a>
+      <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(28px,4.4vw,44px);line-height:1.05;letter-spacing:-0.03em;color:#fff;max-width:620px;">Get in touch</h2><a class="glass-tint" href="mailto:n.neutzling@gmail.com" style="display:inline-flex;align-items:center;gap:9px;background:#f1907f;color:#1b2542;font-weight:700;font-size:17px;text-decoration:none;padding:16px 36px;border-radius:2px;box-shadow:0 14px 34px -10px rgba(241,144,127,.6);">Email me</a>
       <div style="display:flex;flex-wrap:wrap;gap:24px;justify-content:center;align-items:center;font-size:15px;">
         <a class="foot-link" href="https://www.linkedin.com/in/nicoleneutzling" target="_blank" rel="noopener" style="color:#ffb05a;text-decoration:none;font-weight:600;border-bottom:2px solid rgba(255,176,90,.5);padding-bottom:2px;">LinkedIn</a>
         <a class="foot-link" href="mailto:n.neutzling@gmail.com" style="color:#ffb05a;text-decoration:none;font-weight:600;border-bottom:2px solid rgba(255,176,90,.5);padding-bottom:2px;">n.neutzling@gmail.com</a>
