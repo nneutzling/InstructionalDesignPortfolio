@@ -38,7 +38,7 @@ def links(ls):
 def project(p):
     href = '#' + p['id']
     shot = f'<a class="shot" href="{href}" tabindex="-1" aria-hidden="true">{img(p["shots"][0])}</a>'
-    head = f'<h3><a href="{href}">{e(p["title"])}</a></h3><p class="sub">{e(p["sub"])}</p>'
+    head = f'<h4><a href="{href}">{e(p["title"])}</a></h4><p class="sub">{e(p["sub"])}</p>'
     nav = f'<p class="links"><a href="{href}" aria-label="Read the case study: {e(p["title"])}">Read the case study</a>{links(p["links"][:1]) if p["links"] and p["links"][0]["url"].startswith("courses/") else ""}</p>'
     return f'<article class="grid project {p["cat"]}">{shot}<div class="t">{head}<p class="out">{e(p["outcome"])}</p><p>{e(p["desc"])}</p>{nav}</div></article>'
 
@@ -109,12 +109,12 @@ def page(name, title, desc, body, cur='', top=True, end=True, after=''):
 # Home
 cats = ''
 for k, t in CATS:
-    cats += f'<section class="band cat {k}"><div class="grid"><h2 class="full">{t}</h2></div>' + ''.join(project(p) for p in P if p['cat'] == k) + '</section>'
+    cats += f'<section class="band cat {k}"><div class="grid"><h3 class="full">{t}</h3></div>' + ''.join(project(p) for p in P if p['cat'] == k) + '</section>'
 page('index', 'Nicole Neutzling, learning designer', 'Designing better ways to learn, work and solve complex problems. Case studies and playable demos.', f'''<section class="hero">{STARS}{header()}
 <div class="band"><div class="grid"><div class="a10"><p class="label">LEARNING STRATEGY · AI · TECHNOLOGY</p><h1>Designing better ways to learn, work and solve complex problems.</h1>
 <p class="actions"><a class="button" href="index.html#work">See my work</a><a href="{MAILTO}">Email me</a></p></div></div></div></section>
 <section class="band intro"><div class="grid"><p class="a10">I design and build human-centred learning experiences, AI-enabled applications and digital learning systems that turn complex information into practical capability. From learning strategy and program design to custom assessment tools and AI-powered workflows, I bring together instructional design, technology and creative problem-solving.</p></div></section>
-<div id="work">{cats}</div>
+<div id="work"><div class="grid"><h2 class="full work-title">Featured work</h2></div>{cats}</div>
 <section class="band tint"><div class="grid pillars"><h2 class="full">What I bring</h2>
 <div class="p1"><h3>Strategic thinking</h3><p>Diagnosing learning problems and designing solutions.</p></div>
 <div class="p2"><h3>Technical capability</h3><p>Building custom digital learning and AI-enabled applications.</p></div>
