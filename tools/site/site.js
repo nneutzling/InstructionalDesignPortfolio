@@ -8,3 +8,12 @@ document.addEventListener('click', e => {
 });
 const linked = find(location.hash);
 if (linked) show(linked);
+// The timeline fills in as you scroll
+const fills = [...document.querySelectorAll('.fill')];
+const fill = () => fills.forEach(f => {
+  const r = f.parentElement.getBoundingClientRect();
+  f.style.height = Math.max(0, Math.min(r.height - 100, innerHeight * .6 - r.top - 40)) + 'px';
+});
+addEventListener('scroll', fill, { passive: true });
+addEventListener('resize', fill);
+fill();

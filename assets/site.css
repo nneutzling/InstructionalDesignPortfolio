@@ -24,15 +24,18 @@ a{color:var(--ink);text-underline-offset:.2em;text-decoration-thickness:1px}a:ho
 .pillars h3{margin-bottom:12px}.pillars .p1{grid-column:1/5}.pillars .p2{grid-column:5/9}.pillars .p3{grid-column:9/13}.pillars .full{margin-bottom:56px}
 .dots{list-style:disc;padding-left:1.1em}.dots li{margin-top:6px}
 .tint{background:#eef5f9}
-/* Projects */
-.shot{display:block;padding:clamp(16px,4vw,56px);background:var(--c);border-radius:2px}.shot img{width:100%;border-radius:2px;box-shadow:0 12px 32px -16px rgba(27,37,66,.5)}
-.tech{--c:var(--tech)}.strategy{--c:var(--strategy)}.health{--c:var(--health)}
-.project{margin-top:clamp(48px,5vw,72px)}.project>.shot{grid-column:1/8;align-self:start;padding:clamp(16px,2.4vw,32px)}.project>.t{grid-column:8/13;align-self:center}
-.project h4{font-size:clamp(25px,2.4vw,34px);line-height:1.1}.project h4 a{text-decoration:none}.project h4 a:hover{text-decoration:underline}.sub{font-weight:700;color:var(--ink);margin-top:10px}.project .t p:not(.sub){margin-top:16px}
+/* Case study timeline */
+.shot{display:block;background:var(--c);border-radius:2px}.shot img{width:100%;border-radius:2px;box-shadow:0 12px 32px -16px rgba(27,37,66,.5)}
+.tech{--c:var(--tech);--dot:#6fb3d3}.strategy{--c:var(--strategy);--dot:#ffb05a}.health{--c:var(--health);--dot:#9ed94d}
 .out{font:600 clamp(24px,2.3vw,31px)/1.2 var(--display);letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
-.links{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:18px}.links a{font-weight:700}
-#work{scroll-margin-top:48px}.work-title{margin-bottom:clamp(40px,5vw,64px)}.cat{padding-top:0}.cat h3{font-size:clamp(29px,3.2vw,44px)}.cat .project .out{font-size:clamp(21px,1.8vw,25px)}
-.page-head{padding:clamp(48px,7vw,104px) 0 0}.page-head .lede{margin-top:28px;font-size:clamp(21px,2vw,27px);line-height:1.45;color:var(--ink)}
+#work{background:#cfe3ef}.cat{margin-top:clamp(56px,6vw,88px)}.work-title+*,.grid+.cat{margin-top:clamp(36px,4vw,56px)}.cat h3{font-size:clamp(27px,2.9vw,40px);margin-bottom:28px}
+.route{list-style:none;margin:0;padding:0;position:relative}.route::before,.fill{content:"";position:absolute;left:20px;top:40px;bottom:60px;border-left:2px dashed #7fabc4}.fill{bottom:auto;height:0;border-left:3px solid var(--dot);left:19.5px}
+.stop{position:relative;padding-left:72px;margin-top:24px}.fill+.stop{margin-top:0}.num{position:absolute;left:0;top:24px;width:42px;height:42px;border-radius:50%;background:var(--dot);border:4px solid #cfe3ef;display:grid;place-items:center;font:700 15px/1 var(--display);color:var(--ink)}
+.card{position:relative;background:#fff;border-radius:2px;padding:clamp(22px,2.6vw,34px);box-shadow:0 16px 40px -24px rgba(27,37,66,.35);transition:box-shadow .2s}.card:hover{box-shadow:0 24px 48px -20px rgba(27,37,66,.5)}
+.card h4{font-size:clamp(25px,2.4vw,34px);line-height:1.1}.card h4 a{text-decoration:none}.card h4 a::after{content:"";position:absolute;inset:0}.card:hover h4 a{text-decoration:underline;text-decoration-thickness:2px}.sub{color:var(--ink);font-weight:600;margin-top:8px}
+.got{margin-top:18px;padding:14px 18px;background:#eef5f9;border-radius:2px;color:var(--ink);font-weight:700;font-size:clamp(19px,1.6vw,22px);line-height:1.35}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.chips li{border:1px solid var(--line);border-radius:2px;padding:5px 12px;font-size:16px;line-height:1.4}
+.end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line);font-size:18px;font-weight:700}.end .links a{position:relative;z-index:1}.read{color:#a33c28}
 /* Case study dialog */
 .case{width:min(1080px,100vw - 48px);max-width:none;max-height:calc(100dvh - 48px);margin:auto;padding:clamp(40px,5vw,64px) 0;border:0;border-radius:2px;background:#fff;color:var(--text);overflow-y:auto;overscroll-behavior:contain;--edge:clamp(20px,5vw,64px)}
 .case::backdrop{background:rgba(20,29,53,.72)}html:has(dialog[open]){overflow:hidden}
@@ -46,7 +49,7 @@ a{color:var(--ink);text-underline-offset:.2em;text-decoration-thickness:1px}a:ho
 .about h2{font-size:clamp(26px,2.6vw,36px);line-height:1.15}.about .b8 p{margin-top:20px}.portrait{border-radius:2px;width:100%}
 .contact{background:var(--ink)}.contact h1,.contact h2,.contact a:not(.button){color:#fff}.contact p{color:#d5dcec}.contact .who{font:600 clamp(24px,3.4vw,46px)/1.2 var(--display);letter-spacing:-.02em}.contact .who a{overflow-wrap:anywhere}.contact h1,.contact h2{max-width:9ch}.contact .in{margin-top:16px}
 .contact .b6 p+p{margin-top:14px}main{flex:0 0 auto}.foot{flex:1 0 auto;background:var(--ink);color:#b9c4dc;font-size:17px;padding:0 0 36px}.foot .grid{border-top:1px solid #3a4666;padding-top:20px}
-@media (max-width:800px){body{font-size:18px}.grid>*,.grid .row>*{grid-column:1/-1!important}.grid.body{row-gap:40px}.case{width:100vw;max-height:100dvh;height:100dvh}.top nav a{padding:10px 0}.top .grid{row-gap:8px}.top nav{gap:20px;flex-wrap:wrap;font-size:16px}.intro .grid,.pillars,.contact .grid,.about .grid{row-gap:32px}.pillars .full{margin-bottom:0}.built{grid-template-columns:1fr}.project{row-gap:20px}.project>.shot{padding:16px}.caps .d{margin-top:12px}.shot{padding:16px}.a10,.a8{grid-column:1/-1}}
+@media (max-width:800px){body{font-size:18px}.grid>*,.grid .row>*{grid-column:1/-1!important}.grid.body{row-gap:40px}.case{width:100vw;max-height:100dvh;height:100dvh}.top nav a{padding:10px 0}.top .grid{row-gap:8px}.top nav{gap:20px;flex-wrap:wrap;font-size:16px}.intro .grid,.pillars,.contact .grid,.about .grid{row-gap:32px}.pillars .full{margin-bottom:0}.built{grid-template-columns:1fr}.stop{padding-left:54px}.route::before{left:16px}.fill{left:15.5px}.num{width:34px;height:34px;font-size:13px;border-width:3px}.caps .d{margin-top:12px}.shot{padding:16px}.a10,.a8{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 .hero-stars{position:absolute;inset:0;pointer-events:none;z-index:1}
 .hero-stars span{position:absolute;border-radius:50%;background:#fff;opacity:.12;animation:twinkle ease-in-out infinite}
